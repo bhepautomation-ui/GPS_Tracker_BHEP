@@ -36,6 +36,8 @@ lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
 [[2026-07-21-rencana-implementasi-demo-dashboard]].
 
 ## ✅ Sudah Selesai
+- Repository Git aktif dan baseline project sudah dipublikasikan ke
+  `https://github.com/bhepautomation-ui/GPS_Tracker_BHEP` pada branch `main` (2026-07-21).
 - Aturan project ditetapkan $\rightarrow$ `CLAUDE.md`
 - Sistem konteks Obsidian (vault `knowledge/`) & visualisasi graph diaktifkan.
 - Sinkronisasi spesifikasi PRD ke Obsidian vault:

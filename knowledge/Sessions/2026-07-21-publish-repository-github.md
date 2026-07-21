@@ -22,4 +22,7 @@ Menginisialisasi Git pada project lokal dan mempublikasikan baseline project ke 
 
 ## Hasil
 
-Status commit dan push dicatat pada hasil akhir sesi setelah operasi Git selesai.
+- Repository Git lokal berhasil diinisialisasi pada branch `main`.
+- Remote `origin` diarahkan ke `https://github.com/bhepautomation-ui/GPS_Tracker_BHEP.git`.
+- Initial commit: `f18e400` (`Initial GPS tracker project scaffold`).
+- Branch `main` berhasil dipush dan melacak `origin/main`.
