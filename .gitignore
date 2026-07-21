@@ -1,0 +1,25 @@
+# deps
+node_modules/
+.pnp/
+# build
+dist/
+build/
+.expo/
+web-build/
+# env & secrets
+.env
+.env.*
+!.env.example
+# supabase local
+supabase/.branches/
+supabase/.temp/
+# logs
+*.log
+npm-debug.log*
+# os
+.DS_Store
+# local agent permissions
+.claude/settings.local.json
+# graphify internal (keep GRAPH_REPORT.md, graph.json, graph.html)
+graphify-out/cache/
+graphify-out/.graphify_*
