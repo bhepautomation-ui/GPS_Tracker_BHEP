@@ -100,7 +100,10 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 
 ## ⏭️ Next Step (untuk sesi berikutnya)
 0. ✅ **SELESAI** — spesifikasi demo disetujui dan implementation plan dibuat.
-1. **Mulai Task 1 implementation plan**: baseline tooling, test, lint, dan reproducibility dashboard.
+1. ✅ **Task 1–2 SELESAI (2026-07-22)** — Jalur B dipilih. Baseline tooling (Vitest/ESLint/check)
+   + design token + shell dashboard 6 area (composition root, sample data). M0+M1 tercapai.
+   Berikutnya **Task 3–5**: domain types/geometri/selectors, engine 25 tracker, data-source + provider.
+   Lihat [[2026-07-22-dashboard-shell-task-1-2]].
 2. ✅ **SELESAI (2026-07-22)** — konektor Supabase pulih; runtime ingestion & `.env` diperbaiki.
    Sisa: user tempel `service_role` ke `apps/ingestion/.env` untuk keluar dari mode DRY-RUN.
 3. ✅ **SELESAI (2026-07-22)** — [[0003_rls_policies]]: RLS panitia + demo-anon, trigger
