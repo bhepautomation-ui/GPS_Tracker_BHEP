@@ -1,11 +1,11 @@
 ---
 source_file: "CLAUDE.md"
 type: "document"
-community: "Docs & Context System"
+community: "Architecture & Docs Hub"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Docs__Context_System
+  - community/Architecture__Docs_Hub
 ---
 
 # CLAUDE.md Project Contract
@@ -14,4 +14,4 @@ tags:
 - [[Obsidian + Graph Context System]] - `references` [EXTRACTED]
 - [[Project Overview]] - `references` [EXTRACTED]
 
-#graphify/document #graphify/EXTRACTED #community/Docs__Context_System
+#graphify/document #graphify/EXTRACTED #community/Architecture__Docs_Hub

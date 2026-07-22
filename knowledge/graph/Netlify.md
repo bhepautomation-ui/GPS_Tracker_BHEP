@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Dashboard & Result Publishing"
+community: "Dashboard & Export"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Dashboard__Result_Publishing
+  - community/Dashboard__Export
 ---
 
 # Netlify
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[React + Vite (Dashboard)]] - `references` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Dashboard__Result_Publishing
+#graphify/concept #graphify/EXTRACTED #community/Dashboard__Export

@@ -1,11 +1,11 @@
 ---
 source_file: "knowledge/Decisions/_ADR-template.md"
 type: "document"
-community: "Docs & Context System"
+community: "Architecture & Docs Hub"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Docs__Context_System
+  - community/Architecture__Docs_Hub
 ---
 
 # ADR Template
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[Architecture Note]] - `references` [EXTRACTED]
 
-#graphify/document #graphify/EXTRACTED #community/Docs__Context_System
+#graphify/document #graphify/EXTRACTED #community/Architecture__Docs_Hub

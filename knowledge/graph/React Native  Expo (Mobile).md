@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Mobile App & Tracker Ingestion"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Mobile_App__Tracker_Ingestion
+  - community/Mobile_Chat__Device
 ---
 
 # React Native / Expo (Mobile)
@@ -14,4 +14,4 @@ tags:
 - [[Expo  EAS Build]] - `references` [EXTRACTED]
 - [[Mobile App (Android & iOS)]] - `implements` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Mobile_App__Tracker_Ingestion
+#graphify/concept #graphify/EXTRACTED #community/Mobile_Chat__Device

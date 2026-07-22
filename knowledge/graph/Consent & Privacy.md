@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "rationale"
-community: "Communication & Privacy"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Communication__Privacy
+  - community/Mobile_Chat__Device
 ---
 
 # Consent & Privacy
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[Data Retention (30 days)]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Communication__Privacy
+#graphify/rationale #graphify/EXTRACTED #community/Mobile_Chat__Device

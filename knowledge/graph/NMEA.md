@@ -1,13 +1,13 @@
 ---
 source_file: "knowledge/Glossary.md"
 type: "concept"
-community: "GPS Data Format"
+community: "NMEA Protocol"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/GPS_Data_Format
+  - community/NMEA_Protocol
 ---
 
 # NMEA
 
-#graphify/concept #graphify/EXTRACTED #community/GPS_Data_Format
+#graphify/concept #graphify/EXTRACTED #community/NMEA_Protocol

@@ -30,14 +30,14 @@
     "semantic_hash": "4e6e0561a3a4a7836b36d889055d198d"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/00-INDEX.md": {
-    "mtime": 1783156135.104493,
-    "ast_hash": "c553a75427eb08e497126b124dbbee38",
-    "semantic_hash": "c553a75427eb08e497126b124dbbee38"
+    "mtime": 1784693837.737496,
+    "ast_hash": "2de72abdfbfb1627d039c4b73734f63a",
+    "semantic_hash": "2de72abdfbfb1627d039c4b73734f63a"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Context/Current-State.md": {
-    "mtime": 1783156159.0361657,
-    "ast_hash": "360d3c5bee68dd88c3d4ecea5ed9ac90",
-    "semantic_hash": "360d3c5bee68dd88c3d4ecea5ed9ac90"
+    "mtime": 1784693821.5970364,
+    "ast_hash": "a41acaec99d3f641da04d8e6f51f1e7f",
+    "semantic_hash": "a41acaec99d3f641da04d8e6f51f1e7f"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Decisions/_ADR-template.md": {
     "mtime": 1783131698.2400825,
@@ -90,9 +90,9 @@
     "semantic_hash": "06ab48907d21ea7e784b367d8e483f8a"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/ingestion/package.json": {
-    "mtime": 1783152613.7746801,
-    "ast_hash": "1042c3669aecaafcd0c6b7a7eb35d884",
-    "semantic_hash": "1042c3669aecaafcd0c6b7a7eb35d884"
+    "mtime": 1784691690.4749603,
+    "ast_hash": "4c16b3faf137692f26a7437f8a56db30",
+    "semantic_hash": "4c16b3faf137692f26a7437f8a56db30"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/ingestion/tsconfig.json": {
     "mtime": 1783152619.6649737,
@@ -125,9 +125,9 @@
     "semantic_hash": "01fa63546c9eb6ab1b56c7547bcdf978"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/App.tsx": {
-    "mtime": 1783152477.294884,
-    "ast_hash": "356ce9435b56bb8da697b859818d9cf0",
-    "semantic_hash": "356ce9435b56bb8da697b859818d9cf0"
+    "mtime": 1784693613.8580773,
+    "ast_hash": "6a5254e856d507437ebf212072069f9f",
+    "semantic_hash": "6a5254e856d507437ebf212072069f9f"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/main.tsx": {
     "mtime": 1783152441.6796138,
@@ -738,5 +738,80 @@
     "mtime": 1783152688.700947,
     "ast_hash": "97dae5a0e62ad8551d8a31897b425e63",
     "semantic_hash": "97dae5a0e62ad8551d8a31897b425e63"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/.claude/settings.json": {
+    "mtime": 1784600044.112165,
+    "ast_hash": "1e06d07cd05d3e3b8e48a38935f2c4a9",
+    "semantic_hash": "1e06d07cd05d3e3b8e48a38935f2c4a9"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/supabase/seed.sql": {
+    "mtime": 1784693477.424033,
+    "ast_hash": "7e934ec7eab8c7f4da2391f5b84a5194",
+    "semantic_hash": "7e934ec7eab8c7f4da2391f5b84a5194"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/supabase/migrations/0003_rls_policies.sql": {
+    "mtime": 1784693437.6032598,
+    "ast_hash": "efcf133b61f05b751217dee2eac0a229",
+    "semantic_hash": "efcf133b61f05b751217dee2eac0a229"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/apps/ingestion/scripts/simulate.mjs": {
+    "mtime": 1784693704.171707,
+    "ast_hash": "42d658b3c64c847f69881152511088dc",
+    "semantic_hash": "42d658b3c64c847f69881152511088dc"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md": {
+    "mtime": 1784604548.7698505,
+    "ast_hash": "4e470648cac61c96fc6e309f091d4a40",
+    "semantic_hash": "4e470648cac61c96fc6e309f091d4a40"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md": {
+    "mtime": 1784604548.7702832,
+    "ast_hash": "8a8334cca68f06ff998c5aa471fad78e",
+    "semantic_hash": "8a8334cca68f06ff998c5aa471fad78e"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Decisions/ADR-002-rls-auth-model.md": {
+    "mtime": 1784693736.7742777,
+    "ast_hash": "3600fb5e46a7eedc1be156214a74b616",
+    "semantic_hash": "3600fb5e46a7eedc1be156214a74b616"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-04-verifikasi-mcp-apply-persiapan.md": {
+    "mtime": 1783157836.5089722,
+    "ast_hash": "4cbfddf2e3c166f3cca5f170542264ba",
+    "semantic_hash": "4cbfddf2e3c166f3cca5f170542264ba"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-21-audit-status-implementasi.md": {
+    "mtime": 1784599953.846924,
+    "ast_hash": "e3e34ae3ae7d463118f03e705122a381",
+    "semantic_hash": "e3e34ae3ae7d463118f03e705122a381"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-21-rencana-implementasi-demo-dashboard.md": {
+    "mtime": 1784604548.7709198,
+    "ast_hash": "a67f593fac26e7987d287782c1499404",
+    "semantic_hash": "a67f593fac26e7987d287782c1499404"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-04-apply-migration.md": {
+    "mtime": 1783158734.2873793,
+    "ast_hash": "4689f78d7c59e905025db532d68eac16",
+    "semantic_hash": "4689f78d7c59e905025db532d68eac16"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md": {
+    "mtime": 1784691890.7331583,
+    "ast_hash": "d78376dd9cd09d33b6a7a1479501ceea",
+    "semantic_hash": "d78376dd9cd09d33b6a7a1479501ceea"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-21-publish-repository-github.md": {
+    "mtime": 1784604717.7638695,
+    "ast_hash": "b44af249bc535398e8985142ef7a4637",
+    "semantic_hash": "b44af249bc535398e8985142ef7a4637"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md": {
+    "mtime": 1784693759.4801805,
+    "ast_hash": "1360938ed60775330745eef346a23de0",
+    "semantic_hash": "1360938ed60775330745eef346a23de0"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Sessions/2026-07-21-desain-demo-dashboard-simulasi.md": {
+    "mtime": 1784604319.521478,
+    "ast_hash": "c9bb062295e7c4e471ad52b08690a18e",
+    "semantic_hash": "c9bb062295e7c4e471ad52b08690a18e"
   }
 }

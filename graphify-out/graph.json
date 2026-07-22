@@ -4,46 +4,31 @@
   "graph": {
     "hyperedges": [
       {
-        "id": "monorepo_apps_scaffold",
-        "label": "Monorepo Apps Scaffold",
+        "id": "vertical_slice_realtime_flow",
+        "label": "Vertical Slice Realtime (seed to dashboard)",
         "nodes": [
-          "dashboard_dashboard_app",
-          "ingestion_ingestion_app",
-          "mobile_mobile_app_code",
-          "shared_shared_package"
+          "supabase_seed",
+          "scripts_simulate",
+          "src_app",
+          "migrations_0003_rls_policies"
         ],
         "relation": "participate_in",
         "confidence": "EXTRACTED",
-        "confidence_score": 1.0,
-        "source_file": "knowledge/Sessions/2026-07-04-scaffold-apps.md"
+        "confidence_score": 0.75,
+        "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md"
       },
       {
-        "id": "telemetry_ingestion_flow",
-        "label": "Telemetry Ingestion & Alert Flow",
+        "id": "rls_auth_model_decision",
+        "label": "RLS Auth Model (ADR-002 realized in 0003)",
         "nodes": [
-          "components_device_ingestion_adapter_device_ingestion_adapter",
-          "components_supabase_backend_location_update",
-          "architecture_supabase_realtime",
-          "components_dashboard_ui_dashboard_ui"
-        ],
-        "relation": "participate_in",
-        "confidence": "INFERRED",
-        "confidence_score": 0.85,
-        "source_file": "knowledge/Architecture.md"
-      },
-      {
-        "id": "adr_001_stack_components",
-        "label": "ADR-001 Supabase-centric Stack",
-        "nodes": [
-          "decisions_adr_001_tech_stack_mvp",
-          "components_supabase_backend_supabase_backend",
-          "components_dashboard_ui_leaflet_map",
-          "mobile_mobile_app_code"
+          "decisions_adr_002_rls_auth_model",
+          "migrations_0003_rls_policies",
+          "migrations_0003_rls_policies_demo_anon_read"
         ],
         "relation": "form",
-        "confidence": "INFERRED",
-        "confidence_score": 0.85,
-        "source_file": "knowledge/Decisions/ADR-001-tech-stack-mvp.md"
+        "confidence": "EXTRACTED",
+        "confidence_score": 0.75,
+        "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md"
       }
     ]
   },
@@ -53,7 +38,7 @@
       "file_type": "code",
       "source_file": ".claude/settings.local.json",
       "source_location": "L1",
-      "community": 11,
+      "community": 12,
       "norm_label": "settings.local.json",
       "id": "claude_settings_local_json"
     },
@@ -62,7 +47,7 @@
       "file_type": "code",
       "source_file": ".claude/settings.local.json",
       "source_location": "L2",
-      "community": 11,
+      "community": 12,
       "norm_label": "permissions",
       "id": "claude_settings_local_permissions"
     },
@@ -71,7 +56,7 @@
       "file_type": "code",
       "source_file": ".claude/settings.local.json",
       "source_location": "L3",
-      "community": 11,
+      "community": 12,
       "norm_label": "allow",
       "id": "claude_settings_local_permissions_allow"
     },
@@ -84,7 +69,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "gps tracking event prd",
       "id": "2026_07_03_gps_tracking_event_prd"
     },
@@ -98,7 +83,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Dapat menyiapkan & memvalidasi data hasil tetapi tidak memfinalisasi, memisahkan operasional harian dari otoritas final.",
-      "community": 7,
+      "community": 6,
       "norm_label": "admin event / operator dashboard",
       "id": "2026_07_03_gps_tracking_event_prd_admin_event"
     },
@@ -112,7 +97,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Memakai mobile app yang sama dengan peserta melalui login khusus; tidak boleh mengubah status warning agar tanggung jawab keputusan tetap di dashboard.",
-      "community": 1,
+      "community": 2,
       "norm_label": "panitia lapangan (field staff)",
       "id": "2026_07_03_gps_tracking_event_prd_panitia_lapangan"
     },
@@ -166,7 +151,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "admin/operator dashboard",
       "id": "2026_07_03_gps_tracking_event_prd_admin_dashboard"
     },
@@ -193,7 +178,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Event pertama target MVP, bersepeda jarak jauh internal, 25-30 Oktober 2026, durasi 4 hari.",
-      "community": 11,
+      "community": 12,
       "norm_label": "jakarta ucc event",
       "id": "2026_07_03_gps_tracking_event_prd_jakarta_ucc"
     },
@@ -206,7 +191,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "antasari place (start-finish)",
       "id": "2026_07_03_gps_tracking_event_prd_antasari_place"
     },
@@ -219,7 +204,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "event category",
       "id": "2026_07_03_gps_tracking_event_prd_event_category"
     },
@@ -232,7 +217,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "route",
       "id": "2026_07_03_gps_tracking_event_prd_route"
     },
@@ -245,7 +230,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 2,
       "norm_label": "checkpoint",
       "id": "2026_07_03_gps_tracking_event_prd_checkpoint"
     },
@@ -285,7 +270,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 1,
       "norm_label": "event contact",
       "id": "2026_07_03_gps_tracking_event_prd_event_contact"
     },
@@ -298,7 +283,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 1,
       "norm_label": "chat thread",
       "id": "2026_07_03_gps_tracking_event_prd_chat_thread"
     },
@@ -311,7 +296,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 1,
       "norm_label": "chat message",
       "id": "2026_07_03_gps_tracking_event_prd_chat_message"
     },
@@ -337,7 +322,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 8,
       "norm_label": "participant metrics",
       "id": "2026_07_03_gps_tracking_event_prd_participant_metrics"
     },
@@ -365,7 +350,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Ambang 100 meter dari rute memicu warning di dashboard panitia & mobile app peserta; desain harus tidak mengganggu keselamatan berkendara.",
-      "community": 4,
+      "community": 2,
       "norm_label": "off-route warning (>100m)",
       "id": "2026_07_03_gps_tracking_event_prd_off_route_warning"
     },
@@ -379,7 +364,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Deteksi start/finish = kombinasi masuk radius + melewati garis; checkpoint default radius 30m karena peserta wajib benar-benar singgah.",
-      "community": 4,
+      "community": 2,
       "norm_label": "geofencing / radius detection",
       "id": "2026_07_03_gps_tracking_event_prd_geofencing"
     },
@@ -393,7 +378,7 @@
       "author": null,
       "contributor": null,
       "rationale": "COT hanya memicu warning & bahan review, bukan perubahan status otomatis, agar operator tidak mengira peserta otomatis DNF.",
-      "community": 4,
+      "community": 2,
       "norm_label": "cut-off time (cot)",
       "id": "2026_07_03_gps_tracking_event_prd_cut_off_time"
     },
@@ -407,7 +392,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Hanya menampilkan BIB, nama display, kategori, posisi ranking, elapsed time; detail checkpoint/COT/penalti disembunyikan agar ringkas.",
-      "community": 1,
+      "community": 2,
       "norm_label": "live/provisional leaderboard",
       "id": "2026_07_03_gps_tracking_event_prd_live_leaderboard"
     },
@@ -421,7 +406,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Tiga tingkat cukup: off-route/offline=Warning, critical offline/COT/Medis Darurat=Critical, backlog=Info.",
-      "community": 4,
+      "community": 2,
       "norm_label": "warning severity (info/warning/critical)",
       "id": "2026_07_03_gps_tracking_event_prd_warning_severity"
     },
@@ -435,7 +420,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Status New/Acknowledged/In Progress/Resolved dengan audit trail; resolved bisa muncul lagi sebagai alert occurrence baru bila kondisi terulang.",
-      "community": 7,
+      "community": 6,
       "norm_label": "warning follow-up workflow",
       "id": "2026_07_03_gps_tracking_event_prd_warning_workflow"
     },
@@ -449,7 +434,7 @@
       "author": null,
       "contributor": null,
       "rationale": "MVP dibatasi satu-ke-satu peserta-kontak operasional; tanpa grup/channel untuk fokus komunikasi bantuan/safety.",
-      "community": 4,
+      "community": 1,
       "norm_label": "in-app chat (1-to-1)",
       "id": "2026_07_03_gps_tracking_event_prd_in_app_chat"
     },
@@ -463,7 +448,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Medis Darurat, Butuh Medis, Sepeda Rusak, Tersesat/Keluar Rute, Butuh Sweeper/Evakuasi, Butuh Bantuan Lain; payload menyertakan lokasi, BIB, status GPS.",
-      "community": 4,
+      "community": 2,
       "norm_label": "quick help buttons",
       "id": "2026_07_03_gps_tracking_event_prd_quick_help"
     },
@@ -477,7 +462,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Sekali tap tanpa konfirmasi, buat alert Critical, otomatis kirim ke semua Medis aktif & sweeper relevan; tombol harus sulit tersentuh tidak sengaja.",
-      "community": 4,
+      "community": 2,
       "norm_label": "medis darurat (emergency)",
       "id": "2026_07_03_gps_tracking_event_prd_medis_darurat"
     },
@@ -491,7 +476,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Call dialihkan ke WhatsApp Call via deep link; bergantung nomor valid & dukungan OS.",
-      "community": 4,
+      "community": 1,
       "norm_label": "whatsapp call redirect",
       "id": "2026_07_03_gps_tracking_event_prd_whatsapp_call"
     },
@@ -504,7 +489,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 1,
       "norm_label": "share current location in chat",
       "id": "2026_07_03_gps_tracking_event_prd_share_location"
     },
@@ -531,7 +516,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "gpx route import",
       "id": "2026_07_03_gps_tracking_event_prd_gpx_import"
     },
@@ -559,7 +544,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Peserta lihat data pergerakan peserta lain dalam event yang sama; data pribadi & lintas event dilindungi, consent harus menjelaskannya.",
-      "community": 4,
+      "community": 1,
       "norm_label": "consent & privacy",
       "id": "2026_07_03_gps_tracking_event_prd_consent_privacy"
     },
@@ -573,7 +558,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Raw location updates & riwayat chat dihapus otomatis 30 hari setelah event; summary/hasil event disimpan permanen.",
-      "community": 4,
+      "community": 1,
       "norm_label": "data retention (30 days)",
       "id": "2026_07_03_gps_tracking_event_prd_data_retention"
     },
@@ -587,7 +572,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Hanya summary permanen, bukan raw location/chat detail; CSV/Excel untuk olah data internal.",
-      "community": 7,
+      "community": 6,
       "norm_label": "result export (csv/excel/pdf)",
       "id": "2026_07_03_gps_tracking_event_prd_export"
     },
@@ -601,7 +586,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Blok pengesahan berupa nama & jabatan yang diketik per kategori; default dari Super Admin finalisasi, dapat dioverride manual; tanpa upload tanda tangan/stempel di MVP.",
-      "community": 7,
+      "community": 6,
       "norm_label": "official pdf with approval block",
       "id": "2026_07_03_gps_tracking_event_prd_official_pdf"
     },
@@ -643,7 +628,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Kombinasi deteksi GPS radius otomatis 30m + konfirmasi manual marshal via scan QR/BIB atau pilih dari daftar; menyimpan detection_source.",
-      "community": 1,
+      "community": 2,
       "norm_label": "checkpoint validation (gps + manual)",
       "id": "2026_07_03_gps_tracking_event_prd_checkpoint_validation"
     },
@@ -657,7 +642,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Finalisasi per kategori hanya oleh Super Admin; kategori Official dapat dibuka ulang jadi Provisional dengan versi revisi & audit trail.",
-      "community": 7,
+      "community": 6,
       "norm_label": "per-category result finalization",
       "id": "2026_07_03_gps_tracking_event_prd_result_finalization"
     },
@@ -671,7 +656,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Penalti waktu manual ditambahkan ke waktu finish sehingga dapat menurunkan peringkat; tanpa penalti otomatis di MVP; wajib audit trail.",
-      "community": 7,
+      "community": 6,
       "norm_label": "manual time penalty",
       "id": "2026_07_03_gps_tracking_event_prd_penalty_time"
     },
@@ -698,7 +683,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 2,
       "norm_label": "finished",
       "id": "2026_07_03_gps_tracking_event_prd_finished"
     },
@@ -711,7 +696,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 2,
       "norm_label": "dnf (did not finish)",
       "id": "2026_07_03_gps_tracking_event_prd_dnf"
     },
@@ -724,7 +709,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 2,
       "norm_label": "dns (did not start)",
       "id": "2026_07_03_gps_tracking_event_prd_dns"
     },
@@ -737,7 +722,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 2,
       "norm_label": "dq (disqualified)",
       "id": "2026_07_03_gps_tracking_event_prd_dq"
     },
@@ -750,7 +735,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "provisional badge",
       "id": "2026_07_03_gps_tracking_event_prd_provisional_badge"
     },
@@ -763,7 +748,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "official badge",
       "id": "2026_07_03_gps_tracking_event_prd_official_badge"
     },
@@ -776,7 +761,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "react + vite (dashboard)",
       "id": "2026_07_03_gps_tracking_event_prd_react_vite"
     },
@@ -843,7 +828,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "leaflet",
       "id": "2026_07_03_gps_tracking_event_prd_leaflet"
     },
@@ -857,7 +842,7 @@
       "author": null,
       "contributor": null,
       "rationale": "Public OSM tile servers hanya untuk dev/testing/low-volume; traffic naik butuh cache/self-hosted/provider berbiaya rendah.",
-      "community": 7,
+      "community": 6,
       "norm_label": "openstreetmap tiles",
       "id": "2026_07_03_gps_tracking_event_prd_openstreetmap"
     },
@@ -870,7 +855,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "maplibre (mobile map)",
       "id": "2026_07_03_gps_tracking_event_prd_maplibre"
     },
@@ -883,7 +868,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "vercel",
       "id": "2026_07_03_gps_tracking_event_prd_vercel"
     },
@@ -896,7 +881,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 7,
+      "community": 6,
       "norm_label": "netlify",
       "id": "2026_07_03_gps_tracking_event_prd_netlify"
     },
@@ -922,7 +907,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "obsidian (documentation)",
       "id": "2026_07_03_gps_tracking_event_prd_obsidian"
     },
@@ -935,7 +920,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 11,
+      "community": 12,
       "norm_label": "graphify (knowledge graph)",
       "id": "2026_07_03_gps_tracking_event_prd_graphify"
     },
@@ -1001,7 +986,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 4,
+      "community": 2,
       "norm_label": "geofencing (glossary)",
       "id": "knowledge_glossary_geofencing"
     },
@@ -1027,7 +1012,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 22,
+      "community": 26,
       "norm_label": "nmea",
       "id": "knowledge_glossary_nmea"
     },
@@ -1040,7 +1025,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 2,
+      "community": 8,
       "norm_label": "ingestion",
       "id": "knowledge_glossary_ingestion"
     },
@@ -1088,27 +1073,27 @@
       "file_type": "code",
       "source_file": ".mcp.json",
       "source_location": "L1",
-      "id": "mcp_json",
-      "community": 20,
-      "norm_label": ".mcp.json"
+      "community": 23,
+      "norm_label": ".mcp.json",
+      "id": "mcp_json"
     },
     {
       "label": "mcpServers",
       "file_type": "code",
       "source_file": ".mcp.json",
       "source_location": "L2",
-      "id": "gps_tracker_project_mcp_mcpservers",
-      "community": 20,
-      "norm_label": "mcpservers"
+      "community": 23,
+      "norm_label": "mcpservers",
+      "id": "gps_tracker_project_mcp_mcpservers"
     },
     {
       "label": "enabledMcpjsonServers",
       "file_type": "code",
       "source_file": ".claude/settings.local.json",
       "source_location": "L59",
-      "id": "claude_settings_local_enabledmcpjsonservers",
-      "community": 11,
-      "norm_label": "enabledmcpjsonservers"
+      "community": 12,
+      "norm_label": "enabledmcpjsonservers",
+      "id": "claude_settings_local_enabledmcpjsonservers"
     },
     {
       "label": "stop-reminder.sh",
@@ -1119,9 +1104,9 @@
         "language": "bash",
         "kind": "file"
       },
-      "id": "claude_hooks_stop_reminder_sh",
-      "community": 19,
-      "norm_label": "stop-reminder.sh"
+      "community": 25,
+      "norm_label": "stop-reminder.sh",
+      "id": "claude_hooks_stop_reminder_sh"
     },
     {
       "label": "stop-reminder.sh script",
@@ -1132,9 +1117,9 @@
         "language": "bash",
         "kind": "bash_entrypoint"
       },
-      "id": "volumes_data_gps_tracker_project_claude_hooks_stop_reminder_sh__entry",
-      "community": 19,
-      "norm_label": "stop-reminder.sh script"
+      "community": 25,
+      "norm_label": "stop-reminder.sh script",
+      "id": "volumes_data_gps_tracker_project_claude_hooks_stop_reminder_sh__entry"
     },
     {
       "label": "session-start.sh",
@@ -1145,9 +1130,9 @@
         "language": "bash",
         "kind": "file"
       },
-      "id": "claude_hooks_session_start_sh",
-      "community": 18,
-      "norm_label": "session-start.sh"
+      "community": 22,
+      "norm_label": "session-start.sh",
+      "id": "claude_hooks_session_start_sh"
     },
     {
       "label": "session-start.sh script",
@@ -1158,1314 +1143,1314 @@
         "language": "bash",
         "kind": "bash_entrypoint"
       },
-      "id": "volumes_data_gps_tracker_project_claude_hooks_session_start_sh__entry",
-      "community": 18,
-      "norm_label": "session-start.sh script"
+      "community": 22,
+      "norm_label": "session-start.sh script",
+      "id": "volumes_data_gps_tracker_project_claude_hooks_session_start_sh__entry"
     },
     {
       "label": "graph.json",
       "file_type": "code",
       "source_file": "knowledge/graph/.obsidian/graph.json",
       "source_location": "L1",
-      "id": "knowledge_graph_obsidian_graph_json",
-      "community": 21,
-      "norm_label": "graph.json"
+      "community": 24,
+      "norm_label": "graph.json",
+      "id": "knowledge_graph_obsidian_graph_json"
     },
     {
       "label": "colorGroups",
       "file_type": "code",
       "source_file": "knowledge/graph/.obsidian/graph.json",
       "source_location": "L2",
-      "id": "obsidian_graph_colorgroups",
-      "community": 21,
-      "norm_label": "colorgroups"
+      "community": 24,
+      "norm_label": "colorgroups",
+      "id": "obsidian_graph_colorgroups"
     },
     {
       "label": "package.json",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L1",
-      "id": "packages_shared_package_json",
-      "community": 15,
-      "norm_label": "package.json"
+      "community": 18,
+      "norm_label": "package.json",
+      "id": "packages_shared_package_json"
     },
     {
       "label": "name",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L2",
-      "id": "shared_package_name",
-      "community": 15,
-      "norm_label": "name"
+      "community": 18,
+      "norm_label": "name",
+      "id": "shared_package_name"
     },
     {
       "label": "version",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L3",
-      "id": "shared_package_version",
-      "community": 15,
-      "norm_label": "version"
+      "community": 18,
+      "norm_label": "version",
+      "id": "shared_package_version"
     },
     {
       "label": "private",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L4",
-      "id": "shared_package_private",
-      "community": 15,
-      "norm_label": "private"
+      "community": 18,
+      "norm_label": "private",
+      "id": "shared_package_private"
     },
     {
       "label": "type",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L5",
-      "id": "shared_package_type",
-      "community": 15,
-      "norm_label": "type"
+      "community": 18,
+      "norm_label": "type",
+      "id": "shared_package_type"
     },
     {
       "label": "main",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L6",
-      "id": "shared_package_main",
-      "community": 15,
-      "norm_label": "main"
+      "community": 18,
+      "norm_label": "main",
+      "id": "shared_package_main"
     },
     {
       "label": "types",
       "file_type": "code",
       "source_file": "packages/shared/package.json",
       "source_location": "L7",
-      "id": "shared_package_types",
-      "community": 15,
-      "norm_label": "types"
+      "community": 18,
+      "norm_label": "types",
+      "id": "shared_package_types"
     },
     {
       "label": "index.ts",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L1",
-      "id": "packages_shared_src_index_ts",
-      "community": 14,
-      "norm_label": "index.ts"
+      "community": 15,
+      "norm_label": "index.ts",
+      "id": "packages_shared_src_index_ts"
     },
     {
       "label": "TrackerRole",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L4",
-      "id": "src_index_trackerrole",
-      "community": 14,
-      "norm_label": "trackerrole"
+      "community": 15,
+      "norm_label": "trackerrole",
+      "id": "src_index_trackerrole"
     },
     {
       "label": "TelemetryStatus",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L5",
-      "id": "src_index_telemetrystatus",
-      "community": 14,
-      "norm_label": "telemetrystatus"
+      "community": 15,
+      "norm_label": "telemetrystatus",
+      "id": "src_index_telemetrystatus"
     },
     {
       "label": "ResultStatus",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L6",
-      "id": "src_index_resultstatus",
-      "community": 14,
-      "norm_label": "resultstatus"
+      "community": 15,
+      "norm_label": "resultstatus",
+      "id": "src_index_resultstatus"
     },
     {
       "label": "AlertSeverity",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L7",
-      "id": "src_index_alertseverity",
-      "community": 14,
-      "norm_label": "alertseverity"
+      "community": 15,
+      "norm_label": "alertseverity",
+      "id": "src_index_alertseverity"
     },
     {
       "label": "AlertState",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L8",
-      "id": "src_index_alertstate",
-      "community": 14,
-      "norm_label": "alertstate"
+      "community": 15,
+      "norm_label": "alertstate",
+      "id": "src_index_alertstate"
     },
     {
       "label": "QuickHelpKind",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L9",
-      "id": "src_index_quickhelpkind",
-      "community": 14,
-      "norm_label": "quickhelpkind"
+      "community": 15,
+      "norm_label": "quickhelpkind",
+      "id": "src_index_quickhelpkind"
     },
     {
       "label": "NormalizedTelemetry",
       "file_type": "code",
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L19",
-      "id": "src_index_normalizedtelemetry",
-      "community": 14,
-      "norm_label": "normalizedtelemetry"
+      "community": 15,
+      "norm_label": "normalizedtelemetry",
+      "id": "src_index_normalizedtelemetry"
     },
     {
       "label": "package.json",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L1",
-      "id": "apps_ingestion_package_json",
-      "community": 8,
-      "norm_label": "package.json"
+      "community": 7,
+      "norm_label": "package.json",
+      "id": "apps_ingestion_package_json"
     },
     {
       "label": "name",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L2",
-      "id": "ingestion_package_name",
-      "community": 8,
-      "norm_label": "name"
+      "community": 7,
+      "norm_label": "name",
+      "id": "ingestion_package_name"
     },
     {
       "label": "version",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L3",
-      "id": "ingestion_package_version",
-      "community": 8,
-      "norm_label": "version"
+      "community": 7,
+      "norm_label": "version",
+      "id": "ingestion_package_version"
     },
     {
       "label": "private",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L4",
-      "id": "ingestion_package_private",
-      "community": 8,
-      "norm_label": "private"
+      "community": 7,
+      "norm_label": "private",
+      "id": "ingestion_package_private"
     },
     {
       "label": "type",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L5",
-      "id": "ingestion_package_type",
-      "community": 8,
-      "norm_label": "type"
+      "community": 7,
+      "norm_label": "type",
+      "id": "ingestion_package_type"
     },
     {
       "label": "scripts",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L6",
-      "id": "ingestion_package_scripts",
-      "community": 8,
-      "norm_label": "scripts"
+      "community": 7,
+      "norm_label": "scripts",
+      "id": "ingestion_package_scripts"
     },
     {
       "label": "dev",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L7",
-      "id": "ingestion_package_scripts_dev",
-      "community": 8,
-      "norm_label": "dev"
+      "community": 7,
+      "norm_label": "dev",
+      "id": "ingestion_package_scripts_dev"
     },
     {
       "label": "start",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L8",
-      "id": "ingestion_package_scripts_start",
-      "community": 8,
-      "norm_label": "start"
+      "community": 7,
+      "norm_label": "start",
+      "id": "ingestion_package_scripts_start"
     },
     {
       "label": "typecheck",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L9",
-      "id": "ingestion_package_scripts_typecheck",
-      "community": 8,
-      "norm_label": "typecheck"
+      "community": 7,
+      "norm_label": "typecheck",
+      "id": "ingestion_package_scripts_typecheck"
     },
     {
       "label": "dependencies",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L11",
-      "id": "ingestion_package_dependencies",
-      "community": 8,
-      "norm_label": "dependencies"
+      "community": 7,
+      "norm_label": "dependencies",
+      "id": "ingestion_package_dependencies"
     },
     {
       "label": "@supabase/supabase-js",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L12",
-      "id": "ingestion_package_dependencies_supabase_supabase_js",
-      "community": 8,
-      "norm_label": "@supabase/supabase-js"
+      "community": 7,
+      "norm_label": "@supabase/supabase-js",
+      "id": "ingestion_package_dependencies_supabase_supabase_js"
     },
     {
       "label": "dotenv",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L13",
-      "id": "ingestion_package_dependencies_dotenv",
-      "community": 8,
-      "norm_label": "dotenv"
+      "community": 7,
+      "norm_label": "dotenv",
+      "id": "ingestion_package_dependencies_dotenv"
     },
     {
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L15",
-      "id": "ingestion_package_devdependencies",
-      "community": 8,
-      "norm_label": "devdependencies"
+      "community": 7,
+      "norm_label": "devdependencies",
+      "id": "ingestion_package_devdependencies"
     },
     {
       "label": "@types/node",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L16",
-      "id": "ingestion_package_devdependencies_types_node",
-      "community": 8,
-      "norm_label": "@types/node"
+      "community": 7,
+      "norm_label": "@types/node",
+      "id": "ingestion_package_devdependencies_types_node"
     },
     {
       "label": "tsx",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L17",
-      "id": "ingestion_package_devdependencies_tsx",
-      "community": 8,
-      "norm_label": "tsx"
+      "community": 7,
+      "norm_label": "tsx",
+      "id": "ingestion_package_devdependencies_tsx"
     },
     {
       "label": "typescript",
       "file_type": "code",
       "source_file": "apps/ingestion/package.json",
       "source_location": "L18",
-      "id": "ingestion_package_devdependencies_typescript",
-      "community": 8,
-      "norm_label": "typescript"
+      "community": 7,
+      "norm_label": "typescript",
+      "id": "ingestion_package_devdependencies_typescript"
     },
     {
       "label": "tsconfig.json",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L1",
-      "id": "apps_ingestion_tsconfig_json",
-      "community": 10,
-      "norm_label": "tsconfig.json"
+      "community": 11,
+      "norm_label": "tsconfig.json",
+      "id": "apps_ingestion_tsconfig_json"
     },
     {
       "label": "compilerOptions",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L2",
-      "id": "ingestion_tsconfig_compileroptions",
-      "community": 10,
-      "norm_label": "compileroptions"
+      "community": 11,
+      "norm_label": "compileroptions",
+      "id": "ingestion_tsconfig_compileroptions"
     },
     {
       "label": "target",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L3",
-      "id": "ingestion_tsconfig_compileroptions_target",
-      "community": 10,
-      "norm_label": "target"
+      "community": 11,
+      "norm_label": "target",
+      "id": "ingestion_tsconfig_compileroptions_target"
     },
     {
       "label": "module",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L4",
-      "id": "ingestion_tsconfig_compileroptions_module",
-      "community": 10,
-      "norm_label": "module"
+      "community": 11,
+      "norm_label": "module",
+      "id": "ingestion_tsconfig_compileroptions_module"
     },
     {
       "label": "moduleResolution",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L5",
-      "id": "ingestion_tsconfig_compileroptions_moduleresolution",
-      "community": 10,
-      "norm_label": "moduleresolution"
+      "community": 11,
+      "norm_label": "moduleresolution",
+      "id": "ingestion_tsconfig_compileroptions_moduleresolution"
     },
     {
       "label": "lib",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L6",
-      "id": "ingestion_tsconfig_compileroptions_lib",
-      "community": 10,
-      "norm_label": "lib"
+      "community": 11,
+      "norm_label": "lib",
+      "id": "ingestion_tsconfig_compileroptions_lib"
     },
     {
       "label": "strict",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L7",
-      "id": "ingestion_tsconfig_compileroptions_strict",
-      "community": 10,
-      "norm_label": "strict"
+      "community": 11,
+      "norm_label": "strict",
+      "id": "ingestion_tsconfig_compileroptions_strict"
     },
     {
       "label": "esModuleInterop",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L8",
-      "id": "ingestion_tsconfig_compileroptions_esmoduleinterop",
-      "community": 10,
-      "norm_label": "esmoduleinterop"
+      "community": 11,
+      "norm_label": "esmoduleinterop",
+      "id": "ingestion_tsconfig_compileroptions_esmoduleinterop"
     },
     {
       "label": "skipLibCheck",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L9",
-      "id": "ingestion_tsconfig_compileroptions_skiplibcheck",
-      "community": 10,
-      "norm_label": "skiplibcheck"
+      "community": 11,
+      "norm_label": "skiplibcheck",
+      "id": "ingestion_tsconfig_compileroptions_skiplibcheck"
     },
     {
       "label": "resolveJsonModule",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L10",
-      "id": "ingestion_tsconfig_compileroptions_resolvejsonmodule",
-      "community": 10,
-      "norm_label": "resolvejsonmodule"
+      "community": 11,
+      "norm_label": "resolvejsonmodule",
+      "id": "ingestion_tsconfig_compileroptions_resolvejsonmodule"
     },
     {
       "label": "noEmit",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L11",
-      "id": "ingestion_tsconfig_compileroptions_noemit",
-      "community": 10,
-      "norm_label": "noemit"
+      "community": 11,
+      "norm_label": "noemit",
+      "id": "ingestion_tsconfig_compileroptions_noemit"
     },
     {
       "label": "types",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L12",
-      "id": "ingestion_tsconfig_compileroptions_types",
-      "community": 10,
-      "norm_label": "types"
+      "community": 11,
+      "norm_label": "types",
+      "id": "ingestion_tsconfig_compileroptions_types"
     },
     {
       "label": "include",
       "file_type": "code",
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L14",
-      "id": "ingestion_tsconfig_include",
-      "community": 10,
-      "norm_label": "include"
+      "community": 11,
+      "norm_label": "include",
+      "id": "ingestion_tsconfig_include"
     },
     {
       "label": "adapters.ts",
       "file_type": "code",
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L1",
-      "id": "apps_ingestion_src_adapters_ts",
-      "community": 13,
-      "norm_label": "adapters.ts"
+      "community": 14,
+      "norm_label": "adapters.ts",
+      "id": "apps_ingestion_src_adapters_ts"
     },
     {
       "label": "NormalizedTelemetry",
       "file_type": "code",
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L5",
-      "id": "src_adapters_normalizedtelemetry",
-      "community": 13,
-      "norm_label": "normalizedtelemetry"
+      "community": 14,
+      "norm_label": "normalizedtelemetry",
+      "id": "src_adapters_normalizedtelemetry"
     },
     {
       "label": "ProtocolAdapter",
       "file_type": "code",
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L16",
-      "id": "src_adapters_protocoladapter",
-      "community": 13,
-      "norm_label": "protocoladapter"
+      "community": 14,
+      "norm_label": "protocoladapter",
+      "id": "src_adapters_protocoladapter"
     },
     {
       "label": "jsonTestAdapter",
       "file_type": "code",
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L24",
-      "id": "src_adapters_jsontestadapter",
-      "community": 13,
-      "norm_label": "jsontestadapter"
+      "community": 14,
+      "norm_label": "jsontestadapter",
+      "id": "src_adapters_jsontestadapter"
     },
     {
       "label": "index.ts",
       "file_type": "code",
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L1",
-      "id": "apps_ingestion_src_index_ts",
-      "community": 13,
-      "norm_label": "index.ts"
+      "community": 14,
+      "norm_label": "index.ts",
+      "id": "apps_ingestion_src_index_ts"
     },
     {
       "label": "PORT",
       "file_type": "code",
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L8",
-      "id": "src_index_port",
-      "community": 13,
-      "norm_label": "port"
+      "community": 14,
+      "norm_label": "port",
+      "id": "src_index_port"
     },
     {
       "label": "persist()",
       "file_type": "code",
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L21",
-      "id": "src_index_persist",
-      "community": 13,
-      "norm_label": "persist()"
+      "community": 14,
+      "norm_label": "persist()",
+      "id": "src_index_persist"
     },
     {
       "label": "server",
       "file_type": "code",
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L65",
-      "id": "src_index_server",
-      "community": 13,
-      "norm_label": "server"
+      "community": 14,
+      "norm_label": "server",
+      "id": "src_index_server"
     },
     {
       "label": "package.json",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L1",
-      "id": "apps_dashboard_package_json",
       "community": 3,
-      "norm_label": "package.json"
+      "norm_label": "package.json",
+      "id": "apps_dashboard_package_json"
     },
     {
       "label": "name",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L2",
-      "id": "dashboard_package_name",
       "community": 3,
-      "norm_label": "name"
+      "norm_label": "name",
+      "id": "dashboard_package_name"
     },
     {
       "label": "version",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L3",
-      "id": "dashboard_package_version",
       "community": 3,
-      "norm_label": "version"
+      "norm_label": "version",
+      "id": "dashboard_package_version"
     },
     {
       "label": "private",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L4",
-      "id": "dashboard_package_private",
       "community": 3,
-      "norm_label": "private"
+      "norm_label": "private",
+      "id": "dashboard_package_private"
     },
     {
       "label": "type",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L5",
-      "id": "dashboard_package_type",
       "community": 3,
-      "norm_label": "type"
+      "norm_label": "type",
+      "id": "dashboard_package_type"
     },
     {
       "label": "scripts",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L6",
-      "id": "dashboard_package_scripts",
       "community": 3,
-      "norm_label": "scripts"
+      "norm_label": "scripts",
+      "id": "dashboard_package_scripts"
     },
     {
       "label": "dev",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L7",
-      "id": "dashboard_package_scripts_dev",
       "community": 3,
-      "norm_label": "dev"
+      "norm_label": "dev",
+      "id": "dashboard_package_scripts_dev"
     },
     {
       "label": "build",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L8",
-      "id": "dashboard_package_scripts_build",
       "community": 3,
-      "norm_label": "build"
+      "norm_label": "build",
+      "id": "dashboard_package_scripts_build"
     },
     {
       "label": "preview",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L9",
-      "id": "dashboard_package_scripts_preview",
       "community": 3,
-      "norm_label": "preview"
+      "norm_label": "preview",
+      "id": "dashboard_package_scripts_preview"
     },
     {
       "label": "dependencies",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L11",
-      "id": "dashboard_package_dependencies",
       "community": 3,
-      "norm_label": "dependencies"
+      "norm_label": "dependencies",
+      "id": "dashboard_package_dependencies"
     },
     {
       "label": "@supabase/supabase-js",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L12",
-      "id": "dashboard_package_dependencies_supabase_supabase_js",
       "community": 3,
-      "norm_label": "@supabase/supabase-js"
+      "norm_label": "@supabase/supabase-js",
+      "id": "dashboard_package_dependencies_supabase_supabase_js"
     },
     {
       "label": "leaflet",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L13",
-      "id": "dashboard_package_dependencies_leaflet",
       "community": 3,
-      "norm_label": "leaflet"
+      "norm_label": "leaflet",
+      "id": "dashboard_package_dependencies_leaflet"
     },
     {
       "label": "react",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L14",
-      "id": "dashboard_package_dependencies_react",
       "community": 3,
-      "norm_label": "react"
+      "norm_label": "react",
+      "id": "dashboard_package_dependencies_react"
     },
     {
       "label": "react-dom",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L15",
-      "id": "dashboard_package_dependencies_react_dom",
       "community": 3,
-      "norm_label": "react-dom"
+      "norm_label": "react-dom",
+      "id": "dashboard_package_dependencies_react_dom"
     },
     {
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L17",
-      "id": "dashboard_package_devdependencies",
       "community": 3,
-      "norm_label": "devdependencies"
+      "norm_label": "devdependencies",
+      "id": "dashboard_package_devdependencies"
     },
     {
       "label": "@types/leaflet",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L18",
-      "id": "dashboard_package_devdependencies_types_leaflet",
       "community": 3,
-      "norm_label": "@types/leaflet"
+      "norm_label": "@types/leaflet",
+      "id": "dashboard_package_devdependencies_types_leaflet"
     },
     {
       "label": "@vitejs/plugin-react",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L21",
-      "id": "dashboard_package_devdependencies_vitejs_plugin_react",
       "community": 3,
-      "norm_label": "@vitejs/plugin-react"
+      "norm_label": "@vitejs/plugin-react",
+      "id": "dashboard_package_devdependencies_vitejs_plugin_react"
     },
     {
       "label": "typescript",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L22",
-      "id": "dashboard_package_devdependencies_typescript",
       "community": 3,
-      "norm_label": "typescript"
+      "norm_label": "typescript",
+      "id": "dashboard_package_devdependencies_typescript"
     },
     {
       "label": "vite",
       "file_type": "code",
       "source_file": "apps/dashboard/package.json",
       "source_location": "L23",
-      "id": "dashboard_package_devdependencies_vite",
       "community": 3,
-      "norm_label": "vite"
+      "norm_label": "vite",
+      "id": "dashboard_package_devdependencies_vite"
     },
     {
       "label": "tsconfig.json",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L1",
-      "id": "apps_dashboard_tsconfig_json",
-      "community": 6,
-      "norm_label": "tsconfig.json"
+      "community": 5,
+      "norm_label": "tsconfig.json",
+      "id": "apps_dashboard_tsconfig_json"
     },
     {
       "label": "compilerOptions",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L2",
-      "id": "dashboard_tsconfig_compileroptions",
-      "community": 6,
-      "norm_label": "compileroptions"
+      "community": 5,
+      "norm_label": "compileroptions",
+      "id": "dashboard_tsconfig_compileroptions"
     },
     {
       "label": "target",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L3",
-      "id": "dashboard_tsconfig_compileroptions_target",
-      "community": 6,
-      "norm_label": "target"
+      "community": 5,
+      "norm_label": "target",
+      "id": "dashboard_tsconfig_compileroptions_target"
     },
     {
       "label": "useDefineForClassFields",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L4",
-      "id": "dashboard_tsconfig_compileroptions_usedefineforclassfields",
-      "community": 6,
-      "norm_label": "usedefineforclassfields"
+      "community": 5,
+      "norm_label": "usedefineforclassfields",
+      "id": "dashboard_tsconfig_compileroptions_usedefineforclassfields"
     },
     {
       "label": "lib",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L5",
-      "id": "dashboard_tsconfig_compileroptions_lib",
-      "community": 6,
-      "norm_label": "lib"
+      "community": 5,
+      "norm_label": "lib",
+      "id": "dashboard_tsconfig_compileroptions_lib"
     },
     {
       "label": "module",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L6",
-      "id": "dashboard_tsconfig_compileroptions_module",
-      "community": 6,
-      "norm_label": "module"
+      "community": 5,
+      "norm_label": "module",
+      "id": "dashboard_tsconfig_compileroptions_module"
     },
     {
       "label": "skipLibCheck",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L7",
-      "id": "dashboard_tsconfig_compileroptions_skiplibcheck",
-      "community": 6,
-      "norm_label": "skiplibcheck"
+      "community": 5,
+      "norm_label": "skiplibcheck",
+      "id": "dashboard_tsconfig_compileroptions_skiplibcheck"
     },
     {
       "label": "moduleResolution",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L8",
-      "id": "dashboard_tsconfig_compileroptions_moduleresolution",
-      "community": 6,
-      "norm_label": "moduleresolution"
+      "community": 5,
+      "norm_label": "moduleresolution",
+      "id": "dashboard_tsconfig_compileroptions_moduleresolution"
     },
     {
       "label": "resolveJsonModule",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L9",
-      "id": "dashboard_tsconfig_compileroptions_resolvejsonmodule",
-      "community": 6,
-      "norm_label": "resolvejsonmodule"
+      "community": 5,
+      "norm_label": "resolvejsonmodule",
+      "id": "dashboard_tsconfig_compileroptions_resolvejsonmodule"
     },
     {
       "label": "isolatedModules",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L10",
-      "id": "dashboard_tsconfig_compileroptions_isolatedmodules",
-      "community": 6,
-      "norm_label": "isolatedmodules"
+      "community": 5,
+      "norm_label": "isolatedmodules",
+      "id": "dashboard_tsconfig_compileroptions_isolatedmodules"
     },
     {
       "label": "noEmit",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L11",
-      "id": "dashboard_tsconfig_compileroptions_noemit",
-      "community": 6,
-      "norm_label": "noemit"
+      "community": 5,
+      "norm_label": "noemit",
+      "id": "dashboard_tsconfig_compileroptions_noemit"
     },
     {
       "label": "jsx",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L12",
-      "id": "dashboard_tsconfig_compileroptions_jsx",
-      "community": 6,
-      "norm_label": "jsx"
+      "community": 5,
+      "norm_label": "jsx",
+      "id": "dashboard_tsconfig_compileroptions_jsx"
     },
     {
       "label": "strict",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L13",
-      "id": "dashboard_tsconfig_compileroptions_strict",
-      "community": 6,
-      "norm_label": "strict"
+      "community": 5,
+      "norm_label": "strict",
+      "id": "dashboard_tsconfig_compileroptions_strict"
     },
     {
       "label": "noUnusedLocals",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L14",
-      "id": "dashboard_tsconfig_compileroptions_nounusedlocals",
-      "community": 6,
-      "norm_label": "nounusedlocals"
+      "community": 5,
+      "norm_label": "nounusedlocals",
+      "id": "dashboard_tsconfig_compileroptions_nounusedlocals"
     },
     {
       "label": "noUnusedParameters",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L15",
-      "id": "dashboard_tsconfig_compileroptions_nounusedparameters",
-      "community": 6,
-      "norm_label": "nounusedparameters"
+      "community": 5,
+      "norm_label": "nounusedparameters",
+      "id": "dashboard_tsconfig_compileroptions_nounusedparameters"
     },
     {
       "label": "noFallthroughCasesInSwitch",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L16",
-      "id": "dashboard_tsconfig_compileroptions_nofallthroughcasesinswitch",
-      "community": 6,
-      "norm_label": "nofallthroughcasesinswitch"
+      "community": 5,
+      "norm_label": "nofallthroughcasesinswitch",
+      "id": "dashboard_tsconfig_compileroptions_nofallthroughcasesinswitch"
     },
     {
       "label": "include",
       "file_type": "code",
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L18",
-      "id": "dashboard_tsconfig_include",
-      "community": 6,
-      "norm_label": "include"
+      "community": 5,
+      "norm_label": "include",
+      "id": "dashboard_tsconfig_include"
     },
     {
       "label": "vite.config.ts",
       "file_type": "code",
       "source_file": "apps/dashboard/vite.config.ts",
       "source_location": "L1",
-      "id": "apps_dashboard_vite_config_ts",
-      "community": 23,
-      "norm_label": "vite.config.ts"
+      "community": 27,
+      "norm_label": "vite.config.ts",
+      "id": "apps_dashboard_vite_config_ts"
     },
     {
       "label": "App.tsx",
       "file_type": "code",
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L1",
-      "id": "apps_dashboard_src_app_tsx",
-      "community": 12,
-      "norm_label": "app.tsx"
+      "community": 13,
+      "norm_label": "app.tsx",
+      "id": "apps_dashboard_src_app_tsx"
     },
     {
       "label": "JAKARTA_UCC",
       "file_type": "code",
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L6",
-      "id": "src_app_jakarta_ucc",
-      "community": 12,
-      "norm_label": "jakarta_ucc"
+      "community": 13,
+      "norm_label": "jakarta_ucc",
+      "id": "src_app_jakarta_ucc"
     },
     {
       "label": "App()",
       "file_type": "code",
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L8",
-      "id": "src_app_app",
-      "community": 12,
-      "norm_label": "app()"
+      "community": 13,
+      "norm_label": "app()",
+      "id": "src_app_app"
     },
     {
       "label": "main.tsx",
       "file_type": "code",
       "source_file": "apps/dashboard/src/main.tsx",
       "source_location": "L1",
-      "id": "apps_dashboard_src_main_tsx",
-      "community": 12,
-      "norm_label": "main.tsx"
+      "community": 13,
+      "norm_label": "main.tsx",
+      "id": "apps_dashboard_src_main_tsx"
     },
     {
       "label": "vite-env.d.ts",
       "file_type": "code",
       "source_file": "apps/dashboard/src/vite-env.d.ts",
       "source_location": "L1",
-      "id": "apps_dashboard_src_vite_env_d_ts",
-      "community": 24,
-      "norm_label": "vite-env.d.ts"
+      "community": 28,
+      "norm_label": "vite-env.d.ts",
+      "id": "apps_dashboard_src_vite_env_d_ts"
     },
     {
       "label": "supabase.ts",
       "file_type": "code",
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L1",
-      "id": "apps_dashboard_src_lib_supabase_ts",
-      "community": 12,
-      "norm_label": "supabase.ts"
+      "community": 13,
+      "norm_label": "supabase.ts",
+      "id": "apps_dashboard_src_lib_supabase_ts"
     },
     {
       "label": "url",
       "file_type": "code",
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L3",
-      "id": "lib_supabase_url",
-      "community": 12,
-      "norm_label": "url"
+      "community": 13,
+      "norm_label": "url",
+      "id": "lib_supabase_url"
     },
     {
       "label": "anonKey",
       "file_type": "code",
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L4",
-      "id": "lib_supabase_anonkey",
-      "community": 12,
-      "norm_label": "anonkey"
+      "community": 13,
+      "norm_label": "anonkey",
+      "id": "lib_supabase_anonkey"
     },
     {
       "label": "isSupabaseConfigured",
       "file_type": "code",
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L10",
-      "id": "lib_supabase_issupabaseconfigured",
-      "community": 12,
-      "norm_label": "issupabaseconfigured"
+      "community": 13,
+      "norm_label": "issupabaseconfigured",
+      "id": "lib_supabase_issupabaseconfigured"
     },
     {
       "label": "App.tsx",
       "file_type": "code",
       "source_file": "apps/mobile/App.tsx",
       "source_location": "L1",
-      "id": "apps_mobile_app_tsx",
-      "community": 16,
-      "norm_label": "app.tsx"
+      "community": 20,
+      "norm_label": "app.tsx",
+      "id": "apps_mobile_app_tsx"
     },
     {
       "label": "App()",
       "file_type": "code",
       "source_file": "apps/mobile/App.tsx",
       "source_location": "L7",
-      "id": "mobile_app_app",
-      "community": 16,
-      "norm_label": "app()"
+      "community": 20,
+      "norm_label": "app()",
+      "id": "mobile_app_app"
     },
     {
       "label": "styles",
       "file_type": "code",
       "source_file": "apps/mobile/App.tsx",
       "source_location": "L29",
-      "id": "mobile_app_styles",
-      "community": 16,
-      "norm_label": "styles"
+      "community": 20,
+      "norm_label": "styles",
+      "id": "mobile_app_styles"
     },
     {
       "label": "app.json",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L1",
-      "id": "apps_mobile_app_json",
-      "community": 5,
-      "norm_label": "app.json"
+      "community": 4,
+      "norm_label": "app.json",
+      "id": "apps_mobile_app_json"
     },
     {
       "label": "expo",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L2",
-      "id": "mobile_app_expo",
-      "community": 5,
-      "norm_label": "expo"
+      "community": 4,
+      "norm_label": "expo",
+      "id": "mobile_app_expo"
     },
     {
       "label": "name",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L3",
-      "id": "mobile_app_expo_name",
-      "community": 5,
-      "norm_label": "name"
+      "community": 4,
+      "norm_label": "name",
+      "id": "mobile_app_expo_name"
     },
     {
       "label": "slug",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L4",
-      "id": "mobile_app_expo_slug",
-      "community": 5,
-      "norm_label": "slug"
+      "community": 4,
+      "norm_label": "slug",
+      "id": "mobile_app_expo_slug"
     },
     {
       "label": "version",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L5",
-      "id": "mobile_app_expo_version",
-      "community": 5,
-      "norm_label": "version"
+      "community": 4,
+      "norm_label": "version",
+      "id": "mobile_app_expo_version"
     },
     {
       "label": "orientation",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L6",
-      "id": "mobile_app_expo_orientation",
-      "community": 5,
-      "norm_label": "orientation"
+      "community": 4,
+      "norm_label": "orientation",
+      "id": "mobile_app_expo_orientation"
     },
     {
       "label": "icon",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L7",
-      "id": "mobile_app_expo_icon",
-      "community": 5,
-      "norm_label": "icon"
+      "community": 4,
+      "norm_label": "icon",
+      "id": "mobile_app_expo_icon"
     },
     {
       "label": "userInterfaceStyle",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L8",
-      "id": "mobile_app_expo_userinterfacestyle",
-      "community": 5,
-      "norm_label": "userinterfacestyle"
+      "community": 4,
+      "norm_label": "userinterfacestyle",
+      "id": "mobile_app_expo_userinterfacestyle"
     },
     {
       "label": "ios",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L9",
-      "id": "mobile_app_expo_ios",
-      "community": 5,
-      "norm_label": "ios"
+      "community": 4,
+      "norm_label": "ios",
+      "id": "mobile_app_expo_ios"
     },
     {
       "label": "supportsTablet",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L10",
-      "id": "mobile_app_ios_supportstablet",
-      "community": 5,
-      "norm_label": "supportstablet"
+      "community": 4,
+      "norm_label": "supportstablet",
+      "id": "mobile_app_ios_supportstablet"
     },
     {
       "label": "android",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L12",
-      "id": "mobile_app_expo_android",
-      "community": 5,
-      "norm_label": "android"
+      "community": 4,
+      "norm_label": "android",
+      "id": "mobile_app_expo_android"
     },
     {
       "label": "adaptiveIcon",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L13",
-      "id": "mobile_app_android_adaptiveicon",
-      "community": 5,
-      "norm_label": "adaptiveicon"
+      "community": 4,
+      "norm_label": "adaptiveicon",
+      "id": "mobile_app_android_adaptiveicon"
     },
     {
       "label": "backgroundColor",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L14",
-      "id": "mobile_app_adaptiveicon_backgroundcolor",
-      "community": 5,
-      "norm_label": "backgroundcolor"
+      "community": 4,
+      "norm_label": "backgroundcolor",
+      "id": "mobile_app_adaptiveicon_backgroundcolor"
     },
     {
       "label": "foregroundImage",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L15",
-      "id": "mobile_app_adaptiveicon_foregroundimage",
-      "community": 5,
-      "norm_label": "foregroundimage"
+      "community": 4,
+      "norm_label": "foregroundimage",
+      "id": "mobile_app_adaptiveicon_foregroundimage"
     },
     {
       "label": "backgroundImage",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L16",
-      "id": "mobile_app_adaptiveicon_backgroundimage",
-      "community": 5,
-      "norm_label": "backgroundimage"
+      "community": 4,
+      "norm_label": "backgroundimage",
+      "id": "mobile_app_adaptiveicon_backgroundimage"
     },
     {
       "label": "monochromeImage",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L17",
-      "id": "mobile_app_adaptiveicon_monochromeimage",
-      "community": 5,
-      "norm_label": "monochromeimage"
+      "community": 4,
+      "norm_label": "monochromeimage",
+      "id": "mobile_app_adaptiveicon_monochromeimage"
     },
     {
       "label": "predictiveBackGestureEnabled",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L19",
-      "id": "mobile_app_android_predictivebackgestureenabled",
-      "community": 5,
-      "norm_label": "predictivebackgestureenabled"
+      "community": 4,
+      "norm_label": "predictivebackgestureenabled",
+      "id": "mobile_app_android_predictivebackgestureenabled"
     },
     {
       "label": "web",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L21",
-      "id": "mobile_app_expo_web",
-      "community": 5,
-      "norm_label": "web"
+      "community": 4,
+      "norm_label": "web",
+      "id": "mobile_app_expo_web"
     },
     {
       "label": "favicon",
       "file_type": "code",
       "source_file": "apps/mobile/app.json",
       "source_location": "L22",
-      "id": "mobile_app_web_favicon",
-      "community": 5,
-      "norm_label": "favicon"
+      "community": 4,
+      "norm_label": "favicon",
+      "id": "mobile_app_web_favicon"
     },
     {
       "label": "package.json",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L1",
-      "id": "apps_mobile_package_json",
-      "community": 9,
-      "norm_label": "package.json"
+      "community": 10,
+      "norm_label": "package.json",
+      "id": "apps_mobile_package_json"
     },
     {
       "label": "name",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L2",
-      "id": "mobile_package_name",
-      "community": 9,
-      "norm_label": "name"
+      "community": 10,
+      "norm_label": "name",
+      "id": "mobile_package_name"
     },
     {
       "label": "version",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L3",
-      "id": "mobile_package_version",
-      "community": 9,
-      "norm_label": "version"
+      "community": 10,
+      "norm_label": "version",
+      "id": "mobile_package_version"
     },
     {
       "label": "main",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L4",
-      "id": "mobile_package_main",
-      "community": 9,
-      "norm_label": "main"
+      "community": 10,
+      "norm_label": "main",
+      "id": "mobile_package_main"
     },
     {
       "label": "dependencies",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L5",
-      "id": "mobile_package_dependencies",
-      "community": 9,
-      "norm_label": "dependencies"
+      "community": 10,
+      "norm_label": "dependencies",
+      "id": "mobile_package_dependencies"
     },
     {
       "label": "expo",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L6",
-      "id": "mobile_package_dependencies_expo",
-      "community": 9,
-      "norm_label": "expo"
+      "community": 10,
+      "norm_label": "expo",
+      "id": "mobile_package_dependencies_expo"
     },
     {
       "label": "expo-status-bar",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L7",
-      "id": "mobile_package_dependencies_expo_status_bar",
-      "community": 9,
-      "norm_label": "expo-status-bar"
+      "community": 10,
+      "norm_label": "expo-status-bar",
+      "id": "mobile_package_dependencies_expo_status_bar"
     },
     {
       "label": "react",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L8",
-      "id": "mobile_package_dependencies_react",
-      "community": 9,
-      "norm_label": "react"
+      "community": 10,
+      "norm_label": "react",
+      "id": "mobile_package_dependencies_react"
     },
     {
       "label": "react-native",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L9",
-      "id": "mobile_package_dependencies_react_native",
-      "community": 9,
-      "norm_label": "react-native"
+      "community": 10,
+      "norm_label": "react-native",
+      "id": "mobile_package_dependencies_react_native"
     },
     {
       "label": "devDependencies",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L11",
-      "id": "mobile_package_devdependencies",
       "community": 3,
-      "norm_label": "devdependencies"
+      "norm_label": "devdependencies",
+      "id": "mobile_package_devdependencies"
     },
     {
       "label": "@types/react",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L12",
-      "id": "mobile_package_devdependencies_types_react",
       "community": 3,
-      "norm_label": "@types/react"
+      "norm_label": "@types/react",
+      "id": "mobile_package_devdependencies_types_react"
     },
     {
       "label": "typescript",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L13",
-      "id": "mobile_package_devdependencies_typescript",
       "community": 3,
-      "norm_label": "typescript"
+      "norm_label": "typescript",
+      "id": "mobile_package_devdependencies_typescript"
     },
     {
       "label": "scripts",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L15",
-      "id": "mobile_package_scripts",
-      "community": 9,
-      "norm_label": "scripts"
+      "community": 10,
+      "norm_label": "scripts",
+      "id": "mobile_package_scripts"
     },
     {
       "label": "start",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L16",
-      "id": "mobile_package_scripts_start",
-      "community": 9,
-      "norm_label": "start"
+      "community": 10,
+      "norm_label": "start",
+      "id": "mobile_package_scripts_start"
     },
     {
       "label": "android",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L17",
-      "id": "mobile_package_scripts_android",
-      "community": 9,
-      "norm_label": "android"
+      "community": 10,
+      "norm_label": "android",
+      "id": "mobile_package_scripts_android"
     },
     {
       "label": "ios",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L18",
-      "id": "mobile_package_scripts_ios",
-      "community": 9,
-      "norm_label": "ios"
+      "community": 10,
+      "norm_label": "ios",
+      "id": "mobile_package_scripts_ios"
     },
     {
       "label": "web",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L19",
-      "id": "mobile_package_scripts_web",
-      "community": 9,
-      "norm_label": "web"
+      "community": 10,
+      "norm_label": "web",
+      "id": "mobile_package_scripts_web"
     },
     {
       "label": "private",
       "file_type": "code",
       "source_file": "apps/mobile/package.json",
       "source_location": "L21",
-      "id": "mobile_package_private",
-      "community": 9,
-      "norm_label": "private"
+      "community": 10,
+      "norm_label": "private",
+      "id": "mobile_package_private"
     },
     {
       "label": "tsconfig.json",
       "file_type": "code",
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L1",
-      "id": "apps_mobile_tsconfig_json",
-      "community": 17,
-      "norm_label": "tsconfig.json"
+      "community": 21,
+      "norm_label": "tsconfig.json",
+      "id": "apps_mobile_tsconfig_json"
     },
     {
       "label": "extends",
       "file_type": "code",
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L2",
-      "id": "mobile_tsconfig_extends",
-      "community": 17,
-      "norm_label": "extends"
+      "community": 21,
+      "norm_label": "extends",
+      "id": "mobile_tsconfig_extends"
     },
     {
       "label": "compilerOptions",
       "file_type": "code",
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L3",
-      "id": "mobile_tsconfig_compileroptions",
-      "community": 17,
-      "norm_label": "compileroptions"
+      "community": 21,
+      "norm_label": "compileroptions",
+      "id": "mobile_tsconfig_compileroptions"
     },
     {
       "label": "strict",
       "file_type": "code",
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L4",
-      "id": "mobile_tsconfig_compileroptions_strict",
-      "community": 17,
-      "norm_label": "strict"
+      "community": 21,
+      "norm_label": "strict",
+      "id": "mobile_tsconfig_compileroptions_strict"
     },
     {
       "label": "index.ts",
       "file_type": "code",
       "source_file": "apps/mobile/index.ts",
       "source_location": "L1",
-      "id": "apps_mobile_index_ts",
-      "community": 16,
-      "norm_label": "index.ts"
+      "community": 20,
+      "norm_label": "index.ts",
+      "id": "apps_mobile_index_ts"
     },
     {
       "label": "GPS Tracker Event App",
@@ -2476,9 +2461,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_gps_tracker_event_app",
       "community": 0,
-      "norm_label": "gps tracker event app"
+      "norm_label": "gps tracker event app",
+      "id": "readme_gps_tracker_event_app"
     },
     {
       "label": "Jakarta UCC Event",
@@ -2489,9 +2474,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_jakarta_ucc",
       "community": 0,
-      "norm_label": "jakarta ucc event"
+      "norm_label": "jakarta ucc event",
+      "id": "readme_jakarta_ucc"
     },
     {
       "label": "Project Working Contract (CLAUDE.md)",
@@ -2502,9 +2487,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "claude_claude_project_contract",
       "community": 0,
-      "norm_label": "project working contract (claude.md)"
+      "norm_label": "project working contract (claude.md)",
+      "id": "claude_claude_project_contract"
     },
     {
       "label": "Supabase Backend (migrations)",
@@ -2515,9 +2500,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_supabase_backend",
       "community": 0,
-      "norm_label": "supabase backend (migrations)"
+      "norm_label": "supabase backend (migrations)",
+      "id": "readme_supabase_backend"
     },
     {
       "label": "Migration 0001 init.sql",
@@ -2528,9 +2513,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_migration_0001_init",
       "community": 0,
-      "norm_label": "migration 0001 init.sql"
+      "norm_label": "migration 0001 init.sql",
+      "id": "readme_migration_0001_init"
     },
     {
       "label": "Migration 0002 data_retention.sql",
@@ -2541,9 +2526,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_migration_0002_data_retention",
       "community": 0,
-      "norm_label": "migration 0002 data_retention.sql"
+      "norm_label": "migration 0002 data_retention.sql",
+      "id": "readme_migration_0002_data_retention"
     },
     {
       "label": "Migration 0003 rls_policies.sql (TODO)",
@@ -2554,9 +2539,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "readme_migration_0003_rls_policies",
       "community": 0,
-      "norm_label": "migration 0003 rls_policies.sql (todo)"
+      "norm_label": "migration 0003 rls_policies.sql (todo)",
+      "id": "readme_migration_0003_rls_policies"
     },
     {
       "label": "System Architecture",
@@ -2567,9 +2552,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "architecture_architecture",
       "community": 0,
-      "norm_label": "system architecture"
+      "norm_label": "system architecture",
+      "id": "architecture_architecture"
     },
     {
       "label": "Supabase Realtime (WebSocket)",
@@ -2580,9 +2565,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "architecture_supabase_realtime",
       "community": 0,
-      "norm_label": "supabase realtime (websocket)"
+      "norm_label": "supabase realtime (websocket)",
+      "id": "architecture_supabase_realtime"
     },
     {
       "label": "Telemetry Data Flow & Alert Logic",
@@ -2593,9 +2578,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "architecture_telemetry_data_flow",
       "community": 2,
-      "norm_label": "telemetry data flow & alert logic"
+      "norm_label": "telemetry data flow & alert logic",
+      "id": "architecture_telemetry_data_flow"
     },
     {
       "label": "Emergency Button Flow",
@@ -2606,9 +2591,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "architecture_emergency_button",
       "community": 2,
-      "norm_label": "emergency button flow"
+      "norm_label": "emergency button flow",
+      "id": "architecture_emergency_button"
     },
     {
       "label": "Domain Glossary",
@@ -2619,9 +2604,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_glossary",
-      "community": 2,
-      "norm_label": "domain glossary"
+      "community": 8,
+      "norm_label": "domain glossary",
+      "id": "glossary_glossary"
     },
     {
       "label": "BIB / Participant Number",
@@ -2632,9 +2617,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_bib",
-      "community": 2,
-      "norm_label": "bib / participant number"
+      "community": 8,
+      "norm_label": "bib / participant number",
+      "id": "glossary_bib"
     },
     {
       "label": "Cut-Off Time (COT)",
@@ -2645,9 +2630,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_cut_off_time",
-      "community": 2,
-      "norm_label": "cut-off time (cot)"
+      "community": 8,
+      "norm_label": "cut-off time (cot)",
+      "id": "glossary_cut_off_time"
     },
     {
       "label": "Did Not Start (DNS)",
@@ -2658,9 +2643,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_did_not_start",
-      "community": 2,
-      "norm_label": "did not start (dns)"
+      "community": 8,
+      "norm_label": "did not start (dns)",
+      "id": "glossary_did_not_start"
     },
     {
       "label": "Did Not Finish (DNF)",
@@ -2671,9 +2656,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_did_not_finish",
-      "community": 2,
-      "norm_label": "did not finish (dnf)"
+      "community": 8,
+      "norm_label": "did not finish (dnf)",
+      "id": "glossary_did_not_finish"
     },
     {
       "label": "Disqualified (DQ)",
@@ -2684,9 +2669,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_disqualified",
-      "community": 2,
-      "norm_label": "disqualified (dq)"
+      "community": 8,
+      "norm_label": "disqualified (dq)",
+      "id": "glossary_disqualified"
     },
     {
       "label": "Provisional vs Official",
@@ -2697,9 +2682,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_provisional_vs_official",
-      "community": 2,
-      "norm_label": "provisional vs official"
+      "community": 8,
+      "norm_label": "provisional vs official",
+      "id": "glossary_provisional_vs_official"
     },
     {
       "label": "Backlog / Buffer Location (Backfill)",
@@ -2710,9 +2695,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_backlog_buffer_location",
-      "community": 2,
-      "norm_label": "backlog / buffer location (backfill)"
+      "community": 8,
+      "norm_label": "backlog / buffer location (backfill)",
+      "id": "glossary_backlog_buffer_location"
     },
     {
       "label": "Offline Priority Score",
@@ -2723,9 +2708,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_offline_priority_score",
-      "community": 4,
-      "norm_label": "offline priority score"
+      "community": 2,
+      "norm_label": "offline priority score",
+      "id": "glossary_offline_priority_score"
     },
     {
       "label": "Geofencing & Out-of-Route",
@@ -2736,9 +2721,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_geofencing_out_of_route",
-      "community": 2,
-      "norm_label": "geofencing & out-of-route"
+      "community": 8,
+      "norm_label": "geofencing & out-of-route",
+      "id": "glossary_geofencing_out_of_route"
     },
     {
       "label": "Telemetry",
@@ -2749,9 +2734,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "glossary_telemetry",
-      "community": 2,
-      "norm_label": "telemetry"
+      "community": 8,
+      "norm_label": "telemetry",
+      "id": "glossary_telemetry"
     },
     {
       "label": "Project Overview",
@@ -2762,9 +2747,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "project_overview_project_overview",
       "community": 0,
-      "norm_label": "project overview"
+      "norm_label": "project overview",
+      "id": "project_overview_project_overview"
     },
     {
       "label": "Super Admin (Role)",
@@ -2775,9 +2760,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "project_overview_super_admin",
-      "community": 7,
-      "norm_label": "super admin (role)"
+      "community": 6,
+      "norm_label": "super admin (role)",
+      "id": "project_overview_super_admin"
     },
     {
       "label": "Admin Event / Operator (Role)",
@@ -2788,9 +2773,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "project_overview_admin_operator",
       "community": 0,
-      "norm_label": "admin event / operator (role)"
+      "norm_label": "admin event / operator (role)",
+      "id": "project_overview_admin_operator"
     },
     {
       "label": "Field Staff / Checkpoint Crew (Role)",
@@ -2801,9 +2786,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "project_overview_field_staff",
       "community": 0,
-      "norm_label": "field staff / checkpoint crew (role)"
+      "norm_label": "field staff / checkpoint crew (role)",
+      "id": "project_overview_field_staff"
     },
     {
       "label": "Participant (Role)",
@@ -2814,9 +2799,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "project_overview_participant",
       "community": 0,
-      "norm_label": "participant (role)"
+      "norm_label": "participant (role)",
+      "id": "project_overview_participant"
     },
     {
       "label": "00-INDEX Knowledge Map",
@@ -2827,9 +2812,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "index_00_index",
       "community": 0,
-      "norm_label": "00-index knowledge map"
+      "norm_label": "00-index knowledge map",
+      "id": "index_00_index"
     },
     {
       "label": "Graphify (auto knowledge graph)",
@@ -2840,9 +2825,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "index_graphify",
       "community": 0,
-      "norm_label": "graphify (auto knowledge graph)"
+      "norm_label": "graphify (auto knowledge graph)",
+      "id": "index_graphify"
     },
     {
       "label": "Current State Snapshot",
@@ -2853,9 +2838,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "context_current_state",
       "community": 0,
-      "norm_label": "current state snapshot"
+      "norm_label": "current state snapshot",
+      "id": "context_current_state"
     },
     {
       "label": "ADR-001 Tech Stack MVP",
@@ -2866,9 +2851,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "decisions_adr_001_tech_stack_mvp",
       "community": 0,
-      "norm_label": "adr-001 tech stack mvp"
+      "norm_label": "adr-001 tech stack mvp",
+      "id": "decisions_adr_001_tech_stack_mvp"
     },
     {
       "label": "Supabase-centric Stack Decision",
@@ -2879,9 +2864,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "decisions_adr_001_supabase_centric_stack",
       "community": 0,
-      "norm_label": "supabase-centric stack decision"
+      "norm_label": "supabase-centric stack decision",
+      "id": "decisions_adr_001_supabase_centric_stack"
     },
     {
       "label": "Mobile App",
@@ -2892,9 +2877,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_mobile_app_mobile_app",
       "community": 0,
-      "norm_label": "mobile app"
+      "norm_label": "mobile app",
+      "id": "components_mobile_app_mobile_app"
     },
     {
       "label": "BIB + PIN Authentication",
@@ -2905,9 +2890,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_mobile_app_bib_pin_auth",
-      "community": 2,
-      "norm_label": "bib + pin authentication"
+      "community": 8,
+      "norm_label": "bib + pin authentication",
+      "id": "components_mobile_app_bib_pin_auth"
     },
     {
       "label": "Quick Help / Emergency Chat",
@@ -2918,9 +2903,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_mobile_app_quick_help",
       "community": 2,
-      "norm_label": "quick help / emergency chat"
+      "norm_label": "quick help / emergency chat",
+      "id": "components_mobile_app_quick_help"
     },
     {
       "label": "Checkpoint Crew Mode (Scan QR/BIB)",
@@ -2931,9 +2916,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_mobile_app_checkpoint_crew_mode",
       "community": 0,
-      "norm_label": "checkpoint crew mode (scan qr/bib)"
+      "norm_label": "checkpoint crew mode (scan qr/bib)",
+      "id": "components_mobile_app_checkpoint_crew_mode"
     },
     {
       "label": "Device Ingestion Adapter",
@@ -2944,9 +2929,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_device_ingestion_adapter_device_ingestion_adapter",
-      "community": 2,
-      "norm_label": "device ingestion adapter"
+      "community": 0,
+      "norm_label": "device ingestion adapter",
+      "id": "components_device_ingestion_adapter_device_ingestion_adapter"
     },
     {
       "label": "Adapter Pattern (Protocol Parser)",
@@ -2957,9 +2942,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_device_ingestion_adapter_adapter_pattern",
-      "community": 2,
-      "norm_label": "adapter pattern (protocol parser)"
+      "community": 0,
+      "norm_label": "adapter pattern (protocol parser)",
+      "id": "components_device_ingestion_adapter_adapter_pattern"
     },
     {
       "label": "Backfill / Backlog Handling Logic",
@@ -2970,9 +2955,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_device_ingestion_adapter_backfill_logic",
-      "community": 2,
-      "norm_label": "backfill / backlog handling logic"
+      "community": 8,
+      "norm_label": "backfill / backlog handling logic",
+      "id": "components_device_ingestion_adapter_backfill_logic"
     },
     {
       "label": "Supabase Backend Component",
@@ -2983,9 +2968,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_supabase_backend",
       "community": 0,
-      "norm_label": "supabase backend component"
+      "norm_label": "supabase backend component",
+      "id": "components_supabase_backend_supabase_backend"
     },
     {
       "label": "PostgreSQL Relational Schema",
@@ -2996,9 +2981,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_db_schema",
-      "community": 0,
-      "norm_label": "postgresql relational schema"
+      "community": 2,
+      "norm_label": "postgresql relational schema",
+      "id": "components_supabase_backend_db_schema"
     },
     {
       "label": "location_update table",
@@ -3009,9 +2994,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_location_update",
       "community": 2,
-      "norm_label": "location_update table"
+      "norm_label": "location_update table",
+      "id": "components_supabase_backend_location_update"
     },
     {
       "label": "operational_alert table",
@@ -3022,9 +3007,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_operational_alert",
-      "community": 4,
-      "norm_label": "operational_alert table"
+      "community": 2,
+      "norm_label": "operational_alert table",
+      "id": "components_supabase_backend_operational_alert"
     },
     {
       "label": "tracker table",
@@ -3035,9 +3020,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_tracker",
-      "community": 0,
-      "norm_label": "tracker table"
+      "community": 2,
+      "norm_label": "tracker table",
+      "id": "components_supabase_backend_tracker"
     },
     {
       "label": "Ranking & Result Status Logic",
@@ -3048,9 +3033,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_ranking_logic",
-      "community": 2,
-      "norm_label": "ranking & result status logic"
+      "community": 8,
+      "norm_label": "ranking & result status logic",
+      "id": "components_supabase_backend_ranking_logic"
     },
     {
       "label": "30-Day Data Retention Policy",
@@ -3061,9 +3046,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_supabase_backend_data_retention",
       "community": 0,
-      "norm_label": "30-day data retention policy"
+      "norm_label": "30-day data retention policy",
+      "id": "components_supabase_backend_data_retention"
     },
     {
       "label": "Dashboard UI",
@@ -3074,9 +3059,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_dashboard_ui",
       "community": 0,
-      "norm_label": "dashboard ui"
+      "norm_label": "dashboard ui",
+      "id": "components_dashboard_ui_dashboard_ui"
     },
     {
       "label": "Leaflet.js Live Map",
@@ -3087,9 +3072,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_leaflet_map",
       "community": 0,
-      "norm_label": "leaflet.js live map"
+      "norm_label": "leaflet.js live map",
+      "id": "components_dashboard_ui_leaflet_map"
     },
     {
       "label": "Operational Alert Workflow",
@@ -3100,9 +3085,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_alert_workflow",
-      "community": 4,
-      "norm_label": "operational alert workflow"
+      "community": 2,
+      "norm_label": "operational alert workflow",
+      "id": "components_dashboard_ui_alert_workflow"
     },
     {
       "label": "Timeline / Replay Mode",
@@ -3113,9 +3098,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_timeline_replay",
       "community": 2,
-      "norm_label": "timeline / replay mode"
+      "norm_label": "timeline / replay mode",
+      "id": "components_dashboard_ui_timeline_replay"
     },
     {
       "label": "Official PDF/CSV Export",
@@ -3126,9 +3111,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_pdf_export",
       "community": 0,
-      "norm_label": "official pdf/csv export"
+      "norm_label": "official pdf/csv export",
+      "id": "components_dashboard_ui_pdf_export"
     },
     {
       "label": "Sleek Dark Mode Design (Inter/Outfit)",
@@ -3139,9 +3124,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "components_dashboard_ui_dark_mode_design",
       "community": 0,
-      "norm_label": "sleek dark mode design (inter/outfit)"
+      "norm_label": "sleek dark mode design (inter/outfit)",
+      "id": "components_dashboard_ui_dark_mode_design"
     },
     {
       "label": "Session: Scaffold 3 Apps",
@@ -3152,9 +3137,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "sessions_2026_07_04_scaffold_apps",
       "community": 0,
-      "norm_label": "session: scaffold 3 apps"
+      "norm_label": "session: scaffold 3 apps",
+      "id": "sessions_2026_07_04_scaffold_apps"
     },
     {
       "label": "Session: PRD Processing & Sync",
@@ -3165,9 +3150,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "sessions_2026_07_04_proses_prd",
       "community": 0,
-      "norm_label": "session: prd processing & sync"
+      "norm_label": "session: prd processing & sync",
+      "id": "sessions_2026_07_04_proses_prd"
     },
     {
       "label": "Session: Setup MCP Supabase",
@@ -3178,9 +3163,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "sessions_2026_07_04_setup_mcp_supabase",
       "community": 0,
-      "norm_label": "session: setup mcp supabase"
+      "norm_label": "session: setup mcp supabase",
+      "id": "sessions_2026_07_04_setup_mcp_supabase"
     },
     {
       "label": "Session: Scaffolding Monorepo & DB Schema",
@@ -3191,9 +3176,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "sessions_2026_07_04_scaffolding_db",
       "community": 0,
-      "norm_label": "session: scaffolding monorepo & db schema"
+      "norm_label": "session: scaffolding monorepo & db schema",
+      "id": "sessions_2026_07_04_scaffolding_db"
     },
     {
       "label": "MCP server supabase-gps",
@@ -3204,9 +3189,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "sessions_2026_07_04_setup_mcp_supabase_supabase_gps",
       "community": 0,
-      "norm_label": "mcp server supabase-gps"
+      "norm_label": "mcp server supabase-gps",
+      "id": "sessions_2026_07_04_setup_mcp_supabase_supabase_gps"
     },
     {
       "label": "packages/shared (types & constants)",
@@ -3217,9 +3202,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "shared_shared_package",
-      "community": 2,
-      "norm_label": "packages/shared (types & constants)"
+      "community": 8,
+      "norm_label": "packages/shared (types & constants)",
+      "id": "shared_shared_package"
     },
     {
       "label": "apps/ingestion (TCP Gateway)",
@@ -3230,9 +3215,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "ingestion_ingestion_app",
-      "community": 2,
-      "norm_label": "apps/ingestion (tcp gateway)"
+      "community": 0,
+      "norm_label": "apps/ingestion (tcp gateway)",
+      "id": "ingestion_ingestion_app"
     },
     {
       "label": "apps/dashboard (Vite+React)",
@@ -3243,9 +3228,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "dashboard_dashboard_app",
       "community": 0,
-      "norm_label": "apps/dashboard (vite+react)"
+      "norm_label": "apps/dashboard (vite+react)",
+      "id": "dashboard_dashboard_app"
     },
     {
       "label": "Dashboard index.html entry",
@@ -3256,9 +3241,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "dashboard_index_html",
       "community": 0,
-      "norm_label": "dashboard index.html entry"
+      "norm_label": "dashboard index.html entry",
+      "id": "dashboard_index_html"
     },
     {
       "label": "apps/mobile (Expo/React Native)",
@@ -3269,9 +3254,9 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "mobile_mobile_app_code",
       "community": 0,
-      "norm_label": "apps/mobile (expo/react native)"
+      "norm_label": "apps/mobile (expo/react native)",
+      "id": "mobile_mobile_app_code"
     },
     {
       "label": "ADR-002 Ingestion Protocol (planned)",
@@ -3282,9 +3267,504 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "decisions_adr_002_ingestion_protocol",
-      "community": 2,
-      "norm_label": "adr-002 ingestion protocol (planned)"
+      "community": 0,
+      "norm_label": "adr-002 ingestion protocol (planned)",
+      "id": "decisions_adr_002_ingestion_protocol"
+    },
+    {
+      "label": "settings.json",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L1",
+      "id": "claude_settings_json",
+      "community": 17,
+      "norm_label": "settings.json"
+    },
+    {
+      "label": "extraKnownMarketplaces",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L2",
+      "id": "claude_settings_extraknownmarketplaces",
+      "community": 17,
+      "norm_label": "extraknownmarketplaces"
+    },
+    {
+      "label": "ponytail",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L3",
+      "id": "claude_settings_extraknownmarketplaces_ponytail",
+      "community": 17,
+      "norm_label": "ponytail"
+    },
+    {
+      "label": "source",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L5",
+      "id": "claude_settings_source_source",
+      "community": 17,
+      "norm_label": "source"
+    },
+    {
+      "label": "repo",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L6",
+      "id": "claude_settings_source_repo",
+      "community": 17,
+      "norm_label": "repo"
+    },
+    {
+      "label": "enabledPlugins",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L10",
+      "id": "claude_settings_enabledplugins",
+      "community": 17,
+      "norm_label": "enabledplugins"
+    },
+    {
+      "label": "ponytail@ponytail",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": "L11",
+      "id": "claude_settings_enabledplugins_ponytail_ponytail",
+      "community": 17,
+      "norm_label": "ponytail@ponytail"
+    },
+    {
+      "label": "simulate.mjs",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L1",
+      "id": "apps_ingestion_scripts_simulate_mjs",
+      "community": 16,
+      "norm_label": "simulate.mjs"
+    },
+    {
+      "label": "PORT",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L6",
+      "id": "scripts_simulate_port",
+      "community": 16,
+      "norm_label": "port"
+    },
+    {
+      "label": "STEPS",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L7",
+      "id": "scripts_simulate_steps",
+      "community": 16,
+      "norm_label": "steps"
+    },
+    {
+      "label": "INTERVAL",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L8",
+      "id": "scripts_simulate_interval",
+      "community": 16,
+      "norm_label": "interval"
+    },
+    {
+      "label": "START",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L9",
+      "id": "scripts_simulate_start",
+      "community": 16,
+      "norm_label": "start"
+    },
+    {
+      "label": "END",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L10",
+      "id": "scripts_simulate_end",
+      "community": 16,
+      "norm_label": "end"
+    },
+    {
+      "label": "DEVICES",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L11",
+      "id": "scripts_simulate_devices",
+      "community": 16,
+      "norm_label": "devices"
+    },
+    {
+      "label": "sock",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L13",
+      "id": "scripts_simulate_sock",
+      "community": 16,
+      "norm_label": "sock"
+    },
+    {
+      "label": "Row",
+      "file_type": "code",
+      "source_file": "apps/dashboard/src/App.tsx",
+      "source_location": "L8",
+      "id": "src_app_row",
+      "community": 13,
+      "norm_label": "row"
+    },
+    {
+      "label": "Claude Settings (ponytail plugin)",
+      "file_type": "code",
+      "source_file": ".claude/settings.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "settings",
+      "community": 29,
+      "norm_label": "claude settings (ponytail plugin)"
+    },
+    {
+      "label": "Seed: Jakarta Urban Cycling Challenge",
+      "file_type": "code",
+      "source_file": "supabase/seed.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "supabase_seed",
+      "community": 9,
+      "norm_label": "seed: jakarta urban cycling challenge"
+    },
+    {
+      "label": "Migration 0003 RLS Policies",
+      "file_type": "code",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies",
+      "community": 9,
+      "norm_label": "migration 0003 rls policies"
+    },
+    {
+      "label": "apply_participant_progress() trigger fn",
+      "file_type": "code",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies_apply_participant_progress",
+      "community": 9,
+      "norm_label": "apply_participant_progress() trigger fn"
+    },
+    {
+      "label": "mark_dns_participants() cron fn",
+      "file_type": "code",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies_mark_dns_participants",
+      "community": 30,
+      "norm_label": "mark_dns_participants() cron fn"
+    },
+    {
+      "label": "is_staff() RLS helper",
+      "file_type": "code",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies_is_staff",
+      "community": 31,
+      "norm_label": "is_staff() rls helper"
+    },
+    {
+      "label": "current_app_role() RLS helper",
+      "file_type": "code",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies_current_app_role",
+      "community": 32,
+      "norm_label": "current_app_role() rls helper"
+    },
+    {
+      "label": "Demo anon read-only policy (vertical slice)",
+      "file_type": "rationale",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "migrations_0003_rls_policies_demo_anon_read",
+      "community": 9,
+      "norm_label": "demo anon read-only policy (vertical slice)"
+    },
+    {
+      "label": "@gps/ingestion package.json",
+      "file_type": "code",
+      "source_file": "apps/ingestion/package.json",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "ingestion_package",
+      "community": 9,
+      "norm_label": "@gps/ingestion package.json"
+    },
+    {
+      "label": "simulate.mjs demo GPS driver",
+      "file_type": "code",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "scripts_simulate",
+      "community": 9,
+      "norm_label": "simulate.mjs demo gps driver"
+    },
+    {
+      "label": "Dashboard App.tsx (Leaflet realtime map)",
+      "file_type": "code",
+      "source_file": "apps/dashboard/src/App.tsx",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "src_app",
+      "community": 9,
+      "norm_label": "dashboard app.tsx (leaflet realtime map)"
+    },
+    {
+      "label": "Implementation Plan \u2014 Demo Internal Dashboard",
+      "file_type": "document",
+      "source_file": "docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan",
+      "community": 19,
+      "norm_label": "implementation plan \u2014 demo internal dashboard"
+    },
+    {
+      "label": "Desain Demo Internal Dashboard Simulasi GPS",
+      "file_type": "document",
+      "source_file": "docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "specs_2026_07_21_internal_simulation_dashboard_design",
+      "community": 19,
+      "norm_label": "desain demo internal dashboard simulasi gps"
+    },
+    {
+      "label": "00-INDEX Peta Pengetahuan",
+      "file_type": "document",
+      "source_file": "knowledge/00-INDEX.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "knowledge_00_index",
+      "community": 9,
+      "norm_label": "00-index peta pengetahuan"
+    },
+    {
+      "label": "ADR-002 Model RLS & Auth",
+      "file_type": "document",
+      "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "decisions_adr_002_rls_auth_model",
+      "community": 9,
+      "norm_label": "adr-002 model rls & auth"
+    },
+    {
+      "label": "Sesi: Verifikasi MCP & Persiapan Apply",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-04-verifikasi-mcp-apply-persiapan.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_04_verifikasi_mcp_apply_persiapan",
+      "community": 9,
+      "norm_label": "sesi: verifikasi mcp & persiapan apply"
+    },
+    {
+      "label": "Sesi: Audit Status Implementasi",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-21-audit-status-implementasi.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_21_audit_status_implementasi",
+      "community": 9,
+      "norm_label": "sesi: audit status implementasi"
+    },
+    {
+      "label": "Sesi: Rencana Implementasi Demo Dashboard",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-21-rencana-implementasi-demo-dashboard.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_21_rencana_implementasi_demo_dashboard",
+      "community": 19,
+      "norm_label": "sesi: rencana implementasi demo dashboard"
+    },
+    {
+      "label": "Sesi: Apply Migration 0001 & 0002",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-04-apply-migration.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_04_apply_migration",
+      "community": 9,
+      "norm_label": "sesi: apply migration 0001 & 0002"
+    },
+    {
+      "label": "Sesi: Fix Runtime Ingestion + Isi .env",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_22_fix_ingestion_runtime_env",
+      "community": 9,
+      "norm_label": "sesi: fix runtime ingestion + isi .env"
+    },
+    {
+      "label": "Sesi: Publish Repository ke GitHub",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-21-publish-repository-github.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_21_publish_repository_github",
+      "community": 33,
+      "norm_label": "sesi: publish repository ke github"
+    },
+    {
+      "label": "Sesi: RLS 0003 + Vertical Slice Realtime",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "community": 9,
+      "norm_label": "sesi: rls 0003 + vertical slice realtime"
+    },
+    {
+      "label": "Sesi: Desain Demo Dashboard Simulasi",
+      "file_type": "document",
+      "source_file": "knowledge/Sessions/2026-07-21-desain-demo-dashboard-simulasi.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "sessions_2026_07_21_desain_demo_dashboard_simulasi",
+      "community": 19,
+      "norm_label": "sesi: desain demo dashboard simulasi"
+    },
+    {
+      "label": "Supabase Backend",
+      "file_type": "concept",
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "supabase_backend",
+      "community": 9,
+      "norm_label": "supabase backend"
+    },
+    {
+      "label": "Device Ingestion Adapter",
+      "file_type": "concept",
+      "source_file": "knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "device_ingestion_adapter",
+      "community": 9,
+      "norm_label": "device ingestion adapter"
+    },
+    {
+      "label": "TrackerDataSource abstraction",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "tracker_data_source",
+      "community": 19,
+      "norm_label": "trackerdatasource abstraction"
+    },
+    {
+      "label": "Simulation Engine (deterministic in-browser)",
+      "file_type": "concept",
+      "source_file": "docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md",
+      "source_location": null,
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null,
+      "id": "simulation_engine",
+      "community": 19,
+      "norm_label": "simulation engine (deterministic in-browser)"
     }
   ],
   "links": [
@@ -3304,9 +3784,9 @@
       "source_file": ".claude/settings.local.json",
       "source_location": "L59",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_settings_local_json",
-      "target": "claude_settings_local_enabledmcpjsonservers",
-      "confidence_score": 1.0
+      "target": "claude_settings_local_enabledmcpjsonservers"
     },
     {
       "relation": "contains",
@@ -4324,9 +4804,9 @@
       "source_file": ".mcp.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mcp_json",
-      "target": "gps_tracker_project_mcp_mcpservers",
-      "confidence_score": 1.0
+      "target": "gps_tracker_project_mcp_mcpservers"
     },
     {
       "relation": "contains",
@@ -4334,9 +4814,9 @@
       "source_file": ".claude/hooks/stop-reminder.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_hooks_stop_reminder_sh",
-      "target": "volumes_data_gps_tracker_project_claude_hooks_stop_reminder_sh__entry",
-      "confidence_score": 1.0
+      "target": "volumes_data_gps_tracker_project_claude_hooks_stop_reminder_sh__entry"
     },
     {
       "relation": "contains",
@@ -4344,9 +4824,9 @@
       "source_file": ".claude/hooks/session-start.sh",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "claude_hooks_session_start_sh",
-      "target": "volumes_data_gps_tracker_project_claude_hooks_session_start_sh__entry",
-      "confidence_score": 1.0
+      "target": "volumes_data_gps_tracker_project_claude_hooks_session_start_sh__entry"
     },
     {
       "relation": "contains",
@@ -4354,9 +4834,9 @@
       "source_file": "knowledge/graph/.obsidian/graph.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "knowledge_graph_obsidian_graph_json",
-      "target": "obsidian_graph_colorgroups",
-      "confidence_score": 1.0
+      "target": "obsidian_graph_colorgroups"
     },
     {
       "relation": "contains",
@@ -4364,9 +4844,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_name",
-      "confidence_score": 1.0
+      "target": "shared_package_name"
     },
     {
       "relation": "contains",
@@ -4374,9 +4854,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_version",
-      "confidence_score": 1.0
+      "target": "shared_package_version"
     },
     {
       "relation": "contains",
@@ -4384,9 +4864,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_private",
-      "confidence_score": 1.0
+      "target": "shared_package_private"
     },
     {
       "relation": "contains",
@@ -4394,9 +4874,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_type",
-      "confidence_score": 1.0
+      "target": "shared_package_type"
     },
     {
       "relation": "contains",
@@ -4404,9 +4884,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_main",
-      "confidence_score": 1.0
+      "target": "shared_package_main"
     },
     {
       "relation": "contains",
@@ -4414,9 +4894,9 @@
       "source_file": "packages/shared/package.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_package_json",
-      "target": "shared_package_types",
-      "confidence_score": 1.0
+      "target": "shared_package_types"
     },
     {
       "relation": "contains",
@@ -4424,9 +4904,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_trackerrole",
-      "confidence_score": 1.0
+      "target": "src_index_trackerrole"
     },
     {
       "relation": "contains",
@@ -4434,9 +4914,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_telemetrystatus",
-      "confidence_score": 1.0
+      "target": "src_index_telemetrystatus"
     },
     {
       "relation": "contains",
@@ -4444,9 +4924,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_resultstatus",
-      "confidence_score": 1.0
+      "target": "src_index_resultstatus"
     },
     {
       "relation": "contains",
@@ -4454,9 +4934,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_alertseverity",
-      "confidence_score": 1.0
+      "target": "src_index_alertseverity"
     },
     {
       "relation": "contains",
@@ -4464,9 +4944,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_alertstate",
-      "confidence_score": 1.0
+      "target": "src_index_alertstate"
     },
     {
       "relation": "contains",
@@ -4474,9 +4954,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_quickhelpkind",
-      "confidence_score": 1.0
+      "target": "src_index_quickhelpkind"
     },
     {
       "relation": "contains",
@@ -4484,9 +4964,9 @@
       "source_file": "packages/shared/src/index.ts",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "packages_shared_src_index_ts",
-      "target": "src_index_normalizedtelemetry",
-      "confidence_score": 1.0
+      "target": "src_index_normalizedtelemetry"
     },
     {
       "relation": "contains",
@@ -4494,9 +4974,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_name",
-      "confidence_score": 1.0
+      "target": "ingestion_package_name"
     },
     {
       "relation": "contains",
@@ -4504,9 +4984,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_version",
-      "confidence_score": 1.0
+      "target": "ingestion_package_version"
     },
     {
       "relation": "contains",
@@ -4514,9 +4994,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_private",
-      "confidence_score": 1.0
+      "target": "ingestion_package_private"
     },
     {
       "relation": "contains",
@@ -4524,9 +5004,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_type",
-      "confidence_score": 1.0
+      "target": "ingestion_package_type"
     },
     {
       "relation": "contains",
@@ -4534,9 +5014,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_scripts",
-      "confidence_score": 1.0
+      "target": "ingestion_package_scripts"
     },
     {
       "relation": "contains",
@@ -4544,9 +5024,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_dependencies",
-      "confidence_score": 1.0
+      "target": "ingestion_package_dependencies"
     },
     {
       "relation": "contains",
@@ -4554,9 +5034,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_package_json",
-      "target": "ingestion_package_devdependencies",
-      "confidence_score": 1.0
+      "target": "ingestion_package_devdependencies"
     },
     {
       "relation": "contains",
@@ -4564,9 +5044,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_scripts",
-      "target": "ingestion_package_scripts_dev",
-      "confidence_score": 1.0
+      "target": "ingestion_package_scripts_dev"
     },
     {
       "relation": "contains",
@@ -4574,9 +5054,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_scripts",
-      "target": "ingestion_package_scripts_start",
-      "confidence_score": 1.0
+      "target": "ingestion_package_scripts_start"
     },
     {
       "relation": "contains",
@@ -4584,9 +5064,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_scripts",
-      "target": "ingestion_package_scripts_typecheck",
-      "confidence_score": 1.0
+      "target": "ingestion_package_scripts_typecheck"
     },
     {
       "relation": "contains",
@@ -4594,9 +5074,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_dependencies",
-      "target": "ingestion_package_dependencies_supabase_supabase_js",
-      "confidence_score": 1.0
+      "target": "ingestion_package_dependencies_supabase_supabase_js"
     },
     {
       "relation": "contains",
@@ -4604,9 +5084,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_dependencies",
-      "target": "ingestion_package_dependencies_dotenv",
-      "confidence_score": 1.0
+      "target": "ingestion_package_dependencies_dotenv"
     },
     {
       "relation": "contains",
@@ -4614,9 +5094,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_devdependencies",
-      "target": "ingestion_package_devdependencies_types_node",
-      "confidence_score": 1.0
+      "target": "ingestion_package_devdependencies_types_node"
     },
     {
       "relation": "contains",
@@ -4624,9 +5104,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_devdependencies",
-      "target": "ingestion_package_devdependencies_tsx",
-      "confidence_score": 1.0
+      "target": "ingestion_package_devdependencies_tsx"
     },
     {
       "relation": "contains",
@@ -4634,9 +5114,9 @@
       "source_file": "apps/ingestion/package.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_package_devdependencies",
-      "target": "ingestion_package_devdependencies_typescript",
-      "confidence_score": 1.0
+      "target": "ingestion_package_devdependencies_typescript"
     },
     {
       "relation": "contains",
@@ -4644,9 +5124,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_tsconfig_json",
-      "target": "ingestion_tsconfig_compileroptions",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions"
     },
     {
       "relation": "contains",
@@ -4654,9 +5134,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_tsconfig_json",
-      "target": "ingestion_tsconfig_include",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_include"
     },
     {
       "relation": "contains",
@@ -4664,9 +5144,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_target",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_target"
     },
     {
       "relation": "contains",
@@ -4674,9 +5154,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_module",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_module"
     },
     {
       "relation": "contains",
@@ -4684,9 +5164,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_moduleresolution",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_moduleresolution"
     },
     {
       "relation": "contains",
@@ -4694,9 +5174,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_lib",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_lib"
     },
     {
       "relation": "contains",
@@ -4704,9 +5184,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_strict",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_strict"
     },
     {
       "relation": "contains",
@@ -4714,9 +5194,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_esmoduleinterop",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_esmoduleinterop"
     },
     {
       "relation": "contains",
@@ -4724,9 +5204,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_skiplibcheck",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_skiplibcheck"
     },
     {
       "relation": "contains",
@@ -4734,9 +5214,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_resolvejsonmodule",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_resolvejsonmodule"
     },
     {
       "relation": "contains",
@@ -4744,9 +5224,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_noemit",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_noemit"
     },
     {
       "relation": "contains",
@@ -4754,9 +5234,9 @@
       "source_file": "apps/ingestion/tsconfig.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "ingestion_tsconfig_compileroptions",
-      "target": "ingestion_tsconfig_compileroptions_types",
-      "confidence_score": 1.0
+      "target": "ingestion_tsconfig_compileroptions_types"
     },
     {
       "relation": "contains",
@@ -4764,9 +5244,9 @@
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_adapters_ts",
-      "target": "src_adapters_normalizedtelemetry",
-      "confidence_score": 1.0
+      "target": "src_adapters_normalizedtelemetry"
     },
     {
       "relation": "contains",
@@ -4774,9 +5254,9 @@
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_adapters_ts",
-      "target": "src_adapters_protocoladapter",
-      "confidence_score": 1.0
+      "target": "src_adapters_protocoladapter"
     },
     {
       "relation": "contains",
@@ -4784,9 +5264,9 @@
       "source_file": "apps/ingestion/src/adapters.ts",
       "source_location": "L24",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_adapters_ts",
-      "target": "src_adapters_jsontestadapter",
-      "confidence_score": 1.0
+      "target": "src_adapters_jsontestadapter"
     },
     {
       "relation": "imports_from",
@@ -4795,9 +5275,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "apps_ingestion_src_adapters_ts",
-      "confidence_score": 1.0
+      "target": "apps_ingestion_src_adapters_ts"
     },
     {
       "relation": "imports",
@@ -4806,9 +5286,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_adapters_normalizedtelemetry",
-      "confidence_score": 1.0
+      "target": "src_adapters_normalizedtelemetry"
     },
     {
       "relation": "imports",
@@ -4817,9 +5297,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_adapters_protocoladapter",
-      "confidence_score": 1.0
+      "target": "src_adapters_protocoladapter"
     },
     {
       "relation": "imports",
@@ -4828,9 +5308,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_adapters_jsontestadapter",
-      "confidence_score": 1.0
+      "target": "src_adapters_jsontestadapter"
     },
     {
       "relation": "contains",
@@ -4838,9 +5318,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_index_port",
-      "confidence_score": 1.0
+      "target": "src_index_port"
     },
     {
       "relation": "contains",
@@ -4848,9 +5328,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_index_persist",
-      "confidence_score": 1.0
+      "target": "src_index_persist"
     },
     {
       "relation": "contains",
@@ -4858,9 +5338,9 @@
       "source_file": "apps/ingestion/src/index.ts",
       "source_location": "L65",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_ingestion_src_index_ts",
-      "target": "src_index_server",
-      "confidence_score": 1.0
+      "target": "src_index_server"
     },
     {
       "relation": "contains",
@@ -4868,9 +5348,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_name",
-      "confidence_score": 1.0
+      "target": "dashboard_package_name"
     },
     {
       "relation": "contains",
@@ -4878,9 +5358,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_version",
-      "confidence_score": 1.0
+      "target": "dashboard_package_version"
     },
     {
       "relation": "contains",
@@ -4888,9 +5368,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_private",
-      "confidence_score": 1.0
+      "target": "dashboard_package_private"
     },
     {
       "relation": "contains",
@@ -4898,9 +5378,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_type",
-      "confidence_score": 1.0
+      "target": "dashboard_package_type"
     },
     {
       "relation": "contains",
@@ -4908,9 +5388,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_scripts",
-      "confidence_score": 1.0
+      "target": "dashboard_package_scripts"
     },
     {
       "relation": "contains",
@@ -4918,9 +5398,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_dependencies",
-      "confidence_score": 1.0
+      "target": "dashboard_package_dependencies"
     },
     {
       "relation": "contains",
@@ -4928,9 +5408,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_package_json",
-      "target": "dashboard_package_devdependencies",
-      "confidence_score": 1.0
+      "target": "dashboard_package_devdependencies"
     },
     {
       "relation": "contains",
@@ -4938,9 +5418,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_scripts",
-      "target": "dashboard_package_scripts_dev",
-      "confidence_score": 1.0
+      "target": "dashboard_package_scripts_dev"
     },
     {
       "relation": "contains",
@@ -4948,9 +5428,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_scripts",
-      "target": "dashboard_package_scripts_build",
-      "confidence_score": 1.0
+      "target": "dashboard_package_scripts_build"
     },
     {
       "relation": "contains",
@@ -4958,9 +5438,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_scripts",
-      "target": "dashboard_package_scripts_preview",
-      "confidence_score": 1.0
+      "target": "dashboard_package_scripts_preview"
     },
     {
       "relation": "contains",
@@ -4968,9 +5448,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_dependencies",
-      "target": "dashboard_package_dependencies_supabase_supabase_js",
-      "confidence_score": 1.0
+      "target": "dashboard_package_dependencies_supabase_supabase_js"
     },
     {
       "relation": "contains",
@@ -4978,9 +5458,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_dependencies",
-      "target": "dashboard_package_dependencies_leaflet",
-      "confidence_score": 1.0
+      "target": "dashboard_package_dependencies_leaflet"
     },
     {
       "relation": "contains",
@@ -4988,9 +5468,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_dependencies",
-      "target": "dashboard_package_dependencies_react",
-      "confidence_score": 1.0
+      "target": "dashboard_package_dependencies_react"
     },
     {
       "relation": "contains",
@@ -4998,9 +5478,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_dependencies",
-      "target": "dashboard_package_dependencies_react_dom",
-      "confidence_score": 1.0
+      "target": "dashboard_package_dependencies_react_dom"
     },
     {
       "relation": "contains",
@@ -5008,9 +5488,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_devdependencies",
-      "target": "dashboard_package_devdependencies_types_leaflet",
-      "confidence_score": 1.0
+      "target": "dashboard_package_devdependencies_types_leaflet"
     },
     {
       "relation": "contains",
@@ -5018,9 +5498,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L20",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_devdependencies",
-      "target": "mobile_package_devdependencies_types_react",
-      "confidence_score": 1.0
+      "target": "mobile_package_devdependencies_types_react"
     },
     {
       "relation": "contains",
@@ -5028,9 +5508,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_devdependencies",
-      "target": "dashboard_package_devdependencies_vitejs_plugin_react",
-      "confidence_score": 1.0
+      "target": "dashboard_package_devdependencies_vitejs_plugin_react"
     },
     {
       "relation": "contains",
@@ -5038,9 +5518,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_devdependencies",
-      "target": "dashboard_package_devdependencies_typescript",
-      "confidence_score": 1.0
+      "target": "dashboard_package_devdependencies_typescript"
     },
     {
       "relation": "contains",
@@ -5048,9 +5528,9 @@
       "source_file": "apps/dashboard/package.json",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_package_devdependencies",
-      "target": "dashboard_package_devdependencies_vite",
-      "confidence_score": 1.0
+      "target": "dashboard_package_devdependencies_vite"
     },
     {
       "relation": "contains",
@@ -5058,9 +5538,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_tsconfig_json",
-      "target": "dashboard_tsconfig_compileroptions",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions"
     },
     {
       "relation": "contains",
@@ -5068,9 +5548,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_tsconfig_json",
-      "target": "dashboard_tsconfig_include",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_include"
     },
     {
       "relation": "contains",
@@ -5078,9 +5558,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_target",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_target"
     },
     {
       "relation": "contains",
@@ -5088,9 +5568,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_usedefineforclassfields",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_usedefineforclassfields"
     },
     {
       "relation": "contains",
@@ -5098,9 +5578,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_lib",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_lib"
     },
     {
       "relation": "contains",
@@ -5108,9 +5588,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_module",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_module"
     },
     {
       "relation": "contains",
@@ -5118,9 +5598,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_skiplibcheck",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_skiplibcheck"
     },
     {
       "relation": "contains",
@@ -5128,9 +5608,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_moduleresolution",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_moduleresolution"
     },
     {
       "relation": "contains",
@@ -5138,9 +5618,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_resolvejsonmodule",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_resolvejsonmodule"
     },
     {
       "relation": "contains",
@@ -5148,9 +5628,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_isolatedmodules",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_isolatedmodules"
     },
     {
       "relation": "contains",
@@ -5158,9 +5638,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_noemit",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_noemit"
     },
     {
       "relation": "contains",
@@ -5168,9 +5648,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_jsx",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_jsx"
     },
     {
       "relation": "contains",
@@ -5178,9 +5658,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_strict",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_strict"
     },
     {
       "relation": "contains",
@@ -5188,9 +5668,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_nounusedlocals",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_nounusedlocals"
     },
     {
       "relation": "contains",
@@ -5198,9 +5678,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_nounusedparameters",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_nounusedparameters"
     },
     {
       "relation": "contains",
@@ -5208,9 +5688,9 @@
       "source_file": "apps/dashboard/tsconfig.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "dashboard_tsconfig_compileroptions",
-      "target": "dashboard_tsconfig_compileroptions_nofallthroughcasesinswitch",
-      "confidence_score": 1.0
+      "target": "dashboard_tsconfig_compileroptions_nofallthroughcasesinswitch"
     },
     {
       "relation": "imports_from",
@@ -5219,9 +5699,9 @@
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_app_tsx",
-      "target": "apps_dashboard_src_lib_supabase_ts",
-      "confidence_score": 1.0
+      "target": "apps_dashboard_src_lib_supabase_ts"
     },
     {
       "relation": "imports",
@@ -5230,9 +5710,9 @@
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_app_tsx",
-      "target": "lib_supabase_issupabaseconfigured",
-      "confidence_score": 1.0
+      "target": "lib_supabase_issupabaseconfigured"
     },
     {
       "relation": "contains",
@@ -5240,19 +5720,19 @@
       "source_file": "apps/dashboard/src/App.tsx",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_app_tsx",
-      "target": "src_app_jakarta_ucc",
-      "confidence_score": 1.0
+      "target": "src_app_jakarta_ucc"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "apps/dashboard/src/App.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_app_tsx",
-      "target": "src_app_app",
-      "confidence_score": 1.0
+      "target": "src_app_app"
     },
     {
       "relation": "imports_from",
@@ -5261,8 +5741,18 @@
       "source_file": "apps/dashboard/src/main.tsx",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_main_tsx",
-      "target": "apps_dashboard_src_app_tsx",
+      "target": "apps_dashboard_src_app_tsx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/dashboard/src/App.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "apps_dashboard_src_app_tsx",
+      "target": "src_app_row",
       "confidence_score": 1.0
     },
     {
@@ -5271,9 +5761,9 @@
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_lib_supabase_ts",
-      "target": "lib_supabase_url",
-      "confidence_score": 1.0
+      "target": "lib_supabase_url"
     },
     {
       "relation": "contains",
@@ -5281,9 +5771,9 @@
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_lib_supabase_ts",
-      "target": "lib_supabase_anonkey",
-      "confidence_score": 1.0
+      "target": "lib_supabase_anonkey"
     },
     {
       "relation": "contains",
@@ -5291,9 +5781,9 @@
       "source_file": "apps/dashboard/src/lib/supabase.ts",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_dashboard_src_lib_supabase_ts",
-      "target": "lib_supabase_issupabaseconfigured",
-      "confidence_score": 1.0
+      "target": "lib_supabase_issupabaseconfigured"
     },
     {
       "relation": "contains",
@@ -5301,9 +5791,9 @@
       "source_file": "apps/mobile/App.tsx",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_app_tsx",
-      "target": "mobile_app_app",
-      "confidence_score": 1.0
+      "target": "mobile_app_app"
     },
     {
       "relation": "contains",
@@ -5311,9 +5801,9 @@
       "source_file": "apps/mobile/App.tsx",
       "source_location": "L29",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_app_tsx",
-      "target": "mobile_app_styles",
-      "confidence_score": 1.0
+      "target": "mobile_app_styles"
     },
     {
       "relation": "imports_from",
@@ -5322,9 +5812,9 @@
       "source_file": "apps/mobile/index.ts",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_index_ts",
-      "target": "apps_mobile_app_tsx",
-      "confidence_score": 1.0
+      "target": "apps_mobile_app_tsx"
     },
     {
       "relation": "contains",
@@ -5332,9 +5822,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_app_json",
-      "target": "mobile_app_expo",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo"
     },
     {
       "relation": "contains",
@@ -5342,9 +5832,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_name",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_name"
     },
     {
       "relation": "contains",
@@ -5352,9 +5842,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_slug",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_slug"
     },
     {
       "relation": "contains",
@@ -5362,9 +5852,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_version",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_version"
     },
     {
       "relation": "contains",
@@ -5372,9 +5862,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_orientation",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_orientation"
     },
     {
       "relation": "contains",
@@ -5382,9 +5872,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_icon",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_icon"
     },
     {
       "relation": "contains",
@@ -5392,9 +5882,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_userinterfacestyle",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_userinterfacestyle"
     },
     {
       "relation": "contains",
@@ -5402,9 +5892,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_ios",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_ios"
     },
     {
       "relation": "contains",
@@ -5412,9 +5902,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_android",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_android"
     },
     {
       "relation": "contains",
@@ -5422,9 +5912,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo",
-      "target": "mobile_app_expo_web",
-      "confidence_score": 1.0
+      "target": "mobile_app_expo_web"
     },
     {
       "relation": "contains",
@@ -5432,9 +5922,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L10",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo_ios",
-      "target": "mobile_app_ios_supportstablet",
-      "confidence_score": 1.0
+      "target": "mobile_app_ios_supportstablet"
     },
     {
       "relation": "contains",
@@ -5442,9 +5932,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo_android",
-      "target": "mobile_app_android_adaptiveicon",
-      "confidence_score": 1.0
+      "target": "mobile_app_android_adaptiveicon"
     },
     {
       "relation": "contains",
@@ -5452,9 +5942,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo_android",
-      "target": "mobile_app_android_predictivebackgestureenabled",
-      "confidence_score": 1.0
+      "target": "mobile_app_android_predictivebackgestureenabled"
     },
     {
       "relation": "contains",
@@ -5462,9 +5952,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L14",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_android_adaptiveicon",
-      "target": "mobile_app_adaptiveicon_backgroundcolor",
-      "confidence_score": 1.0
+      "target": "mobile_app_adaptiveicon_backgroundcolor"
     },
     {
       "relation": "contains",
@@ -5472,9 +5962,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_android_adaptiveicon",
-      "target": "mobile_app_adaptiveicon_foregroundimage",
-      "confidence_score": 1.0
+      "target": "mobile_app_adaptiveicon_foregroundimage"
     },
     {
       "relation": "contains",
@@ -5482,9 +5972,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_android_adaptiveicon",
-      "target": "mobile_app_adaptiveicon_backgroundimage",
-      "confidence_score": 1.0
+      "target": "mobile_app_adaptiveicon_backgroundimage"
     },
     {
       "relation": "contains",
@@ -5492,9 +5982,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_android_adaptiveicon",
-      "target": "mobile_app_adaptiveicon_monochromeimage",
-      "confidence_score": 1.0
+      "target": "mobile_app_adaptiveicon_monochromeimage"
     },
     {
       "relation": "contains",
@@ -5502,9 +5992,9 @@
       "source_file": "apps/mobile/app.json",
       "source_location": "L22",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_app_expo_web",
-      "target": "mobile_app_web_favicon",
-      "confidence_score": 1.0
+      "target": "mobile_app_web_favicon"
     },
     {
       "relation": "contains",
@@ -5512,9 +6002,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_name",
-      "confidence_score": 1.0
+      "target": "mobile_package_name"
     },
     {
       "relation": "contains",
@@ -5522,9 +6012,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_version",
-      "confidence_score": 1.0
+      "target": "mobile_package_version"
     },
     {
       "relation": "contains",
@@ -5532,9 +6022,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_main",
-      "confidence_score": 1.0
+      "target": "mobile_package_main"
     },
     {
       "relation": "contains",
@@ -5542,9 +6032,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_dependencies",
-      "confidence_score": 1.0
+      "target": "mobile_package_dependencies"
     },
     {
       "relation": "contains",
@@ -5552,9 +6042,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L11",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_devdependencies",
-      "confidence_score": 1.0
+      "target": "mobile_package_devdependencies"
     },
     {
       "relation": "contains",
@@ -5562,9 +6052,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L15",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_scripts",
-      "confidence_score": 1.0
+      "target": "mobile_package_scripts"
     },
     {
       "relation": "contains",
@@ -5572,9 +6062,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L21",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_package_json",
-      "target": "mobile_package_private",
-      "confidence_score": 1.0
+      "target": "mobile_package_private"
     },
     {
       "relation": "contains",
@@ -5582,9 +6072,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_dependencies",
-      "target": "mobile_package_dependencies_expo",
-      "confidence_score": 1.0
+      "target": "mobile_package_dependencies_expo"
     },
     {
       "relation": "contains",
@@ -5592,9 +6082,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L7",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_dependencies",
-      "target": "mobile_package_dependencies_expo_status_bar",
-      "confidence_score": 1.0
+      "target": "mobile_package_dependencies_expo_status_bar"
     },
     {
       "relation": "contains",
@@ -5602,9 +6092,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L8",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_dependencies",
-      "target": "mobile_package_dependencies_react",
-      "confidence_score": 1.0
+      "target": "mobile_package_dependencies_react"
     },
     {
       "relation": "contains",
@@ -5612,9 +6102,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_dependencies",
-      "target": "mobile_package_dependencies_react_native",
-      "confidence_score": 1.0
+      "target": "mobile_package_dependencies_react_native"
     },
     {
       "relation": "contains",
@@ -5622,9 +6112,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_devdependencies",
-      "target": "mobile_package_devdependencies_types_react",
-      "confidence_score": 1.0
+      "target": "mobile_package_devdependencies_types_react"
     },
     {
       "relation": "contains",
@@ -5632,9 +6122,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L13",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_devdependencies",
-      "target": "mobile_package_devdependencies_typescript",
-      "confidence_score": 1.0
+      "target": "mobile_package_devdependencies_typescript"
     },
     {
       "relation": "contains",
@@ -5642,9 +6132,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L16",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_scripts",
-      "target": "mobile_package_scripts_start",
-      "confidence_score": 1.0
+      "target": "mobile_package_scripts_start"
     },
     {
       "relation": "contains",
@@ -5652,9 +6142,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L17",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_scripts",
-      "target": "mobile_package_scripts_android",
-      "confidence_score": 1.0
+      "target": "mobile_package_scripts_android"
     },
     {
       "relation": "contains",
@@ -5662,9 +6152,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L18",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_scripts",
-      "target": "mobile_package_scripts_ios",
-      "confidence_score": 1.0
+      "target": "mobile_package_scripts_ios"
     },
     {
       "relation": "contains",
@@ -5672,9 +6162,9 @@
       "source_file": "apps/mobile/package.json",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_package_scripts",
-      "target": "mobile_package_scripts_web",
-      "confidence_score": 1.0
+      "target": "mobile_package_scripts_web"
     },
     {
       "relation": "contains",
@@ -5682,9 +6172,9 @@
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L2",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_tsconfig_json",
-      "target": "mobile_tsconfig_extends",
-      "confidence_score": 1.0
+      "target": "mobile_tsconfig_extends"
     },
     {
       "relation": "contains",
@@ -5692,9 +6182,9 @@
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "apps_mobile_tsconfig_json",
-      "target": "mobile_tsconfig_compileroptions",
-      "confidence_score": 1.0
+      "target": "mobile_tsconfig_compileroptions"
     },
     {
       "relation": "contains",
@@ -5702,9 +6192,9 @@
       "source_file": "apps/mobile/tsconfig.json",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "mobile_tsconfig_compileroptions",
-      "target": "mobile_tsconfig_compileroptions_strict",
-      "confidence_score": 1.0
+      "target": "mobile_tsconfig_compileroptions_strict"
     },
     {
       "relation": "references",
@@ -6457,6 +6947,66 @@
       "target": "sessions_2026_07_04_scaffold_apps"
     },
     {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Context/Current-State.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "context_current_state",
+      "target": "migrations_0003_rls_policies"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-21-audit-status-implementasi.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_21_audit_status_implementasi",
+      "target": "context_current_state"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Context/Current-State.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "context_current_state",
+      "target": "decisions_adr_002_rls_auth_model"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Context/Current-State.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "context_current_state",
+      "target": "specs_2026_07_21_internal_simulation_dashboard_design"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Context/Current-State.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "context_current_state",
+      "target": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/00-INDEX.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "knowledge_00_index",
+      "target": "context_current_state"
+    },
+    {
       "relation": "rationale_for",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
@@ -6895,50 +7445,496 @@
       "weight": 1.0,
       "source": "dashboard_index_html",
       "target": "dashboard_dashboard_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "source": "claude_settings_json",
+      "target": "claude_settings_extraknownmarketplaces",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "claude_settings_json",
+      "target": "claude_settings_enabledplugins",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "claude_settings_extraknownmarketplaces",
+      "target": "claude_settings_extraknownmarketplaces_ponytail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "claude_settings_extraknownmarketplaces_ponytail",
+      "target": "claude_settings_source_source",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "claude_settings_source_source",
+      "target": "claude_settings_source_repo",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".claude/settings.json",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "claude_settings_enabledplugins",
+      "target": "claude_settings_enabledplugins_ponytail_ponytail",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_port",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_steps",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L8",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_interval",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L9",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_start",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L10",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_end",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L11",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_devices",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "apps_ingestion_scripts_simulate_mjs",
+      "target": "scripts_simulate_sock",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "scripts_simulate",
+      "target": "supabase_seed"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/dashboard/src/App.tsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "src_app",
+      "target": "supabase_seed"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "migrations_0003_rls_policies_apply_participant_progress",
+      "target": "supabase_seed"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "supabase_seed"
+    },
+    {
+      "relation": "rationale_for",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "decisions_adr_002_rls_auth_model",
+      "target": "migrations_0003_rls_policies"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "migrations_0003_rls_policies",
+      "target": "supabase_backend"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-04-apply-migration.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_04_apply_migration",
+      "target": "migrations_0003_rls_policies"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "migrations_0003_rls_policies"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.65,
+      "source_file": "supabase/migrations/0003_rls_policies.sql",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "migrations_0003_rls_policies_apply_participant_progress",
+      "target": "src_app"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/dashboard/src/App.tsx",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "src_app",
+      "target": "migrations_0003_rls_policies_demo_anon_read"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "decisions_adr_002_rls_auth_model",
+      "target": "migrations_0003_rls_policies_demo_anon_read"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_fix_ingestion_runtime_env",
+      "target": "ingestion_package"
+    },
+    {
+      "relation": "shares_data_with",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "scripts_simulate",
+      "target": "src_app"
+    },
+    {
+      "relation": "semantically_similar_to",
+      "confidence": "INFERRED",
+      "confidence_score": 0.75,
+      "source_file": "apps/ingestion/scripts/simulate.mjs",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "scripts_simulate",
+      "target": "simulation_engine"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "scripts_simulate"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "src_app"
+    },
+    {
+      "relation": "cites",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan",
+      "target": "specs_2026_07_21_internal_simulation_dashboard_design"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan",
+      "target": "tracker_data_source"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan",
+      "target": "simulation_engine"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-21-rencana-implementasi-demo-dashboard.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_21_rencana_implementasi_demo_dashboard",
+      "target": "plans_2026_07_21_internal_simulation_dashboard_implementation_plan"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "specs_2026_07_21_internal_simulation_dashboard_design",
+      "target": "tracker_data_source"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "specs_2026_07_21_internal_simulation_dashboard_design",
+      "target": "simulation_engine"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-21-desain-demo-dashboard-simulasi.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_21_desain_demo_dashboard_simulasi",
+      "target": "specs_2026_07_21_internal_simulation_dashboard_design"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/00-INDEX.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "knowledge_00_index",
+      "target": "decisions_adr_002_rls_auth_model"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/00-INDEX.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "knowledge_00_index",
+      "target": "sessions_2026_07_22_rls_policies_vertical_slice"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "decisions_adr_002_rls_auth_model",
+      "target": "supabase_backend"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "decisions_adr_002_rls_auth_model"
+    },
+    {
+      "relation": "references",
+      "confidence": "INFERRED",
+      "confidence_score": 0.85,
+      "source_file": "knowledge/Sessions/2026-07-04-verifikasi-mcp-apply-persiapan.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_04_verifikasi_mcp_apply_persiapan",
+      "target": "sessions_2026_07_04_apply_migration"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_fix_ingestion_runtime_env",
+      "target": "sessions_2026_07_21_audit_status_implementasi"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-21-rencana-implementasi-demo-dashboard.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_21_rencana_implementasi_demo_dashboard",
+      "target": "sessions_2026_07_21_desain_demo_dashboard_simulasi"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-04-apply-migration.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_04_apply_migration",
+      "target": "supabase_backend"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-fix-ingestion-runtime-env.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_fix_ingestion_runtime_env",
+      "target": "device_ingestion_adapter"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md",
+      "source_location": null,
+      "weight": 1.0,
+      "source": "sessions_2026_07_22_rls_policies_vertical_slice",
+      "target": "sessions_2026_07_22_fix_ingestion_runtime_env"
     }
   ],
   "hyperedges": [
     {
-      "id": "monorepo_apps_scaffold",
-      "label": "Monorepo Apps Scaffold",
+      "id": "vertical_slice_realtime_flow",
+      "label": "Vertical Slice Realtime (seed to dashboard)",
       "nodes": [
-        "dashboard_dashboard_app",
-        "ingestion_ingestion_app",
-        "mobile_mobile_app_code",
-        "shared_shared_package"
+        "supabase_seed",
+        "scripts_simulate",
+        "src_app",
+        "migrations_0003_rls_policies"
       ],
       "relation": "participate_in",
       "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "knowledge/Sessions/2026-07-04-scaffold-apps.md"
+      "confidence_score": 0.75,
+      "source_file": "knowledge/Sessions/2026-07-22-rls-policies-vertical-slice.md"
     },
     {
-      "id": "telemetry_ingestion_flow",
-      "label": "Telemetry Ingestion & Alert Flow",
+      "id": "rls_auth_model_decision",
+      "label": "RLS Auth Model (ADR-002 realized in 0003)",
       "nodes": [
-        "components_device_ingestion_adapter_device_ingestion_adapter",
-        "components_supabase_backend_location_update",
-        "architecture_supabase_realtime",
-        "components_dashboard_ui_dashboard_ui"
-      ],
-      "relation": "participate_in",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "knowledge/Architecture.md"
-    },
-    {
-      "id": "adr_001_stack_components",
-      "label": "ADR-001 Supabase-centric Stack",
-      "nodes": [
-        "decisions_adr_001_tech_stack_mvp",
-        "components_supabase_backend_supabase_backend",
-        "components_dashboard_ui_leaflet_map",
-        "mobile_mobile_app_code"
+        "decisions_adr_002_rls_auth_model",
+        "migrations_0003_rls_policies",
+        "migrations_0003_rls_policies_demo_anon_read"
       ],
       "relation": "form",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "knowledge/Decisions/ADR-001-tech-stack-mvp.md"
+      "confidence": "EXTRACTED",
+      "confidence_score": 0.75,
+      "source_file": "knowledge/Decisions/ADR-002-rls-auth-model.md"
     }
-  ]
+  ],
+  "built_at_commit": "420752c65d06f442d492d5a28f5947f560de09fc"
 }

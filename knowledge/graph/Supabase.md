@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Realtime Backend & Playback"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Realtime_Backend__Playback
+  - community/Mobile_Chat__Device
 ---
 
 # Supabase
@@ -14,4 +14,4 @@ tags:
 - [[PostgreSQL]] - `conceptually_related_to` [EXTRACTED]
 - [[Supabase Realtime]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Realtime_Backend__Playback
+#graphify/concept #graphify/EXTRACTED #community/Mobile_Chat__Device

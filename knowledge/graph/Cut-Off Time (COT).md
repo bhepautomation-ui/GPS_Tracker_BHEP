@@ -1,17 +1,17 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "rationale"
-community: "Event Structure & Routing"
+community: "Race Rules & Results"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Event_Structure__Routing
+  - community/Race_Rules__Results
 ---
 
 # Cut-Off Time (COT)
 
 ## Connections
 - [[Checkpoint]] - `conceptually_related_to` [EXTRACTED]
-- [[Operational Alert]] - `conceptually_related_to` [EXTRACTED]
+- [[operational_alert table]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Event_Structure__Routing
+#graphify/rationale #graphify/EXTRACTED #community/Race_Rules__Results

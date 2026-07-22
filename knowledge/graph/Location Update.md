@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Mobile App & Tracker Ingestion"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Mobile_App__Tracker_Ingestion
+  - community/Mobile_Chat__Device
 ---
 
 # Location Update
@@ -19,4 +19,4 @@ tags:
 - [[Tracker (entity)]] - `shares_data_with` [EXTRACTED]
 - [[Tracking Device (record)]] - `shares_data_with` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Mobile_App__Tracker_Ingestion
+#graphify/concept #graphify/EXTRACTED #community/Mobile_Chat__Device

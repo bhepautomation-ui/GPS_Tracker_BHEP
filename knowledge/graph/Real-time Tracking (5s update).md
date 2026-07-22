@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "rationale"
-community: "Realtime Backend & Playback"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/rationale
   - graphify/INFERRED
-  - community/Realtime_Backend__Playback
+  - community/Mobile_Chat__Device
 ---
 
 # Real-time Tracking (5s update)
@@ -15,4 +15,4 @@ tags:
 - [[Real-time Tracking (Glossary)]] - `semantically_similar_to` [INFERRED]
 - [[Supabase Realtime]] - `conceptually_related_to` [INFERRED]
 
-#graphify/rationale #graphify/INFERRED #community/Realtime_Backend__Playback
+#graphify/rationale #graphify/INFERRED #community/Mobile_Chat__Device

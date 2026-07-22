@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Mobile App & Tracker Ingestion"
+community: "Participant Metrics & Ranking"
 tags:
   - graphify/concept
   - graphify/INFERRED
-  - community/Mobile_App__Tracker_Ingestion
+  - community/Participant_Metrics__Ranking
 ---
 
 # Participant Metrics
@@ -15,4 +15,4 @@ tags:
 - [[Telemetry]] - `semantically_similar_to` [INFERRED]
 - [[Tracker (entity)]] - `shares_data_with` [EXTRACTED]
 
-#graphify/concept #graphify/INFERRED #community/Mobile_App__Tracker_Ingestion
+#graphify/concept #graphify/INFERRED #community/Participant_Metrics__Ranking

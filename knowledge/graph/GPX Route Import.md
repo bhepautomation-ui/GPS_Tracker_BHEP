@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Event Structure & Routing"
+community: "Event & Route Domain"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Event_Structure__Routing
+  - community/Event__Route_Domain
 ---
 
 # GPX Route Import
@@ -13,4 +13,4 @@ tags:
 ## Connections
 - [[Route]] - `references` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Event_Structure__Routing
+#graphify/concept #graphify/EXTRACTED #community/Event__Route_Domain

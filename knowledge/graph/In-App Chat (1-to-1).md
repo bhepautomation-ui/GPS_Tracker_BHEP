@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Communication & Privacy"
+community: "Mobile, Chat & Device"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Communication__Privacy
+  - community/Mobile_Chat__Device
 ---
 
 # In-App Chat (1-to-1)
@@ -17,4 +17,4 @@ tags:
 - [[Share Current Location in Chat]] - `conceptually_related_to` [EXTRACTED]
 - [[WhatsApp Call Redirect]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Communication__Privacy
+#graphify/concept #graphify/EXTRACTED #community/Mobile_Chat__Device

@@ -1,17 +1,17 @@
 ---
-source_file: "2026-07-03-gps-tracking-event-prd.md"
-type: "concept"
-community: "Dashboard & Result Publishing"
+source_file: "apps/dashboard/package.json"
+type: "code"
+community: "Dashboard Dependencies"
+location: "L13"
 tags:
-  - graphify/concept
-  - graphify/INFERRED
-  - community/Dashboard__Result_Publishing
+  - graphify/code
+  - graphify/EXTRACTED
+  - community/Dashboard_Dependencies
 ---
 
-# Leaflet
+# leaflet
 
 ## Connections
-- [[AdminOperator Dashboard]] - `implements` [INFERRED]
-- [[OpenStreetMap Tiles]] - `conceptually_related_to` [EXTRACTED]
+- [[dependencies_1]] - `contains` [EXTRACTED]
 
-#graphify/concept #graphify/INFERRED #community/Dashboard__Result_Publishing
+#graphify/code #graphify/EXTRACTED #community/Dashboard_Dependencies

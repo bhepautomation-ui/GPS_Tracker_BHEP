@@ -1,11 +1,11 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "concept"
-community: "Operational Alerts & Warnings"
+community: "Dashboard & Export"
 tags:
   - graphify/concept
   - graphify/EXTRACTED
-  - community/Operational_Alerts__Warnings
+  - community/Dashboard__Export
 ---
 
 # Admin Event / Operator Dashboard
@@ -14,4 +14,4 @@ tags:
 - [[AdminOperator Dashboard]] - `conceptually_related_to` [EXTRACTED]
 - [[Warning Follow-up Workflow]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/concept #graphify/EXTRACTED #community/Operational_Alerts__Warnings
+#graphify/concept #graphify/EXTRACTED #community/Dashboard__Export

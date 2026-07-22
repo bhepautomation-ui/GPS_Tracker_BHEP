@@ -1,11 +1,11 @@
 ---
 source_file: "knowledge/Glossary.md"
 type: "concept"
-community: "Mobile App & Tracker Ingestion"
+community: "Participant Metrics & Ranking"
 tags:
   - graphify/concept
   - graphify/INFERRED
-  - community/Mobile_App__Tracker_Ingestion
+  - community/Participant_Metrics__Ranking
 ---
 
 # Ingestion
@@ -14,4 +14,4 @@ tags:
 - [[Flexible Protocol Adapter Architecture]] - `semantically_similar_to` [INFERRED]
 - [[Telemetry]] - `conceptually_related_to` [INFERRED]
 
-#graphify/concept #graphify/INFERRED #community/Mobile_App__Tracker_Ingestion
+#graphify/concept #graphify/INFERRED #community/Participant_Metrics__Ranking

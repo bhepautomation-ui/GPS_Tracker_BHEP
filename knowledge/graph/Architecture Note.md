@@ -1,11 +1,11 @@
 ---
 source_file: "knowledge/Architecture.md"
 type: "document"
-community: "Docs & Context System"
+community: "Architecture & Docs Hub"
 tags:
   - graphify/document
   - graphify/EXTRACTED
-  - community/Docs__Context_System
+  - community/Architecture__Docs_Hub
 ---
 
 # Architecture Note
@@ -15,4 +15,4 @@ tags:
 - [[ADR Template]] - `references` [EXTRACTED]
 - [[Project Overview]] - `references` [EXTRACTED]
 
-#graphify/document #graphify/EXTRACTED #community/Docs__Context_System
+#graphify/document #graphify/EXTRACTED #community/Architecture__Docs_Hub

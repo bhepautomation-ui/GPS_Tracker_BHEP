@@ -1,17 +1,17 @@
 ---
 source_file: "2026-07-03-gps-tracking-event-prd.md"
 type: "rationale"
-community: "Operational Alerts & Warnings"
+community: "Race Rules & Results"
 tags:
   - graphify/rationale
   - graphify/EXTRACTED
-  - community/Operational_Alerts__Warnings
+  - community/Race_Rules__Results
 ---
 
 # Medis Darurat (Emergency)
 
 ## Connections
-- [[Operational Alert]] - `conceptually_related_to` [EXTRACTED]
 - [[Quick Help Buttons]] - `conceptually_related_to` [EXTRACTED]
+- [[operational_alert table]] - `conceptually_related_to` [EXTRACTED]
 
-#graphify/rationale #graphify/EXTRACTED #community/Operational_Alerts__Warnings
+#graphify/rationale #graphify/EXTRACTED #community/Race_Rules__Results

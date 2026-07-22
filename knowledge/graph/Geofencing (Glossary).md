@@ -1,11 +1,11 @@
 ---
 source_file: "knowledge/Glossary.md"
 type: "concept"
-community: "Results, Ranking & Geofencing"
+community: "Race Rules & Results"
 tags:
   - graphify/concept
   - graphify/INFERRED
-  - community/Results_Ranking__Geofencing
+  - community/Race_Rules__Results
 ---
 
 # Geofencing (Glossary)
@@ -14,4 +14,4 @@ tags:
 - [[Geofencing  Radius Detection]] - `semantically_similar_to` [INFERRED]
 - [[Project Overview]] - `references` [EXTRACTED]
 
-#graphify/concept #graphify/INFERRED #community/Results_Ranking__Geofencing
+#graphify/concept #graphify/INFERRED #community/Race_Rules__Results
