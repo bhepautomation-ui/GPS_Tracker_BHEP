@@ -2,7 +2,7 @@
 title: Current State — Snapshot Kondisi Terkini
 type: context
 tags: [context, snapshot, source-of-truth]
-updated: 2026-07-21
+updated: 2026-07-22
 ---
 
 # 📍 Current State
@@ -35,6 +35,13 @@ data-source adapter. Spesifikasi sudah disetujui dan implementation plan 12 task
 lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
 [[2026-07-21-rencana-implementasi-demo-dashboard]].
 
+**Sesi 2026-07-22 (fix runtime + .env):** dua temuan audit 21 Juli ditutup.
+(1) `apps/ingestion/package.json` script `start` diperbaiki `node --loader tsx` → `tsx src/index.ts`
+(Node 22 drop `--loader`); smoke-test TCP :5055 dry-run lolos. (2) URL + anon key diambil langsung
+dari MCP `supabase-gps` → `.env` dashboard & mobile terisi penuh, `.env` ingestion terisi URL.
+Sisa satu blocker: `SUPABASE_SERVICE_ROLE_KEY` (secret, tidak diekspos MCP) harus diambil user.
+Lihat [[2026-07-22-fix-ingestion-runtime-env]].
+
 ## ✅ Sudah Selesai
 - Repository Git aktif dan baseline project sudah dipublikasikan ke
   `https://github.com/bhepautomation-ui/GPS_Tracker_BHEP` pada branch `main` (2026-07-21).
@@ -64,13 +71,15 @@ lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
   - `packages/shared`: tipe & konstanta domain. Log: [[2026-07-04-scaffold-apps]].
 
 ## 🔄 Sedang Berjalan
-- Struktur & scaffold siap; `.env` tiap app masih contoh (belum diisi kredensial nyata).
+- `.env` dashboard & mobile **terisi** (URL + anon key dari MCP). `.env` ingestion terisi URL,
+  `SUPABASE_SERVICE_ROLE_KEY` masih kosong → ingestion jalan mode DRY-RUN.
 - Dashboard masih UI shell statis; subscription Realtime, marker tracker, dan workflow alert belum dibuat.
 - Mobile masih landing page; tombol login, tracking lokasi, peta, warning, chat, dan checkpoint belum aktif.
 - Ingestion baru memakai `jsonTestAdapter`; adapter protokol perangkat nyata belum dipilih/dibuat.
-- `npm run start` ingestion saat ini gagal di Node 22 (`tsx` tidak lagi didukung melalui `--loader`).
-- MCP `supabase-gps` pernah terhubung dan berhasil dipakai untuk migration pada 4 Juli; konektor
-  yang tersedia saat audit 21 Juli tidak memiliki izin ke project GPS dan perlu dipulihkan setelah demo.
+- ~~`npm run start` ingestion gagal di Node 22 (`--loader`)~~ → **FIXED** 2026-07-22
+  (`tsx src/index.ts`), smoke-test TCP dry-run lolos. Lihat [[2026-07-22-fix-ingestion-runtime-env]].
+- MCP `supabase-gps` berfungsi lagi (2026-07-22): dipakai ambil URL + anon key. Konektor sempat
+  tak berizin saat audit 21 Juli, kini pulih.
 - Project target: **`dxjwwyklsektdmhgfvxx`** (ap-southeast-2) → **schema LIVE** (16 tabel, 2 migrasi).
 - ⚠️ **Catatan MCP:** ada 2 server Supabase. `supabase-gps` = project GPS (BENAR).
   `claude.ai Supabase` (bila muncul) = akun lain, hanya punya `lwconvafpleolowntqet`
@@ -80,8 +89,8 @@ lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
 ## ⏭️ Next Step (untuk sesi berikutnya)
 0. ✅ **SELESAI** — spesifikasi demo disetujui dan implementation plan dibuat.
 1. **Mulai Task 1 implementation plan**: baseline tooling, test, lint, dan reproducibility dashboard.
-2. **Setelah demo selesai**, pulihkan akses konektor Supabase dan verifikasi state cloud.
-3. **Setelah demo selesai**, perbaiki runtime ingestion dan konfigurasi `.env`.
+2. ✅ **SELESAI (2026-07-22)** — konektor Supabase pulih; runtime ingestion & `.env` diperbaiki.
+   Sisa: user tempel `service_role` ke `apps/ingestion/.env` untuk keluar dari mode DRY-RUN.
 4. **Setelah demo selesai**, buat RLS & trigger DB (`0003_rls_policies.sql`): policy peserta/panitia + fungsi
    auto-start/finish, auto-DNS, hitung `final_time_seconds`/`rank_in_category`, set `is_backfill`.
    **Sekalian tutup temuan advisor** (lihat ⚠️ di bawah).
@@ -99,7 +108,9 @@ lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
 - **WARN — postgis di schema `public`**: known, low-priority.
 
 ## ⚠️ Blocker / Keputusan Menunggu User
-- **Kredensial anon/service key** project `dxjwwyklsektdmhgfvxx` untuk isi `.env` tiap app.
-- **Akses konektor Supabase**: audit 2026-07-21 mendapat `You do not have permission` untuk
-  project `dxjwwyklsektdmhgfvxx`; status cloud terbaru belum terverifikasi.
+- **`SUPABASE_SERVICE_ROLE_KEY`** (secret) untuk `apps/ingestion/.env` — MCP hanya expose
+  anon/publishable. User ambil dari Supabase Dashboard → Project Settings → API → `service_role`.
+  (anon key untuk dashboard/mobile **sudah teratasi** via MCP `supabase-gps` 2026-07-22.)
+- ~~**Akses konektor Supabase** (audit 21 Juli `no permission`)~~ → konektor `supabase-gps` kembali
+  berfungsi 2026-07-22 (`get_project_url`/`get_publishable_keys` sukses ke `dxjwwyklsektdmhgfvxx`).
 - Layout monorepo sudah diputuskan: **self-contained per app, npm** (ACC user).

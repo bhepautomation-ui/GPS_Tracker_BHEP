@@ -47,6 +47,7 @@ PRD + kode. Output di `graphify-out/`:
 - [[2026-07-21-desain-demo-dashboard-simulasi]] — desain dan backlog demo internal dashboard berbasis simulator lokal
 - [[2026-07-21-rencana-implementasi-demo-dashboard]] — implementation plan 12 task untuk demo dashboard
 - [[2026-07-21-publish-repository-github]] — inisialisasi Git dan publikasi baseline ke GitHub
+- [[2026-07-22-fix-ingestion-runtime-env]] — fix runtime ingestion (Node 22) + isi `.env` 3 app via MCP
 
 
 ---
