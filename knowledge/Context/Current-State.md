@@ -35,6 +35,17 @@ data-source adapter. Spesifikasi sudah disetujui dan implementation plan 12 task
 lihat [[2026-07-21-desain-demo-dashboard-simulasi]] dan
 [[2026-07-21-rencana-implementasi-demo-dashboard]].
 
+**Sesi 2026-07-22 (RLS 0003 + vertical slice):** [[0003_rls_policies]] ter-apply ke
+`dxjwwyklsektdmhgfvxx` — enable RLS `app_user`, helper `is_staff()`/`current_app_role()`,
+policy panitia (`is_staff()` full), **demo anon read-only** 4 tabel realtime, trigger
+`apply_participant_progress` (auto-start/finish + `final_time_seconds` + `rank_in_category`),
+auto-DNS cron. Advisor: semua temuan yang bisa ditindak **ditutup** (termasuk 0028/0029 RPC
+exposure via revoke-from-role eksplisit); sisa hanya milik PostGIS + WARN intentional helper.
+Policy peserta **ditunda** ([[ADR-002-rls-auth-model]]). **Vertical slice TERBUKTI**: seed
+Jakarta UCC + 3 device → simulator kirim titik via gateway → 22 titik/3 tracker di DB, ranking
+benar (BIB102 rank1, BIB101 rank2); dashboard subscribe `location_update` + marker gerak
+(`build` ✓). Lihat [[2026-07-22-rls-policies-vertical-slice]].
+
 **Sesi 2026-07-22 (fix runtime + .env):** dua temuan audit 21 Juli ditutup.
 (1) `apps/ingestion/package.json` script `start` diperbaiki `node --loader tsx` → `tsx src/index.ts`
 (Node 22 drop `--loader`); smoke-test TCP :5055 dry-run lolos. (2) URL + anon key diambil langsung
@@ -80,7 +91,8 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
   (`tsx src/index.ts`), smoke-test TCP dry-run lolos. Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 - MCP `supabase-gps` berfungsi lagi (2026-07-22): dipakai ambil URL + anon key. Konektor sempat
   tak berizin saat audit 21 Juli, kini pulih.
-- Project target: **`dxjwwyklsektdmhgfvxx`** (ap-southeast-2) → **schema LIVE** (16 tabel, 2 migrasi).
+- Project target: **`dxjwwyklsektdmhgfvxx`** (ap-southeast-2) → **schema LIVE** (16 tabel, **3 migrasi**:
+  0001, 0002, 0003). `.env` ingestion terisi `service_role` → ingestion menulis nyata (bukan dry-run).
 - ⚠️ **Catatan MCP:** ada 2 server Supabase. `supabase-gps` = project GPS (BENAR).
   `claude.ai Supabase` (bila muncul) = akun lain, hanya punya `lwconvafpleolowntqet`
   (**R_event_Management RFID produksi** — JANGAN apply schema GPS ke sini). Selalu pakai `supabase-gps`.
@@ -91,26 +103,29 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 1. **Mulai Task 1 implementation plan**: baseline tooling, test, lint, dan reproducibility dashboard.
 2. ✅ **SELESAI (2026-07-22)** — konektor Supabase pulih; runtime ingestion & `.env` diperbaiki.
    Sisa: user tempel `service_role` ke `apps/ingestion/.env` untuk keluar dari mode DRY-RUN.
-4. **Setelah demo selesai**, buat RLS & trigger DB (`0003_rls_policies.sql`): policy peserta/panitia + fungsi
-   auto-start/finish, auto-DNS, hitung `final_time_seconds`/`rank_in_category`, set `is_backfill`.
-   **Sekalian tutup temuan advisor** (lihat ⚠️ di bawah).
-5. **Setelah demo selesai**, integrasikan dashboard ke Realtime `tracker`/`participant_metrics`/`operational_alert`,
-   render marker + panel alert (pakai skill `ui-ux-pro-max`).
-6. Seed event Jakarta UCC + kategori.
+3. ✅ **SELESAI (2026-07-22)** — [[0003_rls_policies]]: RLS panitia + demo-anon, trigger
+   auto-start/finish + `final_time_seconds`/`rank_in_category`, auto-DNS cron, advisor ditutup.
+   Policy peserta ditunda ([[ADR-002-rls-auth-model]]).
+4. ✅ **SELESAI (2026-07-22)** — vertical slice realtime terbukti (seed Jakarta UCC → ingestion →
+   dashboard marker gerak). Lihat [[2026-07-22-rls-policies-vertical-slice]].
+5. **Berikutnya:** ganti `demo_anon_read` → policy authenticated-panitia + login dashboard;
+   integrasi panel alert/metrics (skill `ui-ux-pro-max`); lanjut backlog 12-task demo dashboard.
+6. **Kemudian:** ADR mekanisme JWT peserta → policy peserta; adapter protokol perangkat nyata (ADR-003).
+   Catatan: trigger belum set `is_backfill` (sudah di-set di ingestion saat insert) — cek konsistensi.
 
-## ⚠️ Temuan Advisor Keamanan (tutup di [[0003_rls_policies]])
-- **ERROR — `app_user` RLS disabled.** Gap di `0001_init` (tabel ini kelewat dari daftar
-  `enable row level security`). Enable RLS + policy super_admin/admin.
-- **ERROR — `spatial_ref_sys` RLS disabled.** Tabel sistem PostGIS; low-priority (umum diterima).
-- **WARN — `purge_expired_event_data`**: (a) SECURITY DEFINER bisa dipanggil `anon`/`authenticated`
-  via RPC → `revoke execute from anon, authenticated`; (b) `search_path` mutable → set eksplisit.
-- **INFO ×15 — `rls_enabled_no_policy`**: diharapkan, policy menyusul di 0003.
-- **WARN — postgis di schema `public`**: known, low-priority.
+## ✅ Temuan Advisor Keamanan — DITUTUP di [[0003_rls_policies]] (2026-07-22)
+- ✅ `app_user` RLS enabled + policy self-read/super_admin.
+- ✅ `purge_expired_event_data`: revoke execute (dari public) + `search_path` fixed.
+- ✅ 15× `rls_enabled_no_policy`: policy panitia + demo-anon ditambahkan.
+- ✅ 0028/0029 RPC-exposure fungsi baru: revoke EXECUTE eksplisit dari anon/authenticated
+  (default-privileges Supabase auto-grant; revoke-from-public saja tak cukup).
+- ⏸️ Sengaja diterima (bukan milik kita / intentional): `spatial_ref_sys` RLS &
+  `postgis in public` (extension), `st_estimatedextent` (internal PostGIS),
+  WARN authenticated-executable pada `is_staff()`/`current_app_role()` (perlu utk RLS).
 
 ## ⚠️ Blocker / Keputusan Menunggu User
-- **`SUPABASE_SERVICE_ROLE_KEY`** (secret) untuk `apps/ingestion/.env` — MCP hanya expose
-  anon/publishable. User ambil dari Supabase Dashboard → Project Settings → API → `service_role`.
-  (anon key untuk dashboard/mobile **sudah teratasi** via MCP `supabase-gps` 2026-07-22.)
+- ~~**`SUPABASE_SERVICE_ROLE_KEY`**~~ → **TERISI** 2026-07-22 (user paste; ditulis ke
+  `apps/ingestion/.env`). Ingestion menulis nyata ke DB, terverifikasi via vertical slice.
 - ~~**Akses konektor Supabase** (audit 21 Juli `no permission`)~~ → konektor `supabase-gps` kembali
   berfungsi 2026-07-22 (`get_project_url`/`get_publishable_keys` sukses ke `dxjwwyklsektdmhgfvxx`).
 - Layout monorepo sudah diputuskan: **self-contained per app, npm** (ACC user).

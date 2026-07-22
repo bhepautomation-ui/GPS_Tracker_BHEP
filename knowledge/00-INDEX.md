@@ -26,6 +26,7 @@ updated: 2026-07-21
 
 ## 📐 Keputusan (ADR)
 - [[ADR-001-tech-stack-mvp]] — Pemilihan stack utama MVP (Supabase, React, React Native, Leaflet).
+- [[ADR-002-rls-auth-model]] — Model RLS & auth: panitia `is_staff()`, demo anon-read, policy peserta ditunda.
 
 ## 🕸️ Graph Otomatis (Graphify)
 Selain graph manual di atas, **Graphify** membangun graph pengetahuan otomatis dari
@@ -48,6 +49,7 @@ PRD + kode. Output di `graphify-out/`:
 - [[2026-07-21-rencana-implementasi-demo-dashboard]] — implementation plan 12 task untuk demo dashboard
 - [[2026-07-21-publish-repository-github]] — inisialisasi Git dan publikasi baseline ke GitHub
 - [[2026-07-22-fix-ingestion-runtime-env]] — fix runtime ingestion (Node 22) + isi `.env` 3 app via MCP
+- [[2026-07-22-rls-policies-vertical-slice]] — migration 0003 (RLS + trigger) + vertical slice realtime terbukti
 
 
 ---
