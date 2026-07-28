@@ -9,6 +9,7 @@ vi.mock('leaflet', () => {
   Object.assign(chain, {
     setView: self, addTo: self, bindPopup: self, setLatLng: self, remove: self, on: self,
   });
+  Object.assign(chain, { setStyle: self, remove: self });
   return {
     default: { map: () => chain, tileLayer: () => chain, circleMarker: () => chain, polyline: () => chain },
   };
@@ -24,7 +25,7 @@ describe('Dashboard shell', () => {
     // Tracker panel
     expect(screen.getByRole('heading', { name: 'Tracker' })).toBeInTheDocument();
     // Map workspace
-    expect(screen.getByText(/Rute UCC Demo/i)).toBeInTheDocument();
+    expect(screen.getByText(/Demo Loop UCC/i)).toBeInTheDocument();
     // Alert panel
     expect(screen.getByRole('heading', { name: 'Peringatan' })).toBeInTheDocument();
     // KPI bar

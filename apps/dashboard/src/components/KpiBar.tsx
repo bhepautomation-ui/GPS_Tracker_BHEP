@@ -1,19 +1,18 @@
 import { IconRadio, IconOffline, IconRoute, IconSiren, IconFlag } from './icons';
+import { useDashboard } from '../state/dashboardContext';
+import type { DashboardKpi } from '../domain/types';
 
-export type Kpis = {
-  online: number; total: number; delayedOffline: number;
-  offRoute: number; emergency: number; finished: number;
-};
-
-const cells = [
+type Cell = { key: keyof DashboardKpi; label: string; icon: (p: { className?: string }) => JSX.Element; tone: string };
+const cells: Cell[] = [
   { key: 'online', label: 'Online', icon: IconRadio, tone: 'accent' },
   { key: 'delayedOffline', label: 'Delayed / Offline', icon: IconOffline, tone: 'warn' },
   { key: 'offRoute', label: 'Off-route', icon: IconRoute, tone: 'warn' },
   { key: 'emergency', label: 'Emergency', icon: IconSiren, tone: 'crit' },
   { key: 'finished', label: 'Finished', icon: IconFlag, tone: '' },
-] as const;
+];
 
-export function KpiBar({ kpis }: { kpis: Kpis }) {
+export function KpiBar() {
+  const { kpis } = useDashboard();
   return (
     <div className="kpi" role="group" aria-label="Ringkasan KPI">
       {cells.map(({ key, label, icon: Icon, tone }) => (
