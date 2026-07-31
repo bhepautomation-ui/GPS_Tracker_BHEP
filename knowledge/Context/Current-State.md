@@ -53,6 +53,17 @@ dari MCP `supabase-gps` → `.env` dashboard & mobile terisi penuh, `.env` inges
 Sisa satu blocker: `SUPABASE_SERVICE_ROLE_KEY` (secret, tidak diekspos MCP) harus diambil user.
 Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 
+**Sesi 2026-07-31 ([[CR-004-demo-experience]] — demo experience, Increment 0–8 SELESAI):** brainstorm
+disepakati → demo stakeholder yang bisa diklik, satu `SimulationEngine` bersama lintas permukaan (SPA
+`pushState`). Increment: (0) SPA shell + engine bersama, (1) fasad auth, (2) scenario ultra fiktif
+generik "Meridian Divide" (point-to-point, 6 CP + Finish, Solo/Pairs/Crew, elevasi), (3) kartu detail
+kaya (`trackerDetail` pure), (4) grafik elevasi SVG, (5) leaderboard core, (6) public map demo (engine
+bersama + privasi rounding), (7) frame HP peserta + darurat round-trip lintas-view, (8) leaderboard
+splits per-CP + panah ↑↓. Dashboard `npm run check` PASS (**49 test**) + build PASS di tiap increment.
+Design doc: `docs/plans/2026-07-31-demo-experience-design.md`. **Ditunda (jujur):** trail Show/Hide,
+Compare side-by-side, uji jaringan lambat nyata. 14 commit lokal (Phase 7–17 + graphify + 9 demo) —
+**belum di-push** kecuali diminta.
+
 ## ✅ Sudah Selesai
 - Repository Git aktif dan baseline project sudah dipublikasikan ke
   `https://github.com/bhepautomation-ui/GPS_Tracker_BHEP` pada branch `main` (2026-07-21).
