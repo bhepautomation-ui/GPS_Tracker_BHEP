@@ -10,12 +10,18 @@
 |---|---|
 | Working brand | GPS Tracker BHEP |
 | Brand promise | **Live position. Clear decisions.** |
-| Primary Color | #B42318 — Signal Red |
-| Secondary Color | #171717 — Event Black |
-| Accent Color | #5C626B — Graphite |
+| Primary / CTA accent | #B42318 — Signal Red (`--accent`) |
+| Ink | #171717 — Event Black (`--text`) |
+| Neutral support | #5C626B — Graphite (`--text-dim`) |
 | Typeface | Inter, system sans-serif fallback |
 | Voice | Calm, precise, encouraging |
 | Mode | Light-first; no dark-mode or “AI glow” visual language for this product |
+
+> **Source of truth.** This document plus `apps/dashboard/src/styles/tokens.css` (where `--accent`
+> is Signal Red) define the palette. The auto-generated `design-system/gps-tracker-bhep/MASTER.md`
+> (orange/green defaults) is **superseded** by this document. Map components read the accent via
+> `lib/theme.ts` (`accentColor()`) so Leaflet routes/markers stay on `--accent` — the earlier teal
+> hardcode drift is resolved.
 
 ## 1. Brand Foundation
 
@@ -94,12 +100,12 @@ level of visibility, protected by clear privacy rules.
 
 ### Brand Personality
 
-| Trait | Description |
-|---|---|
-| **Calm** | Assured under operational pressure. |
-| **Precise** | Specific about time, status, and next actions. |
-| **Encouraging** | Human and positive without becoming casual or vague. |
-| **Respectful** | Explicit about consent, safety, and privacy boundaries. |
+| Trait | We are | We are not | Example |
+|---|---|---|---|
+| **Calm** | Assured under operational pressure | Alarmist or dramatic | “Medical alert needs attention.” |
+| **Precise** | Specific about time, state, and next action | Vague or hype-led | “Location updated 2 minutes ago.” |
+| **Encouraging** | Human and event-positive | Casual to the point of ambiguity | “You are on course for Checkpoint 3.” |
+| **Respectful** | Clear about privacy and consent | Surveillance-oriented | “Public positions are delayed to protect privacy.” |
 
 ### Core Attributes
 
@@ -108,13 +114,6 @@ level of visibility, protected by clear privacy rules.
 | **Map-first clarity** | Geographic context is the primary way users understand an event. |
 | **Operational trust** | Every material status has a clear source, time, and meaning. |
 | **Human safety** | Information helps teams respond without exaggerating system capability. |
-
-| Trait | We are | We are not | Example |
-|---|---|---|---|
-| Calm | Assured under pressure | Alarmist or dramatic | “Medical alert needs attention.” |
-| Precise | Specific about time, state, and next action | Vague or hype-led | “Location updated 2 minutes ago.” |
-| Encouraging | Human and event-positive | Casual to the point of ambiguity | “You are on course for Checkpoint 3.” |
-| Respectful | Clear about privacy and consent | Surveillance-oriented | “Public positions are delayed to protect privacy.” |
 
 ### Tone by context
 
@@ -142,23 +141,18 @@ and primary actions, and a restrained graphite-gray system for supporting inform
 | Signal Red Dark | #8F1C13 | Hover/active primary action and accessible red text. |
 | Signal Red Light | #FDEBEA | Red-tinted information surface. |
 
-### Secondary Colors
+### Ink and Neutrals
 
 | Name | Hex | Usage |
 |---|---:|---|
 | Event Black | #171717 | Headings, hero depth, and high-emphasis information. |
 | Charcoal | #2D2F33 | Supporting dark surface and control text. |
-| Graphite | #5C626B | Supporting visual emphasis and secondary controls. |
+| Graphite | #5C626B | Secondary controls and supporting text (`--text-dim`). |
+| Graphite Dark | #3E434A | Accessible gray text and active secondary state. |
 | Graphite Light | #E7E9EC | Quiet support surface and map UI. |
 | Steel Gray | #C9CDD2 | Borders and inactive controls. |
 
-### Accent Colors
-
-| Name | Hex | Usage |
-|---|---:|---|
-| Graphite | #5C626B | Accent for supporting UI, not primary CTA. |
-| Graphite Dark | #3E434A | Accessible gray text and active secondary state. |
-| Graphite Light | #E7E9EC | Accent surface. |
+Signal Red is the only brand accent — graphite tones are neutral support, never a second CTA colour.
 
 ### Neutral and semantic palette
 

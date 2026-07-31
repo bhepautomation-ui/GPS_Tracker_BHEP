@@ -4,6 +4,9 @@ import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { routesToGpx } from '../domain/gpx';
 import { PublicDemoMap } from './PublicDemoMap';
 import { useSharedSource } from '../state/sourceContext';
+import { accentColor } from '../lib/theme';
+
+const ACCENT = accentColor();
 
 // Follow the shared source: simulation → spectator map on the shared engine (no backend);
 // live → the Supabase privacy projection. This keeps the public map in step with Race Control.
@@ -95,7 +98,7 @@ function PublicSupabaseMap() {
     if (!routeLayer.current) return;
     routeLayer.current.clearLayers();
     for (const route of routes) {
-      L.geoJSON(route.geometry, { style: { color: '#0e7490', weight: 4, opacity: .75 } })
+      L.geoJSON(route.geometry, { style: { color: ACCENT, weight: 4, opacity: .75 } })
         .bindPopup(`<strong>${route.route_name}</strong><br>${route.category_name}`).addTo(routeLayer.current);
     }
   }, [routes]);
@@ -107,7 +110,7 @@ function PublicSupabaseMap() {
     for (const tracker of trackers) {
       const point: L.LatLngExpression = [tracker.latitude, tracker.longitude];
       points.push(point);
-      L.circleMarker(point, { radius: 7, color: '#075985', fillColor: '#22d3ee', fillOpacity: .9, weight: 2 })
+      L.circleMarker(point, { radius: 7, color: ACCENT, fillColor: ACCENT, fillOpacity: .9, weight: 2 })
         .bindPopup(`<strong>${tracker.bib ?? '—'} ${tracker.display_name}</strong><br>${tracker.category_name}<br>${tracker.public_status}`)
         .addTo(markers.current);
     }

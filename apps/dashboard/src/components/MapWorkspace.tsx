@@ -8,10 +8,12 @@ import { ElevationChart } from './ElevationChart';
 import { Leaderboard } from './Leaderboard';
 import { StatePanel } from './StatePanel';
 import { routeLengthMeters } from '../domain/geometry';
+import { accentColor } from '../lib/theme';
 
 const FRESH_COLOR: Record<Freshness, string> = {
   fresh: '#22c55e', delayed: '#eab308', stale: '#f59e0b', offline: '#6b7280', critical: '#ef4444',
 };
+const ACCENT = accentColor();
 export function MapWorkspace() {
   const { trackers, selectedBib, actions, routes, error, kpis, status } = useDashboard();
   const el = useRef<HTMLDivElement>(null);
@@ -38,7 +40,7 @@ export function MapWorkspace() {
     layer.clearLayers();
     for (const route of routes) {
       const points = route.points.map((point) => [point.lat, point.lng] as [number, number]);
-      L.polyline(points, { color: '#22d3ee', weight: 3, opacity: 0.55 }).addTo(layer);
+      L.polyline(points, { color: ACCENT, weight: 3, opacity: 0.55 }).addTo(layer);
       route.checkpoints.forEach((checkpoint) =>
         L.circleMarker([checkpoint.position.lat, checkpoint.position.lng], { radius: 4, color: '#8b90a0', fillColor: '#8b90a0', fillOpacity: 0.8 })
           .addTo(layer).bindPopup(checkpoint.name));
@@ -63,7 +65,7 @@ export function MapWorkspace() {
       let mk = markers.current.get(t.bib);
       if (mk) {
         mk.setLatLng(pos);
-        mk.setStyle({ color: selected ? '#22d3ee' : color, fillColor: color, weight: selected ? 4 : 2 });
+        mk.setStyle({ color: selected ? ACCENT : color, fillColor: color, weight: selected ? 4 : 2 });
       } else {
         mk = L.circleMarker(pos, { radius: 7, color, fillColor: color, fillOpacity: 0.9, weight: 2 })
           .addTo(m).bindPopup(`BIB ${t.bib} · ${t.name}`);

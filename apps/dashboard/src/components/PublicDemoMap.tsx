@@ -9,7 +9,9 @@ import { TrackerDetailCard } from './TrackerDetailCard';
 import { Leaderboard } from './Leaderboard';
 import { ElevationChart } from './ElevationChart';
 import { routeLengthMeters } from '../domain/geometry';
+import { accentColor } from '../lib/theme';
 
+const ACCENT = accentColor();
 const round3 = (v: number) => Math.round(v * 1000) / 1000;
 const COLOR: Record<Freshness, string> = {
   fresh: '#16a34a', delayed: '#ca8a04', stale: '#d97706', offline: '#6b7280', critical: '#dc2626',
@@ -49,7 +51,7 @@ export function PublicDemoMap() {
     const m = L.map(mapEl.current, { zoomControl: true, attributionControl: false }).setView([46.8, 9.2], 8);
     L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(m);
     const points = demoRoute.points.map((p) => [p.lat, p.lng] as [number, number]);
-    L.polyline(points, { color: '#0e7490', weight: 3, opacity: 0.6 }).addTo(m);
+    L.polyline(points, { color: ACCENT, weight: 3, opacity: 0.6 }).addTo(m);
     demoRoute.checkpoints.forEach((c) => L.circleMarker([c.position.lat, c.position.lng], { radius: 4, color: '#64748b', fillColor: '#64748b', fillOpacity: 0.8 }).addTo(m).bindPopup(c.name));
     m.fitBounds(L.latLngBounds(points), { padding: [40, 40] });
     map.current = m;
@@ -65,7 +67,7 @@ export function PublicDemoMap() {
       seen.add(t.bib);
       const pos: [number, number] = [t.position.lat, t.position.lng];
       const mk = markers.current.get(t.bib);
-      if (mk) { mk.setLatLng(pos); mk.setStyle({ color: t.bib === selectedBib ? '#0e7490' : COLOR[t.freshness], weight: t.bib === selectedBib ? 4 : 2 }); }
+      if (mk) { mk.setLatLng(pos); mk.setStyle({ color: t.bib === selectedBib ? ACCENT : COLOR[t.freshness], weight: t.bib === selectedBib ? 4 : 2 }); }
       else {
         const nm = L.circleMarker(pos, { radius: 7, color: COLOR[t.freshness], fillColor: COLOR[t.freshness], fillOpacity: 0.9, weight: 2 })
           .addTo(m).bindPopup(`#${t.startNo ?? t.bib} · ${t.name}`);
