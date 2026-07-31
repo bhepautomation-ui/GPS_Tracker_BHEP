@@ -27,8 +27,15 @@
       "output_tokens": 0,
       "files": 1,
       "note": "final chunk: Current-State.md"
+    },
+    {
+      "date": "2026-07-31T17:02:59.282675+00:00",
+      "input_tokens": 77663,
+      "output_tokens": 0,
+      "files": 35,
+      "note": "CR-004 demo increments: 31 code AST + 4 docs (1 chunk)"
     }
   ],
-  "total_input_tokens": 712186,
+  "total_input_tokens": 789849,
   "total_output_tokens": 0
 }
