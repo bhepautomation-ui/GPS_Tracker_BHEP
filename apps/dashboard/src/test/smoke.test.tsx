@@ -81,11 +81,12 @@ describe('Dashboard shell', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('menampilkan direktori event pada public map tanpa event yang dipilih', () => {
+  it('public map demo membaca engine bersama (privasi + GPX, tanpa backend)', () => {
     window.history.pushState({}, '', '/public');
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Live and upcoming events' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Open demo map/i })).toHaveAttribute('href', '/dashboard');
+    expect(screen.getByRole('heading', { name: /Meridian Divide/i })).toBeInTheDocument();
+    expect(screen.getByText(/delayed and rounded/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Download route \(GPX\)/i })).toBeInTheDocument();
     window.history.pushState({}, '', '/');
   });
 

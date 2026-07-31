@@ -11,6 +11,7 @@ import { LandingPage } from './components/LandingPage';
 import { AccessPage } from './components/AccessPage';
 import { useRoutePath, useLinkInterceptor } from './router';
 import { createDefaultSource } from './data/defaultSource';
+import { SourceContext } from './state/sourceContext';
 import type { TrackerDataSource } from './data/TrackerDataSource';
 
 export default function App() {
@@ -21,12 +22,20 @@ export default function App() {
   const sourceRef = useRef<TrackerDataSource>();
   if (!sourceRef.current) sourceRef.current = createDefaultSource();
 
+  return (
+    <SourceContext.Provider value={sourceRef.current}>
+      <Route path={path} source={sourceRef.current} />
+    </SourceContext.Provider>
+  );
+}
+
+function Route({ path, source }: { path: string; source: TrackerDataSource }) {
   if (path.startsWith('/public')) return <PublicTrackingPage />;
   if (path.startsWith('/login')) return <AccessPage mode="login" />;
   if (path.startsWith('/signup')) return <AccessPage mode="signup" />;
   if (!path.startsWith('/dashboard')) return <LandingPage />;
   return (
-    <DashboardProvider createSource={() => sourceRef.current!}>
+    <DashboardProvider createSource={() => source}>
       <DashboardShell />
     </DashboardProvider>
   );

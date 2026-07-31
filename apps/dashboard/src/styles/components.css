@@ -272,6 +272,11 @@
 .public-tracking select { min-height: 34px; color: var(--text); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 0 8px; }
 .public-tracking__content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: var(--sp-4); margin-top: var(--sp-4); }
 .public-tracking__content--light { display: block; }
+.public-tracking__mapwrap { position: relative; min-height: 540px; }
+.public-tracking__mapwrap .public-tracking__map { position: absolute; inset: 0; min-height: 0; }
+.public-tracking__mapwrap .detail-card { z-index: var(--z-overlay); }
+.public-tracking__board { margin-top: var(--sp-4); height: 620px; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.viewtabs--inline { position: static; transform: none; box-shadow: none; }
 .public-tracking__map { min-height: 540px; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--bg-map); }
 .public-tracking__list { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); overflow: auto; max-height: 540px; }
 .public-tracking__list h2 { position: sticky; top: 0; margin: 0; padding: var(--sp-3); background: var(--surface); border-bottom: 1px solid var(--border); font-size: var(--fs-md); }

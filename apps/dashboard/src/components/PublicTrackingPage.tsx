@@ -2,6 +2,15 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { routesToGpx } from '../domain/gpx';
+import { PublicDemoMap } from './PublicDemoMap';
+import { useSharedSource } from '../state/sourceContext';
+
+// Follow the shared source: simulation → spectator map on the shared engine (no backend);
+// live → the Supabase privacy projection. This keeps the public map in step with Race Control.
+export function PublicTrackingPage() {
+  const source = useSharedSource();
+  return source?.mode === 'live' ? <PublicSupabaseMap /> : <PublicDemoMap />;
+}
 import { IconRoute, IconSatellite } from './icons';
 
 type PublicTracker = {
@@ -28,7 +37,7 @@ const liveEvents = [
   { name: 'Lombok Coast to Coast', discipline: 'Endurance', place: 'Lombok, Indonesia', state: 'Registration open', className: 'public-event-card--island' },
 ];
 
-export function PublicTrackingPage() {
+function PublicSupabaseMap() {
   const eventId = new URLSearchParams(window.location.search).get('event');
   const [trackers, setTrackers] = useState<PublicTracker[]>([]);
   const [routes, setRoutes] = useState<PublicRoute[]>([]);

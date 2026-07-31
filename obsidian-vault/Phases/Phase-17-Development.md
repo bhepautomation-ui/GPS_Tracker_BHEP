@@ -290,6 +290,14 @@ updated: 2026-07-28
   workspace; klik baris → select tracker. Header event name diperbarui dari "Jakarta UCC" basi.
   Dashboard check PASS (47 test, +2 `leaderboard` +1 toggle) dan build PASS. **Compare + segmen
   per-CP + panah ↑↓ (Lapis B/C) = Increment 8.**
+- `DEMO-06` ([[CR-004-demo-experience]] Increment 6 — public map demo view): `SourceContext`
+  (disiapkan Inc 0) kini dipakai — `PublicTrackingPage` mengikuti **mode source bersama**
+  (`simulation` → `PublicDemoMap`; `live` → path Supabase lama). `PublicDemoMap` berlangganan engine
+  yang sama, **proyeksi privasi klien** (koordinat dibulatkan 3 desimal ~100 m + notice delayed),
+  pencarian BIB/start#/nama + filter kategori, **GPX** rute, dan **reuse `TrackerDetailCard` +
+  `Leaderboard` + `ElevationChart`** (klik marker/baris → kartu). Auto-play engine agar hidup meski
+  `/public` dibuka pertama. **Gate benar = mode source, bukan `isSupabaseConfigured`** (dev `.env`
+  punya anon key tapi Race Control tetap simulasi). Dashboard check PASS (47 test) dan build PASS.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,
