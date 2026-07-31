@@ -47,6 +47,16 @@ describe('Dashboard shell', () => {
     expect(screen.getByText('Online')).toBeInTheDocument();
   });
 
+  it('navigasi landing → dashboard di sisi klien tanpa reload', async () => {
+    window.history.pushState({}, '', '/');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('link', { name: /Explore the demo/i }));
+    expect(window.location.pathname).toBe('/dashboard');
+    expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
   it('menampilkan direktori event pada public map tanpa event yang dipilih', () => {
     window.history.pushState({}, '', '/public');
     render(<App />);

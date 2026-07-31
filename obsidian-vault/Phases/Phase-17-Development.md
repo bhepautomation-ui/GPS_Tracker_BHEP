@@ -244,6 +244,13 @@ updated: 2026-07-28
   `participant-activate`; permission kamera serta feedback error/success disediakan pada aplikasi.
 - `supabase db lint --linked` dijalankan kembali; temuan yang tersisa hanya berasal dari fungsi
   extension PostGIS yang sudah ada, bukan migration aplikasi.
+- `DEMO-00` ([[CR-004-demo-experience]] Increment 0 — SPA shell + shared engine): routing kini
+  client-side via `history.pushState` (`src/router.ts`) — navigasi antar-permukaan tanpa reload,
+  link `<a href="/...">` internal di-intercept. Satu `TrackerDataSource`/`SimulationEngine` dibuat
+  sekali di root `App` dan bertahan lintas pergantian view (virtual time & state simulasi tak
+  ter-reset). Factory source di-DRY-kan ke `src/data/defaultSource.ts` (dipakai App root +
+  DashboardProvider). Dashboard check PASS (31 test, +tes navigasi klien landing→dashboard) dan
+  build PASS. Fondasi untuk public/participant membaca engine yang sama (Increment 6/7).
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

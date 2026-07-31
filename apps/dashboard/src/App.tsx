@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DashboardProvider } from './state/DashboardProvider';
 import { DashboardHeader } from './components/DashboardHeader';
 import { SimulationControls } from './components/SimulationControls';
@@ -9,14 +9,24 @@ import { KpiBar } from './components/KpiBar';
 import { PublicTrackingPage } from './components/PublicTrackingPage';
 import { LandingPage } from './components/LandingPage';
 import { AccessPage } from './components/AccessPage';
+import { useRoutePath, useLinkInterceptor } from './router';
+import { createDefaultSource } from './data/defaultSource';
+import type { TrackerDataSource } from './data/TrackerDataSource';
 
 export default function App() {
-  if (window.location.pathname.startsWith('/public')) return <PublicTrackingPage />;
-  if (window.location.pathname.startsWith('/login')) return <AccessPage mode="login" />;
-  if (window.location.pathname.startsWith('/signup')) return <AccessPage mode="signup" />;
-  if (!window.location.pathname.startsWith('/dashboard')) return <LandingPage />;
+  useLinkInterceptor();
+  const path = useRoutePath();
+  // One shared data source for the whole session — survives view switches so the
+  // simulation keeps its virtual time and running state across surfaces.
+  const sourceRef = useRef<TrackerDataSource>();
+  if (!sourceRef.current) sourceRef.current = createDefaultSource();
+
+  if (path.startsWith('/public')) return <PublicTrackingPage />;
+  if (path.startsWith('/login')) return <AccessPage mode="login" />;
+  if (path.startsWith('/signup')) return <AccessPage mode="signup" />;
+  if (!path.startsWith('/dashboard')) return <LandingPage />;
   return (
-    <DashboardProvider>
+    <DashboardProvider createSource={() => sourceRef.current!}>
       <DashboardShell />
     </DashboardProvider>
   );

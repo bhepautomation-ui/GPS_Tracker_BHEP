@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useReducer, useRef } from 'react';
 import type { TrackerDataSource } from '../data/TrackerDataSource';
-import { SimulationDataSource } from '../data/SimulationDataSource';
-import { SupabaseDataSource } from '../data/SupabaseDataSource';
-import { isSupabaseConfigured } from '../lib/supabase';
+import { createDefaultSource } from '../data/defaultSource';
 import { computeKpis, filterTrackers, sortAlerts } from '../domain/selectors';
 import { demoRoute } from '../simulation/defaultScenario';
 import { dashboardReducer, initialState } from './dashboardReducer';
@@ -14,10 +12,7 @@ type Props = { children: React.ReactNode; createSource?: () => TrackerDataSource
 export function DashboardProvider({ children, createSource }: Props) {
   const [state, dispatch] = useReducer(dashboardReducer, initialState);
   const sourceRef = useRef<TrackerDataSource | null>(null);
-  if (!sourceRef.current) sourceRef.current = (createSource ?? (() => {
-    const eventId = import.meta.env.VITE_RACE_CONTROL_EVENT_ID as string | undefined;
-    return isSupabaseConfigured && eventId ? new SupabaseDataSource(eventId) : new SimulationDataSource();
-  }))();
+  if (!sourceRef.current) sourceRef.current = (createSource ?? createDefaultSource)();
 
   // Subscribe → stream frame ke store. Unsubscribe saat unmount (StrictMode-safe).
   useEffect(() => {
