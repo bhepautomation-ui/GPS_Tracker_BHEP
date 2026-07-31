@@ -98,13 +98,14 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 - ⚠️ **Catatan MCP:** ada 2 server Supabase. `supabase-gps` = project GPS (BENAR).
   `claude.ai Supabase` (bila muncul) = akun lain, hanya punya `lwconvafpleolowntqet`
   (**R_event_Management RFID produksi** — JANGAN apply schema GPS ke sini). Selalu pakai `supabase-gps`.
-- Graphify diselaraskan (2026-07-28) dengan **catatan Obsidian terbaru** (`knowledge/` +
-  `obsidian-vault/` Phase 00–17, Sessions, Operations, Reports — 74 note). Incremental
-  `--update` scope catatan saja (kode/SQL sengaja dilewati, tetap ter-flag untuk update penuh
-  berikutnya). Graph kini **3.309 node / 4.090 edge / 286 komunitas** (re-sync 2026-07-28 atas 3 note
-  yang di-edit: `phase-17-results-security`, `Phase-17-Development`, `Decision Log`). Output kanonik di
-  `graphify-out/` (`graph.html`, `graph.json`, `GRAPH_REPORT.md`). God node teratas kini
-  mencakup Decision Log, PRD v2, Phase 17 Result Publication Security, dan `SupabaseDataSource`.
+- Graphify re-sync **2026-07-31** (incremental, per-chunk 1-agent-at-a-time atas 120 file berubah:
+  94 code via AST + 24 doc via 2 subagent sekuensial). **Pembersihan penting:** run graphify
+  sebelumnya diam-diam men-scan `.agents/skills/` (dok skill vendor) → menyuntik **2.133 node noise**
+  + 823 duplikat label ke graph. `.agents/` kini ditambahkan ke `.graphifyignore` dan node-node itu
+  di-purge. Angka lama "3.309/3.851 node" **terpolusi** — graph project bersih sebenarnya
+  **1.658 node / 2.138 edge / 167 komunitas**. Output kanonik di `graphify-out/`
+  (`graph.html`, `graph.json`, `GRAPH_REPORT.md`). God node: Decision Log, PRD v2, Phase 17 Result
+  Publication Security, `SupabaseDataSource`, `SimulationEngine`. Node baru `routesToGpx`/GPX export ter-index.
 
 ## ⏭️ Next Step (untuk sesi berikutnya)
 0. ✅ **SELESAI** — spesifikasi demo disetujui dan implementation plan dibuat.
