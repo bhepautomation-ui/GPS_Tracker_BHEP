@@ -251,6 +251,12 @@ updated: 2026-07-28
   ter-reset). Factory source di-DRY-kan ke `src/data/defaultSource.ts` (dipakai App root +
   DashboardProvider). Dashboard check PASS (31 test, +tes navigasi klien landing→dashboard) dan
   build PASS. Fondasi untuk public/participant membaca engine yang sama (Increment 6/7).
+- `DEMO-01` ([[CR-004-demo-experience]] Increment 1 — auth façade): `AccessPage` login & signup kini
+  form nyata (validasi email/panjang password via `validateAccess` pure, state loading, tombol
+  disabled) yang setelah valid `navigate('/dashboard')` di sisi klien — **tanpa backend auth**.
+  Divergensi tercatat: signup CR-003 sebelumnya kartu pilih-peran (QR peserta / undang staff); untuk
+  demo diganti form akun tunggal. Model Member/organizer CR-003 tetap berlaku untuk implementasi
+  nyata nanti. Dashboard check PASS (36 test, +3 unit `validateAccess` +2 integrasi fasad) dan build PASS.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

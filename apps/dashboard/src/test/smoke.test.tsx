@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { TrackerPanel } from '../components/TrackerPanel';
@@ -54,6 +54,30 @@ describe('Dashboard shell', () => {
     await user.click(screen.getByRole('link', { name: /Explore the demo/i }));
     expect(window.location.pathname).toBe('/dashboard');
     expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('fasad signup: isi valid → loading → mendarat di /dashboard', () => {
+    vi.useFakeTimers();
+    window.history.pushState({}, '', '/signup');
+    render(<App />);
+    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Jane Operator' } });
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'jane@bhep.com' } });
+    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(screen.getByRole('button', { name: /Creating account/i })).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(700); });
+    expect(window.location.pathname).toBe('/dashboard');
+    vi.useRealTimers();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('fasad login: submit kosong menampilkan error validasi, tak berpindah', () => {
+    window.history.pushState({}, '', '/login');
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
     window.history.pushState({}, '', '/');
   });
 

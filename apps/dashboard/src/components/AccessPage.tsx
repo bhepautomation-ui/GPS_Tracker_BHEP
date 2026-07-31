@@ -1,25 +1,70 @@
+import { useState } from 'react';
 import { IconSatellite } from './icons';
+import { navigate } from '../router';
 
 type Mode = 'login' | 'signup';
+type Values = { name: string; email: string; password: string };
+export type AccessErrors = Partial<Record<keyof Values, string>>;
+
+// Demo façade: no auth backend. Validates like the real thing, then enters the workspace.
+export function validateAccess(mode: Mode, v: Values): AccessErrors {
+  const errors: AccessErrors = {};
+  if (mode === 'signup' && !v.name.trim()) errors.name = 'Enter your name.';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.email.trim())) errors.email = 'Enter a valid email address.';
+  if (v.password.length < 8) errors.password = 'Use at least 8 characters.';
+  return errors;
+}
 
 export function AccessPage({ mode }: { mode: Mode }) {
   const isLogin = mode === 'login';
+  const [values, setValues] = useState<Values>({ name: '', email: '', password: '' });
+  const [errors, setErrors] = useState<AccessErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const set = (key: keyof Values) => (event: React.ChangeEvent<HTMLInputElement>) =>
+    setValues((v) => ({ ...v, [key]: event.target.value }));
+
+  const onSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const found = validateAccess(mode, values);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    setSubmitting(true);
+    window.setTimeout(() => navigate('/dashboard'), 700); // simulate a request
+  };
+
   return <main className="access-page">
     <a className="access-page__brand" href="/"><IconSatellite /> GPS Tracker <span>BHEP</span></a>
     <section className="access-card" aria-labelledby="access-title">
       <p className="landing__eyebrow">EVENT OPERATIONS PLATFORM</p>
-      <h1 id="access-title">{isLogin ? 'Welcome back' : 'Get started with GPS Tracker'}</h1>
-      <p>{isLogin ? 'Sign in to open your authorised operational workspace.' : 'Choose the access path that matches your role in the event.'}</p>
-      {isLogin ? <form className="access-form" onSubmit={(event) => event.preventDefault()}>
-        <label>Email<input type="email" autoComplete="email" placeholder="name@organisation.com" required /></label>
-        <label>Password<input type="password" autoComplete="current-password" placeholder="Enter your password" required /></label>
-        <button className="btn btn--primary" type="submit">Sign in</button>
-        <a href="/signup">Need access? Sign up</a>
-      </form> : <div className="access-options">
-        <article><h2>Event participant</h2><p>Activate your event access with the QR code supplied by the organiser.</p><a className="btn btn--primary" href="/dashboard">Activate with QR</a></article>
-        <article><h2>Event staff</h2><p>Request an invitation from your event administrator. Role access is assigned by the organiser.</p><a className="btn" href="mailto:operations@example.com?subject=GPS%20Tracker%20access%20request">Request staff access</a></article>
-      </div>}
+      <h1 id="access-title">{isLogin ? 'Welcome back' : 'Create your account'}</h1>
+      <p>{isLogin ? 'Sign in to open your operational workspace.' : 'Set up access to the live event operations workspace.'}</p>
+      <form className="access-form" onSubmit={onSubmit} noValidate>
+        {!isLogin && <Field label="Full name" error={errors.name}>
+          <input type="text" autoComplete="name" placeholder="Jane Operator" value={values.name} onChange={set('name')} disabled={submitting} />
+        </Field>}
+        <Field label="Email" error={errors.email}>
+          <input type="email" autoComplete="email" placeholder="name@organisation.com" value={values.email} onChange={set('email')} disabled={submitting} />
+        </Field>
+        <Field label="Password" error={errors.password}>
+          <input type="password" autoComplete={isLogin ? 'current-password' : 'new-password'}
+            placeholder={isLogin ? 'Enter your password' : 'At least 8 characters'} value={values.password} onChange={set('password')} disabled={submitting} />
+        </Field>
+        <button className="btn btn--primary" type="submit" disabled={submitting}>
+          {submitting
+            ? <><span className="access-form__spin" aria-hidden="true" /> {isLogin ? 'Signing in…' : 'Creating account…'}</>
+            : (isLogin ? 'Sign in' : 'Create account')}
+        </button>
+        <p className="access-form__note">Demo · no real account is created</p>
+        <a href={isLogin ? '/signup' : '/login'}>{isLogin ? 'Need access? Create an account' : 'Already have access? Sign in'}</a>
+      </form>
       <a className="access-card__back" href="/">← Back to overview</a>
     </section>
   </main>;
+}
+
+function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+  return <div className="access-field">
+    <label>{label}{children}</label>
+    {error && <small className="access-form__error" role="alert">{error}</small>}
+  </div>;
 }
