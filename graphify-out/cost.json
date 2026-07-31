@@ -34,8 +34,15 @@
       "output_tokens": 0,
       "files": 35,
       "note": "CR-004 demo increments: 31 code AST + 4 docs (1 chunk)"
+    },
+    {
+      "date": "2026-07-31T17:21:00.433907+00:00",
+      "input_tokens": 50226,
+      "output_tokens": 0,
+      "files": 5,
+      "note": "brand tidy + accent migration"
     }
   ],
-  "total_input_tokens": 789849,
+  "total_input_tokens": 840075,
   "total_output_tokens": 0
 }

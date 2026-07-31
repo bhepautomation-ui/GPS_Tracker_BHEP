@@ -230,14 +230,14 @@
     "semantic_hash": "c52aacbfd69cfb9d582998246766d276"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/MapWorkspace.tsx": {
-    "mtime": 1785515419.1893694,
-    "ast_hash": "02edb43d946f4ae051da1687af981db4",
-    "semantic_hash": "02edb43d946f4ae051da1687af981db4"
+    "mtime": 1785517771.2811363,
+    "ast_hash": "ad845cd479d870442cae51e3eee24971",
+    "semantic_hash": "ad845cd479d870442cae51e3eee24971"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/PublicTrackingPage.tsx": {
-    "mtime": 1785515876.2613282,
-    "ast_hash": "8c890382d3ca5ce0c430cd05f75f4b53",
-    "semantic_hash": "8c890382d3ca5ce0c430cd05f75f4b53"
+    "mtime": 1785517817.9798632,
+    "ast_hash": "db7336dc6dd550cc2e8aacb9240c82ee",
+    "semantic_hash": "db7336dc6dd550cc2e8aacb9240c82ee"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/DashboardHeader.tsx": {
     "mtime": 1785515446.4214385,
@@ -1320,9 +1320,9 @@
     "semantic_hash": "663c6ba907f34a7ecb087ad0e26ec290"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/docs/brand-guidelines.md": {
-    "mtime": 1785287183.0753748,
-    "ast_hash": "ad8a5b62412ac91579ba25b486a96aee",
-    "semantic_hash": "ad8a5b62412ac91579ba25b486a96aee"
+    "mtime": 1785517868.8849394,
+    "ast_hash": "6330d038394daba06888c6fe7a68627c",
+    "semantic_hash": "6330d038394daba06888c6fe7a68627c"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/domain/gpx.test.ts": {
     "mtime": 1785488663.683478,
@@ -1375,9 +1375,9 @@
     "semantic_hash": "9a5e3b7c5c43dd3faeb564b73eda5ebe"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/PublicDemoMap.tsx": {
-    "mtime": 1785516459.1823082,
-    "ast_hash": "a706ad6da55743c997a493af48a873ae",
-    "semantic_hash": "a706ad6da55743c997a493af48a873ae"
+    "mtime": 1785517789.1663785,
+    "ast_hash": "67d4626de855a925efc90c61f721daa1",
+    "semantic_hash": "67d4626de855a925efc90c61f721daa1"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/ParticipantFrame.tsx": {
     "mtime": 1785516059.2533088,
@@ -1418,5 +1418,10 @@
     "mtime": 1785513265.0457914,
     "ast_hash": "36da5f55a88433ce2a5fa284ebc7fc9c",
     "semantic_hash": "36da5f55a88433ce2a5fa284ebc7fc9c"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/lib/theme.ts": {
+    "mtime": 1785517754.9507349,
+    "ast_hash": "1d7ad3ab93baa3b45043372becefd9fb",
+    "semantic_hash": "1d7ad3ab93baa3b45043372becefd9fb"
   }
 }
