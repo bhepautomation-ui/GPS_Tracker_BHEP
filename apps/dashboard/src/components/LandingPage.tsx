@@ -11,7 +11,7 @@ export function LandingPage() {
     <nav className="landing__nav" aria-label="Main navigation">
       <a className="landing__brand" href="/"><IconSatellite /> GPS Tracker <span>BHEP</span></a>
       <div className="landing__navlinks">
-        <a href="#overview">Features</a><a href="#features">Solutions</a><a href="#operations">For organisers</a><a href="/public">Live map</a>
+        <a href="#overview">Features</a><a href="#features">Solutions</a><a href="#operations">For organisers</a><a href="/public">Live map</a><a href="/participant">Participant</a>
       </div>
       <span className="landing__access"><a href="/login">Log in</a><a className="landing__demo-link" href="/signup">Sign up</a></span>
     </nav>

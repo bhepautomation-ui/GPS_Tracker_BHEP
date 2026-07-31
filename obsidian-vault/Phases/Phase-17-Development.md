@@ -298,6 +298,14 @@ updated: 2026-07-28
   `Leaderboard` + `ElevationChart`** (klik marker/baris → kartu). Auto-play engine agar hidup meski
   `/public` dibuka pertama. **Gate benar = mode source, bukan `isSupabaseConfigured`** (dev `.env`
   punya anon key tapi Race Control tetap simulasi). Dashboard check PASS (47 test) dan build PASS.
+- `DEMO-07` ([[CR-004-demo-experience]] Increment 7 — frame HP peserta): route `/participant`
+  merender **`ParticipantFrame`** dalam bezel HP (status bar, pilih peserta, progress bar, next CP +
+  ETA, speed/moving/battery via `trackerDetail`) membaca **engine bersama**. Tombol **Emergency**
+  (dua langkah konfirmasi) memanggil `source.triggerIncident('emergency', bib)` →
+  **round-trip lintas-view TERBUKTI**: alert Critical muncul di Race Control dan marker peserta jadi
+  critical di public map — semua satu engine, tanpa backend. Auto-play saat mount. Link `/participant`
+  ditambahkan di nav landing. Test integrasi: darurat di `/participant` → `navigate('/dashboard')` →
+  alert "darurat medis" tampil (satu App, satu engine). Dashboard check PASS (48 test) dan build PASS.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
+import { navigate } from '../router';
 import { TrackerPanel } from '../components/TrackerPanel';
 import { DashboardProvider } from '../state/DashboardProvider';
 import { SimulationEngine } from '../simulation/engine';
@@ -88,6 +89,18 @@ describe('Dashboard shell', () => {
     expect(screen.getByText(/delayed and rounded/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Download route \(GPX\)/i })).toBeInTheDocument();
     window.history.pushState({}, '', '/');
+  });
+
+  it('darurat peserta muncul sebagai alert kritis di Race Control (satu engine, lintas-view)', () => {
+    window.history.pushState({}, '', '/participant');
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: /Emergency · Medical help/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Confirm emergency/i }));
+    expect(screen.getByText(/Emergency sent/i)).toBeInTheDocument();
+    // Same shared engine → navigating to Race Control shows the alert it produced.
+    act(() => { navigate('/dashboard'); });
+    expect(screen.getByText(/darurat medis/i)).toBeInTheDocument();
+    act(() => { navigate('/'); });
   });
 
   it('toggle Leaderboard menampilkan tabel ranking', async () => {

@@ -53,7 +53,8 @@ export function PublicDemoMap() {
     demoRoute.checkpoints.forEach((c) => L.circleMarker([c.position.lat, c.position.lng], { radius: 4, color: '#64748b', fillColor: '#64748b', fillOpacity: 0.8 }).addTo(m).bindPopup(c.name));
     m.fitBounds(L.latLngBounds(points), { padding: [40, 40] });
     map.current = m;
-    return () => { m.remove(); map.current = undefined; markers.current.clear(); };
+    const marks = markers.current;
+    return () => { m.remove(); map.current = undefined; marks.clear(); };
   }, [view]);
 
   useEffect(() => {
