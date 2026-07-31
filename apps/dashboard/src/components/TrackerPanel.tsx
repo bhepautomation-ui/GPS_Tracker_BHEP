@@ -9,8 +9,9 @@ const FRESHNESS_LABEL: Record<Freshness, string> = {
 type Chip = { label: string; patch: Partial<TrackerFilter>; active: (f: TrackerFilter) => boolean };
 const CHIPS: Chip[] = [
   { label: 'All', patch: { categoryId: 'all', status: 'all' }, active: (f) => f.categoryId === 'all' && f.status === 'all' },
-  { label: 'UCC 200K', patch: { categoryId: 'UCC 200K', status: 'all' }, active: (f) => f.categoryId === 'UCC 200K' },
-  { label: 'UCC 100K', patch: { categoryId: 'UCC 100K', status: 'all' }, active: (f) => f.categoryId === 'UCC 100K' },
+  { label: 'Solo', patch: { categoryId: 'Solo', status: 'all' }, active: (f) => f.categoryId === 'Solo' },
+  { label: 'Pairs', patch: { categoryId: 'Pairs', status: 'all' }, active: (f) => f.categoryId === 'Pairs' },
+  { label: 'Crew', patch: { categoryId: 'Crew', status: 'all' }, active: (f) => f.categoryId === 'Crew' },
   { label: 'Issues', patch: { status: 'issues' }, active: (f) => f.status === 'issues' },
 ];
 

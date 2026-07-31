@@ -13,11 +13,11 @@ vi.mock('leaflet', () => {
   const chain: Record<string, unknown> = {};
   const self = () => chain;
   Object.assign(chain, {
-    setView: self, addTo: self, bindPopup: self, setLatLng: self, remove: self, on: self,
+    setView: self, addTo: self, bindPopup: self, setLatLng: self, remove: self, on: self, fitBounds: self,
   });
   Object.assign(chain, { setStyle: self, remove: self, clearLayers: self });
   return {
-    default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain },
+    default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain, latLngBounds: () => chain },
   };
 });
 
@@ -40,7 +40,7 @@ describe('Dashboard shell', () => {
     expect(screen.getByRole('heading', { name: 'Tracker' })).toBeInTheDocument();
     expect(screen.getByRole('complementary', { name: 'Tracker list' })).toBeInTheDocument();
     // Map workspace
-    expect(screen.getByText(/Demo Loop UCC/i)).toBeInTheDocument();
+    expect(screen.getByText(/Meridian Divide/i)).toBeInTheDocument();
     // Alert panel
     expect(screen.getByRole('heading', { name: 'Alerts' })).toBeInTheDocument();
     // KPI bar
@@ -93,7 +93,7 @@ describe('Dashboard shell', () => {
     window.history.pushState({}, '', '/dashboard');
     const user = userEvent.setup();
     render(<App />);
-    const tracker = screen.getByRole('button', { name: /Rider 101/i });
+    const tracker = screen.getAllByRole('button').find((b) => b.classList.contains('trow'))!;
     tracker.focus();
     await user.keyboard('{Enter}');
     expect(screen.getByRole('complementary', { name: /Tracker details/i })).toBeInTheDocument();

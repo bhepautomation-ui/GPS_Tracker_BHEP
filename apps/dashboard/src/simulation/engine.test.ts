@@ -12,7 +12,7 @@ describe('SimulationEngine — determinisme', () => {
     const b = new SimulationEngine();
     for (let i = 0; i < 5; i++) { a.advanceVirtual(1000); b.advanceVirtual(1000); }
     expect(frameJSON(a)).toEqual(frameJSON(b));
-    expect(a.getFrame().trackers).toHaveLength(25);
+    expect(a.getFrame().trackers).toHaveLength(28);
   });
 
   it('menyusun frame untuk 160 tracker tanpa membatasi jumlah peserta', () => {
@@ -73,24 +73,24 @@ describe('SimulationEngine — resilience & incident', () => {
     const e = new SimulationEngine(scenario);
     e.advanceVirtual(10_000);
     const trs = e.getFrame().trackers;
-    expect(trs).toHaveLength(25);
+    expect(trs).toHaveLength(scenario.trackers.length);
     expect(trs[0].freshness).toBe('offline');       // snapshot fallback
     expect(Number.isFinite(trs[1].progress)).toBe(true);
   });
 
   it('off-route incident → satu alert, tanpa duplikat', () => {
     const e = new SimulationEngine();
-    e.triggerIncident('off_route', '101');
+    e.triggerIncident('off_route', '1');
     e.advanceVirtual(1000);
     e.advanceVirtual(1000);
-    const offRouteAlerts = e.getFrame().alerts.filter((a) => a.kind === 'off_route' && a.bib === '101');
+    const offRouteAlerts = e.getFrame().alerts.filter((a) => a.kind === 'off_route' && a.bib === '1');
     expect(offRouteAlerts).toHaveLength(1);
-    expect(e.getFrame().trackers.find((t) => t.bib === '101')?.offRoute).toBe(true);
+    expect(e.getFrame().trackers.find((t) => t.bib === '1')?.offRoute).toBe(true);
   });
 
   it('lifecycle alert hanya mengikuti transisi yang diizinkan', () => {
     const e = new SimulationEngine();
-    e.triggerIncident('emergency', '101');
+    e.triggerIncident('emergency', '1');
     const alertId = e.getFrame().alerts[0].id;
     e.transitionAlert(alertId, 'acknowledged');
     expect(e.getFrame().alerts[0].state).toBe('acknowledged');

@@ -257,6 +257,15 @@ updated: 2026-07-28
   Divergensi tercatat: signup CR-003 sebelumnya kartu pilih-peran (QR peserta / undang staff); untuk
   demo diganti form akun tunggal. Model Member/organizer CR-003 tetap berlaku untuk implementasi
   nyata nanti. Dashboard check PASS (36 test, +3 unit `validateAccess` +2 integrasi fasad) dan build PASS.
+- `DEMO-02` ([[CR-004-demo-experience]] Increment 2 — fondasi scenario generik): scenario diganti
+  dari loop Jakarta UCC menjadi **event ultra fiktif generik "Meridian Divide · Grand Traverse"** —
+  rute point-to-point ~350 km, **6 CP bernama + Finish**, kategori **Solo/Pairs/Crew** (28 tracker),
+  metadata start#/nama tim/`deviceModel`, kecepatan tampilan realistis (Solo/Pairs 12–26 km/h, Crew
+  30–50 km/h) yang di-decouple dari durasi virtual, dan **profil elevasi sintetis deterministik**
+  (`buildElevationProfile`, 210–1583 m) sebagai fondasi Increment 4. Peta kini `fitBounds` ke rute
+  saat dimuat (tak lagi terpaku center Jakarta). Filter kategori TrackerPanel → Solo/Pairs/Crew.
+  Dashboard check PASS (39 test, +3 scenario) dan build PASS. Metadata belum masuk `TrackerSnapshot`
+  (itu Increment 3 — kartu detail).
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

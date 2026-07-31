@@ -42,6 +42,9 @@ export function MapWorkspace() {
       L.circleMarker(points[0], { radius: 6, color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Start`);
       L.circleMarker(points[points.length - 1], { radius: 6, color: '#e6e8ee', fillColor: '#e6e8ee', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Finish`);
     }
+    // Frame the route once it loads so the map isn't left on its initial center.
+    const all = routes.flatMap((route) => route.points.map((p) => [p.lat, p.lng] as [number, number]));
+    if (all.length && map.current) map.current.fitBounds(L.latLngBounds(all), { padding: [40, 40] });
   }, [routes]);
 
   // Update marker tracker tiap frame — pindah posisi tanpa membuat ulang peta.
