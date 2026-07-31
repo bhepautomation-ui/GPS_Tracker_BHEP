@@ -70,3 +70,19 @@ export function routeLengthMeters(points: Coordinate[]): number {
   const acc = cumulative(points);
   return acc[acc.length - 1];
 }
+
+/** Cumulative distance (m) at each vertex — acc[0] = 0, acc[last] = route length. */
+export function cumulativeDistancesMeters(points: Coordinate[]): number[] {
+  return cumulative(points);
+}
+
+/** Distance along the route (m) to the vertex nearest `target` (checkpoints sit on vertices). */
+export function distanceAlongRouteMeters(points: Coordinate[], target: Coordinate): number {
+  const acc = cumulative(points);
+  let best = 0, bestDist = Infinity;
+  for (let i = 0; i < points.length; i++) {
+    const d = haversineMeters(points[i], target);
+    if (d < bestDist) { bestDist = d; best = acc[i]; }
+  }
+  return best;
+}

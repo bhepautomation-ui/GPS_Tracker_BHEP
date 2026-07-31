@@ -266,6 +266,17 @@ updated: 2026-07-28
   saat dimuat (tak lagi terpaku center Jakarta). Filter kategori TrackerPanel → Solo/Pairs/Crew.
   Dashboard check PASS (39 test, +3 scenario) dan build PASS. Metadata belum masuk `TrackerSnapshot`
   (itu Increment 3 — kartu detail).
+- `DEMO-03` ([[CR-004-demo-experience]] Increment 3 — kartu detail kaya): modul pure
+  `domain/trackerDetail.ts` menurunkan `RichDetail` dari frame+rute (rank per kategori,
+  distance-to-leader/next, Distance On-Track/To-Go km+%, Next CP + jarak + ETA, Speed On-Track,
+  AVG Moving/Route speed, Moving/Stopped/Total time, ETA finish, Seen). **Waktu skala-lomba** dihitung
+  dari jarak÷kecepatan (bukan virtual time) → jam yang plausibel; cuaca/sunset **faked deterministik**.
+  Komponen presentational `TrackerDetailCard` (di-share utk public map Inc 6) menggantikan panel tipis;
+  marker peta sudah click→select. Metadata (startNo/deviceModel/category/avgSpeed) kini opsional di
+  `TrackerSnapshot`, diisi engine; CP dapat `distanceKm` (geometri `distanceAlongRouteMeters`).
+  **Trail "Show/Hide" ditunda** (butuh sampling engine terpisah — saat poles peta). Dashboard check
+  PASS (42 test, +3 `trackerDetail`) dan build PASS. Sanity: rider peringkat menampilkan kartu ala
+  referensi ultra-tracker.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

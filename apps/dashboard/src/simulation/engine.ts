@@ -150,6 +150,7 @@ export class SimulationEngine {
         position, progress, freshness, battery: Math.round(battery),
         speedKmh: moving ? Math.round(t.avgSpeedKmh) : 0,
         offRoute, resultStatus, lastUpdateS: Math.round(lastUpdateS),
+        startNo: t.startNo, deviceModel: t.deviceModel, category: t.category, avgSpeedKmh: t.avgSpeedKmh,
       };
     } catch {
       // Isolasi tracker rusak: tidak menghentikan engine (resilience).
@@ -157,6 +158,7 @@ export class SimulationEngine {
         id: t.id, bib: t.bib, name: t.name, categoryName: t.categoryName,
         position: this.scenario.route.points[0], progress: 0, freshness: 'offline',
         battery: 0, speedKmh: 0, offRoute: false, resultStatus: 'registered', lastUpdateS: 999,
+        startNo: t.startNo, deviceModel: t.deviceModel, category: t.category, avgSpeedKmh: t.avgSpeedKmh,
       };
     }
   }

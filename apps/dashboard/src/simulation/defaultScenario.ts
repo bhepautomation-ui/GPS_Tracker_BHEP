@@ -1,5 +1,5 @@
 import type { Coordinate, Route, Tracker } from '../domain/types';
-import { routeLengthMeters } from '../domain/geometry';
+import { routeLengthMeters, distanceAlongRouteMeters } from '../domain/geometry';
 import { makeRng } from './seededRandom';
 
 export const DEFAULT_SEED = 20261025;
@@ -14,19 +14,25 @@ const ROUTE_POINTS: Coordinate[] = [
   { lat: 47.31, lng: 11.08 }, { lat: 47.38, lng: 11.38 },
 ];
 
+const CHECKPOINTS = [
+  { id: 'cp1', name: 'CP1 · Hollinsby', sequence: 1, position: ROUTE_POINTS[2] },
+  { id: 'cp2', name: 'CP2 · Draymont Pass', sequence: 2, position: ROUTE_POINTS[4] },
+  { id: 'cp3', name: 'CP3 · Kalvernik', sequence: 3, position: ROUTE_POINTS[6] },
+  { id: 'cp4', name: 'CP4 · Sarnthal Ridge', sequence: 4, position: ROUTE_POINTS[8] },
+  { id: 'cp5', name: 'CP5 · Weissfeld', sequence: 5, position: ROUTE_POINTS[10] },
+  { id: 'cp6', name: 'CP6 · Oster Fell', sequence: 6, position: ROUTE_POINTS[12] },
+  { id: 'finish', name: 'Finish · Verholt', sequence: 7, position: ROUTE_POINTS[13] },
+];
+
 export const demoRoute: Route = {
   id: 'route-meridian',
   name: 'Meridian Divide · Grand Traverse',
   points: ROUTE_POINTS,
-  checkpoints: [
-    { id: 'cp1', name: 'CP1 · Hollinsby', sequence: 1, position: ROUTE_POINTS[2] },
-    { id: 'cp2', name: 'CP2 · Draymont Pass', sequence: 2, position: ROUTE_POINTS[4] },
-    { id: 'cp3', name: 'CP3 · Kalvernik', sequence: 3, position: ROUTE_POINTS[6] },
-    { id: 'cp4', name: 'CP4 · Sarnthal Ridge', sequence: 4, position: ROUTE_POINTS[8] },
-    { id: 'cp5', name: 'CP5 · Weissfeld', sequence: 5, position: ROUTE_POINTS[10] },
-    { id: 'cp6', name: 'CP6 · Oster Fell', sequence: 6, position: ROUTE_POINTS[12] },
-    { id: 'finish', name: 'Finish · Verholt', sequence: 7, position: ROUTE_POINTS[13] },
-  ],
+  // distanceKm along the route to each checkpoint — used by rich detail + leaderboard.
+  checkpoints: CHECKPOINTS.map((cp) => ({
+    ...cp,
+    distanceKm: Math.round(distanceAlongRouteMeters(ROUTE_POINTS, cp.position) / 10) / 100,
+  })),
 };
 
 export type CategoryId = 'solo' | 'pairs' | 'crew';

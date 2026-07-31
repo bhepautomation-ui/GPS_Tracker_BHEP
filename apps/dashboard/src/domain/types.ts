@@ -10,7 +10,7 @@ export type ResultStatus = 'registered' | 'started' | 'finished' | 'dnf' | 'dns'
 export type SimulationStatus = 'stopped' | 'running' | 'paused' | 'finished';
 export type SimulationSpeed = 1 | 2 | 5 | 10;
 
-export type Checkpoint = { id: string; name: string; sequence: number; position: Coordinate };
+export type Checkpoint = { id: string; name: string; sequence: number; position: Coordinate; distanceKm?: number };
 /** `categoryName` is absent only for the shared internal demo route. */
 export type Route = { id: string; name: string; categoryName?: string; points: Coordinate[]; checkpoints: Checkpoint[] };
 
@@ -40,6 +40,11 @@ export type TrackerSnapshot = {
   offRoute: boolean;
   resultStatus: ResultStatus;
   lastUpdateS: number;     // detik sejak update terakhir (virtual)
+  // Metadata untuk kartu detail kaya (opsional — hanya sumber simulasi mengisinya penuh).
+  startNo?: number;
+  deviceModel?: string;
+  category?: string;       // Solo | Pairs | Crew
+  avgSpeedKmh?: number;    // kecepatan bergerak rata-rata (karakteristik peserta)
 };
 
 export type AlertKind = 'off_route' | 'emergency' | 'offline' | 'telemetry_delay';
