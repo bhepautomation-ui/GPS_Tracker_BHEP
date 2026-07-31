@@ -8,16 +8,16 @@ const FRESHNESS_LABEL: Record<Freshness, string> = {
 
 type Chip = { label: string; patch: Partial<TrackerFilter>; active: (f: TrackerFilter) => boolean };
 const CHIPS: Chip[] = [
-  { label: 'Semua', patch: { categoryId: 'all', status: 'all' }, active: (f) => f.categoryId === 'all' && f.status === 'all' },
+  { label: 'All', patch: { categoryId: 'all', status: 'all' }, active: (f) => f.categoryId === 'all' && f.status === 'all' },
   { label: 'UCC 200K', patch: { categoryId: 'UCC 200K', status: 'all' }, active: (f) => f.categoryId === 'UCC 200K' },
   { label: 'UCC 100K', patch: { categoryId: 'UCC 100K', status: 'all' }, active: (f) => f.categoryId === 'UCC 100K' },
-  { label: 'Bermasalah', patch: { status: 'issues' }, active: (f) => f.status === 'issues' },
+  { label: 'Issues', patch: { status: 'issues' }, active: (f) => f.status === 'issues' },
 ];
 
 export function TrackerPanel() {
   const { trackers, totalCount, filter, selectedBib, actions } = useDashboard();
   return (
-    <aside className="panel panel--tracker">
+    <aside className="panel panel--tracker" aria-label="Tracker list">
       <div className="panel__head">
         <div className="panel__title">
           <h2>Tracker</h2>
@@ -26,12 +26,12 @@ export function TrackerPanel() {
         <div className="field">
           <IconSearch />
           <input
-            className="input" type="search" placeholder="Cari BIB atau nama…" aria-label="Cari tracker"
+            className="input" type="search" placeholder="Search BIB, name, or device…" aria-label="Search trackers"
             value={filter.query}
             onChange={(e) => actions.setFilter({ query: e.target.value })}
           />
         </div>
-        <div className="chips" role="group" aria-label="Filter tracker">
+        <div className="chips" role="group" aria-label="Tracker filters">
           {CHIPS.map((c) => (
             <button key={c.label} className="chip-btn" aria-pressed={c.active(filter)} onClick={() => actions.setFilter(c.patch)}>
               {c.label}
@@ -42,7 +42,7 @@ export function TrackerPanel() {
       <div className="panel__body">
         {trackers.length === 0 ? (
           <p className="placeholder" style={{ padding: '12px 4px', color: 'var(--text-faint)', fontSize: 13 }}>
-            Tidak ada tracker cocok. Tekan Play atau ubah filter.
+            No matching trackers. Press Play or change the filters.
           </p>
         ) : (
           <div className="tlist">
@@ -64,8 +64,10 @@ function TrackerRow({ t, selected, onSelect }: { t: TrackerSnapshot; selected: b
         <span className="trow__name">{t.name}{t.offRoute && ' · off-route'}</span>
         <span className="trow__meta">
           <span>{t.categoryName}</span>
-          <span>{t.speedKmh} km/j</span>
+          {t.deviceIdentifier && <span>{t.deviceIdentifier}</span>}
+          <span>{t.speedKmh} km/h · {Math.round(t.progress * 100)}%</span>
         </span>
+        <span className="trow__progress" aria-label={`Progress ${Math.round(t.progress * 100)} percent`}><i style={{ width: `${Math.round(t.progress * 100)}%` }} /></span>
       </span>
       <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 3 }}>
         <span className="trow__status">

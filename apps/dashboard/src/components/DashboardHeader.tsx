@@ -1,7 +1,7 @@
 import { IconSatellite, IconPanel } from './icons';
 import { useDashboard } from '../state/dashboardContext';
 
-const EVENT_NAME = 'Jakarta UCC · 25–30 Okt 2026 · Antasari Place';
+const EVENT_NAME = 'Jakarta UCC · 25–30 Oct 2026 · Antasari Place';
 
 function formatClock(ms: number): string {
   const s = Math.floor(ms / 1000);
@@ -22,14 +22,14 @@ export function DashboardHeader({ onToggleAlerts }: { onToggleAlerts: () => void
       <span className="header__spacer" />
       <div className="header__clock">
         {formatClock(virtualTimeMs)}
-        <small>Waktu Event</small>
+        <small>Event time</small>
       </div>
       <span className="header__sep" />
       <span className="rt">
         <span className={`sdot ${live ? 'sdot--fresh' : 'sdot--offline'}`} />
-        {live ? 'Simulasi aktif' : 'Idle'}
+        {live ? 'Simulation active' : 'Idle'}
       </span>
-      <button className="btn btn--icon drawer-toggle" aria-label="Tampilkan peringatan" onClick={onToggleAlerts}>
+      <button className="btn btn--icon drawer-toggle" aria-label="Show alerts" onClick={onToggleAlerts}>
         <IconPanel />
       </button>
     </header>

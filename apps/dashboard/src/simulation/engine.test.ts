@@ -14,6 +14,22 @@ describe('SimulationEngine — determinisme', () => {
     expect(frameJSON(a)).toEqual(frameJSON(b));
     expect(a.getFrame().trackers).toHaveLength(25);
   });
+
+  it('menyusun frame untuk 160 tracker tanpa membatasi jumlah peserta', () => {
+    const scenario = buildScenario();
+    const base = scenario.trackers;
+    scenario.trackers = Array.from({ length: 160 }, (_, index) => ({
+      ...base[index % base.length],
+      id: `load-${index + 1}`,
+      bib: String(1000 + index),
+      name: `Load Rider ${index + 1}`,
+    }));
+    const engine = new SimulationEngine(scenario);
+    engine.advanceVirtual(10_000);
+    const frame = engine.getFrame();
+    expect(frame.trackers).toHaveLength(160);
+    expect(frame.trackers.every((tracker) => Number.isFinite(tracker.position.lat) && Number.isFinite(tracker.position.lng))).toBe(true);
+  });
 });
 
 describe('SimulationEngine — kontrol', () => {
@@ -70,5 +86,18 @@ describe('SimulationEngine — resilience & incident', () => {
     const offRouteAlerts = e.getFrame().alerts.filter((a) => a.kind === 'off_route' && a.bib === '101');
     expect(offRouteAlerts).toHaveLength(1);
     expect(e.getFrame().trackers.find((t) => t.bib === '101')?.offRoute).toBe(true);
+  });
+
+  it('lifecycle alert hanya mengikuti transisi yang diizinkan', () => {
+    const e = new SimulationEngine();
+    e.triggerIncident('emergency', '101');
+    const alertId = e.getFrame().alerts[0].id;
+    e.transitionAlert(alertId, 'acknowledged');
+    expect(e.getFrame().alerts[0].state).toBe('acknowledged');
+    e.transitionAlert(alertId, 'new');
+    expect(e.getFrame().alerts[0].state).toBe('acknowledged');
+    e.transitionAlert(alertId, 'in_progress');
+    e.transitionAlert(alertId, 'resolved');
+    expect(e.getFrame().alerts[0].state).toBe('resolved');
   });
 });

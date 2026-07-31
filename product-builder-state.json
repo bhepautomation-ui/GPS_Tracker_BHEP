@@ -1,0 +1,81 @@
+{
+  "project_name": "GPS Tracker Event App",
+  "current_phase": 17,
+  "phase_name": "Development",
+  "status": "IN PROGRESS",
+  "next_phase": 17,
+  "requires_human_approval": false,
+  "completed_phases": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
+  ],
+  "open_questions": [
+    "Pertanyaan produk dan teknis rinci tetap dilacak dalam PRD v2.",
+    "Gun time vs individual start, policy public tracking, incident commander, dan batas chat P0 perlu diputuskan pada fase lanjutan."
+  ],
+  "blockers": [
+    "Refinement field-level untuk staff serta task P0 Phase 17 yang tersisa (public route/network test, operasi dashboard, adapter vendor GPS, QA, dan release readiness) masih diperlukan sebelum fase development dapat ditutup."
+  ],
+  "assumptions": [
+    "PRD v2 adalah sumber requirement utama.",
+    "Field roles memakai shell yang sama dengan scope assignment.",
+    "Public tracking diaktifkan hanya melalui policy event.",
+    "Implementasi yang sudah ada diperlakukan sebagai baseline teknis, bukan bukti selesainya fase perencanaan."
+  ],
+  "risks": [
+    "Implementasi Task 1–5 mendahului Phase 7–16; coding lanjutan ditahan sampai gate perencanaan selesai.",
+    "Graphify CLI 0.8.18 lebih lama daripada skill 0.9.23.",
+    "Parser SQL Graphify belum tersedia sehingga file SQL tidak seluruhnya masuk code graph."
+  ],
+  "decisions": [
+    "Seluruh artefak Phase 0–16 telah dilengkapi; Phase 17 Development berjalan sesuai implementation plan.",
+    "obsidian-vault adalah memori governance; knowledge dipertahankan sebagai konteks teknis lama.",
+    "graphify-out root adalah satu-satunya output Graphify kanonik."
+  ],
+  "artifacts": [
+    "2026-07-22-gps-tracking-event-prd-v2.md",
+    "obsidian-vault/Phases/Phase-06-PRD.md",
+    "obsidian-vault/Phases/Phase-00-Idea-Intake.md",
+    "obsidian-vault/Phases/Phase-01-Problem-Validation.md",
+    "obsidian-vault/Phases/Phase-02-Product-Vision.md",
+    "obsidian-vault/Phases/Phase-03-User-Research-Plan.md",
+    "obsidian-vault/Phases/Phase-04-Competitor-and-Market-Analysis.md",
+    "obsidian-vault/Phases/Phase-05-MVP-Scope.md",
+    "obsidian-vault/Phases/Phase-07-Information-Architecture.md",
+    "obsidian-vault/Phases/Phase-08-User-Flow.md",
+    "obsidian-vault/Phases/Phase-09-Wireframe-Specification.md",
+    "obsidian-vault/Phases/Phase-10-System-Design.md",
+    "obsidian-vault/Phases/Phase-11-Data-Model.md",
+    "obsidian-vault/Phases/Phase-12-API-Specification.md",
+    "obsidian-vault/Phases/Phase-13-UI-Design-System.md",
+    "obsidian-vault/Phases/Phase-14-Prototype-and-Usability-Test.md",
+    "obsidian-vault/Phases/Phase-15-Development-Backlog.md",
+    "obsidian-vault/Phases/Phase-16-Implementation-Plan.md",
+    "obsidian-vault/Phases/Phase-17-Development.md",
+    "obsidian-vault/Reports/Build Progress 2026-07-28.md",
+    "graphify-out/graph.json",
+    "graphify-out/GRAPH_REPORT.md",
+    "supabase/migrations/20260728040854_add_device_ingestion_credentials.sql",
+    "supabase/migrations/20260728041350_add_race_control_route_snapshot.sql",
+    "supabase/migrations/20260728042727_add_race_control_device_identifier.sql",
+    "supabase/migrations/20260728043111_add_alert_self_assignment.sql",
+    "apps/mobile/App.tsx",
+    ".github/workflows/ci.yml"
+  ],
+  "overall_status": "DEVELOPMENT_IN_PROGRESS"
+}

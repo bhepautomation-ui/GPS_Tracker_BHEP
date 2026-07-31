@@ -2,37 +2,47 @@ import { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import { IconRoute } from './icons';
 import { useDashboard } from '../state/dashboardContext';
-import { demoRoute } from '../simulation/defaultScenario';
 import type { Freshness } from '../domain/types';
+import { TrackerDetailPanel } from './TrackerDetailPanel';
+import { StatePanel } from './StatePanel';
 
 const FRESH_COLOR: Record<Freshness, string> = {
   fresh: '#22c55e', delayed: '#eab308', stale: '#f59e0b', offline: '#6b7280', critical: '#ef4444',
 };
-const routeLatLng = demoRoute.points.map((p) => [p.lat, p.lng]) as [number, number][];
-
 export function MapWorkspace() {
-  const { trackers, selectedBib, actions } = useDashboard();
+  const { trackers, selectedBib, actions, routes, error, kpis, status } = useDashboard();
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<L.Map | null>(null);
   const markers = useRef<Map<string, L.CircleMarker>>(new Map());
+  const routeLayer = useRef<L.LayerGroup | null>(null);
   const selectRef = useRef(actions.select);
   selectRef.current = actions.select;
 
-  // Init peta sekali: tiles, rute, checkpoint, start/finish.
+  // Init peta sekali; rute/checkpoint digambar dari snapshot data source.
   useEffect(() => {
     if (!el.current || map.current) return;
     const m = L.map(el.current, { zoomControl: true, attributionControl: false }).setView([-6.2555, 106.82], 14);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(m);
-    L.polyline(routeLatLng, { color: '#22d3ee', weight: 3, opacity: 0.55 }).addTo(m);
-    demoRoute.checkpoints.forEach((cp) =>
-      L.circleMarker([cp.position.lat, cp.position.lng], { radius: 4, color: '#8b90a0', fillColor: '#8b90a0', fillOpacity: 0.8 })
-        .addTo(m).bindPopup(cp.name));
-    L.circleMarker(routeLatLng[0], { radius: 6, color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.9 }).addTo(m).bindPopup('Start');
-    L.circleMarker(routeLatLng[routeLatLng.length - 1], { radius: 6, color: '#e6e8ee', fillColor: '#e6e8ee', fillOpacity: 0.9 }).addTo(m).bindPopup('Finish');
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19 }).addTo(m);
+    routeLayer.current = L.layerGroup().addTo(m);
     map.current = m;
     const marks = markers.current;
     return () => { m.remove(); map.current = null; marks.clear(); };
   }, []);
+
+  useEffect(() => {
+    const layer = routeLayer.current;
+    if (!layer) return;
+    layer.clearLayers();
+    for (const route of routes) {
+      const points = route.points.map((point) => [point.lat, point.lng] as [number, number]);
+      L.polyline(points, { color: '#22d3ee', weight: 3, opacity: 0.55 }).addTo(layer);
+      route.checkpoints.forEach((checkpoint) =>
+        L.circleMarker([checkpoint.position.lat, checkpoint.position.lng], { radius: 4, color: '#8b90a0', fillColor: '#8b90a0', fillOpacity: 0.8 })
+          .addTo(layer).bindPopup(checkpoint.name));
+      L.circleMarker(points[0], { radius: 6, color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Start`);
+      L.circleMarker(points[points.length - 1], { radius: 6, color: '#e6e8ee', fillColor: '#e6e8ee', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Finish`);
+    }
+  }, [routes]);
 
   // Update marker tracker tiap frame — pindah posisi tanpa membuat ulang peta.
   useEffect(() => {
@@ -64,7 +74,20 @@ export function MapWorkspace() {
   return (
     <div className="workspace">
       <div ref={el} style={{ position: 'absolute', inset: 0 }} />
-      <span className="map-note"><IconRoute /> {demoRoute.name} · {trackers.length} tracker</span>
+      <section className="map-hud" aria-label="Ringkasan live map">
+        <div className="map-hud__eyebrow"><span className={`sdot sdot--${status === 'running' ? 'fresh' : 'offline'}`} /> LIVE TRACKING</div>
+        <strong>{trackers.length} participants visible</strong>
+        <span>{kpis.online} online · {routes.reduce((count, route) => count + route.checkpoints.length, 0)} checkpoint</span>
+      </section>
+      <section className="map-legend" aria-label="Legenda status tracker">
+        <span><i className="sdot sdot--fresh" /> Live</span>
+        <span><i className="sdot sdot--delayed" /> Delayed</span>
+        <span><i className="sdot sdot--offline" /> Offline</span>
+        <span><i className="sdot sdot--critical" /> Critical</span>
+      </section>
+      <span className="map-note"><IconRoute /> {routes.length ? routes.map((route) => route.name).join(' · ') : 'Route unavailable'} · {trackers.length} trackers</span>
+      {error && <div className="workspace__error" role="alert"><StatePanel state="error" message={error} /></div>}
+      <TrackerDetailPanel />
     </div>
   );
 }

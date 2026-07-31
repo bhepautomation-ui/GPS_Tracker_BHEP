@@ -9,6 +9,7 @@ const INTERVAL = Number(process.argv[3] ?? 1000);
 const START = { lat: -6.26, lon: 106.81 };
 const END = { lat: -6.25, lon: 106.83 };
 const DEVICES = ['DEMO-101', 'DEMO-102', 'DEMO-103'];
+const DEVICE_TOKEN = process.env.SIM_DEVICE_TOKEN;
 
 const sock = net.createConnection(PORT, '127.0.0.1', () => {
   console.log(`connected :${PORT} — ${STEPS} langkah @ ${INTERVAL}ms`);
@@ -21,8 +22,8 @@ const sock = net.createConnection(PORT, '127.0.0.1', () => {
       const lat = START.lat + (END.lat - START.lat) * p + i * 0.0002;
       const lon = START.lon + (END.lon - START.lon) * p;
       sock.write(JSON.stringify({
-        imei, lat: +lat.toFixed(6), lon: +lon.toFixed(6),
-        speed: 18 + i, battery: 90 - step, ts: new Date().toISOString(),
+        imei, token: DEVICE_TOKEN, lat: +lat.toFixed(6), lon: +lon.toFixed(6),
+        id: `${imei}-${step}`, speed: 18 + i, battery: 90 - step, ts: new Date().toISOString(),
       }) + '\n');
     });
     if (++step > STEPS) { clearInterval(timer); sock.end(); console.log('selesai'); }

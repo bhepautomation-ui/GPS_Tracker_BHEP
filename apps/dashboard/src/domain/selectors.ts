@@ -6,14 +6,15 @@ export function isIssue(t: TrackerSnapshot): boolean {
   return t.offRoute || ISSUE_FRESHNESS.has(t.freshness);
 }
 
-/** Filter + sort tracker (case-insensitive search BIB/nama, urut BIB numerik). */
+/** Filter + sort tracker (case-insensitive search BIB/nama/device, urut BIB numerik). */
 export function filterTrackers(trackers: TrackerSnapshot[], f: TrackerFilter): TrackerSnapshot[] {
   const q = f.query.trim().toLowerCase();
   return trackers
     .filter((t) => {
       if (f.categoryId !== 'all' && t.categoryName !== f.categoryId) return false;
       if (f.status === 'issues' && !isIssue(t)) return false;
-      if (q && !t.bib.toLowerCase().includes(q) && !t.name.toLowerCase().includes(q)) return false;
+      if (q && !t.bib.toLowerCase().includes(q) && !t.name.toLowerCase().includes(q)
+        && !t.deviceIdentifier?.toLowerCase().includes(q)) return false;
       return true;
     })
     .sort((a, b) => (Number(a.bib) || 0) - (Number(b.bib) || 0) || a.bib.localeCompare(b.bib));

@@ -1,0 +1,11 @@
+# Jangan pernah scan output graphify sebagai input (self-reference = noise).
+graphify-out/
+knowledge/graph/
+
+# Build & deps
+node_modules/
+dist/
+.git/
+
+# Aset biner (ikon app) — tak bermakna untuk graph pengetahuan.
+apps/mobile/assets/

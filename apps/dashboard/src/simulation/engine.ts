@@ -1,5 +1,5 @@
 import type {
-  Alert, AlertKind, Freshness, IncidentType, SimulationFrame, SimulationSpeed,
+  Alert, AlertKind, AlertState, Freshness, IncidentType, SimulationFrame, SimulationSpeed,
   SimulationStatus, TrackerSnapshot,
 } from '../domain/types';
 import { distancePointToPolylineMeters, interpolateAlongPolyline } from '../domain/geometry';
@@ -94,6 +94,23 @@ export class SimulationEngine {
     }
     this.emit();
   }
+
+  transitionAlert(alertId: string, nextState: AlertState) {
+    const alert = this.alerts.find((item) => item.id === alertId);
+    if (!alert) return;
+    const allowed: Record<AlertState, AlertState[]> = {
+      new: ['acknowledged', 'in_progress', 'resolved'],
+      acknowledged: ['in_progress', 'resolved'],
+      in_progress: ['resolved'],
+      resolved: [],
+    };
+    if (!allowed[alert.state].includes(nextState)) return;
+    alert.state = nextState;
+    alert.updatedAtMs = this.virtualTimeMs;
+    this.emit();
+  }
+
+  assignAlertToSelf(alertId: string) { this.transitionAlert(alertId, 'in_progress'); }
 
   // ---- Frame computation (murni fungsi dari virtualTime + scenario + incidents) ----
   getFrame(): SimulationFrame {

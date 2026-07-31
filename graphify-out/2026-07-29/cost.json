@@ -1,0 +1,20 @@
+{
+  "runs": [
+    {
+      "date": "2026-07-28T06:57:27.892252+00:00",
+      "input_tokens": 364090,
+      "output_tokens": 0,
+      "files": 74,
+      "note": "obsidian-notes-only sync"
+    },
+    {
+      "date": "2026-07-28T07:19:49.558096+00:00",
+      "input_tokens": 72342,
+      "output_tokens": 0,
+      "files": 3,
+      "note": "re-sync 3 edited notes"
+    }
+  ],
+  "total_input_tokens": 436432,
+  "total_output_tokens": 0
+}

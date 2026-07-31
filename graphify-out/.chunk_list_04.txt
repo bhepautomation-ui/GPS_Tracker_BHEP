@@ -1,0 +1,17 @@
+/Volumes/DATA/GPS TRACKER PROJECT/.agents/skills/ui-styling/scripts/tests/requirements.txt
+/Volumes/DATA/GPS TRACKER PROJECT/.agents/skills/ui-ux-pro-max/SKILL.md
+/Volumes/DATA/GPS TRACKER PROJECT/.github/workflows/ci.yml
+/Volumes/DATA/GPS TRACKER PROJECT/2026-07-03-gps-tracking-event-prd.md
+/Volumes/DATA/GPS TRACKER PROJECT/CLAUDE.md
+/Volumes/DATA/GPS TRACKER PROJECT/README.md
+/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/README.md
+/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/index.html
+/Volumes/DATA/GPS TRACKER PROJECT/apps/ingestion/README.md
+/Volumes/DATA/GPS TRACKER PROJECT/apps/mobile/README.md
+/Volumes/DATA/GPS TRACKER PROJECT/design-system/gps-tracker-bhep/MASTER.md
+/Volumes/DATA/GPS TRACKER PROJECT/design-system/gps-tracker-bhep/pages/dashboard.md
+/Volumes/DATA/GPS TRACKER PROJECT/docs/superpowers/plans/2026-07-21-internal-simulation-dashboard-implementation-plan.md
+/Volumes/DATA/GPS TRACKER PROJECT/docs/superpowers/specs/2026-07-21-internal-simulation-dashboard-design.md
+/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Context/Current-State.md
+/Volumes/DATA/GPS TRACKER PROJECT/packages/shared/README.md
+/Volumes/DATA/GPS TRACKER PROJECT/supabase/README.md

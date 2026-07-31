@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 import type {
-  Alert, DashboardKpi, SimulationSpeed, SimulationStatus, TrackerFilter, TrackerSnapshot, IncidentType,
+  Alert, AlertState, DashboardKpi, Route, SimulationSpeed, SimulationStatus, TrackerFilter, TrackerSnapshot, IncidentType,
 } from '../domain/types';
 
 export type DashboardActions = {
@@ -9,11 +9,15 @@ export type DashboardActions = {
   setSpeed: (s: SimulationSpeed) => void;
   reset: () => void;
   triggerIncident: (type: IncidentType, bib: string) => void;
+  transitionAlert: (alertId: string, nextState: AlertState) => Promise<void>;
+  assignAlertToSelf: (alertId: string) => Promise<void>;
+  verifyCheckpoint: (trackerId: string, checkpointId: string) => Promise<void>;
   select: (bib: string | null) => void;
   setFilter: (f: Partial<TrackerFilter>) => void;
 };
 
 export type DashboardValue = {
+  isSimulation: boolean;
   status: SimulationStatus;
   speed: SimulationSpeed;
   virtualTimeMs: number;
@@ -21,6 +25,8 @@ export type DashboardValue = {
   totalCount: number;            // sebelum filter
   kpis: DashboardKpi;
   alerts: Alert[];               // sudah disort
+  routes: Route[];
+  error: string | null;
   selectedBib: string | null;
   filter: TrackerFilter;
   actions: DashboardActions;

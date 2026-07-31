@@ -1,0 +1,46 @@
+-- RC-01: bounded dashboard payload; never stream historical telemetry to the browser.
+create or replace function get_race_control_snapshot(p_event_id uuid)
+returns jsonb language plpgsql security definer set search_path = public, pg_catalog as $$
+declare v_result jsonb;
+begin
+  if not is_staff() or not can_access_event(p_event_id) then
+    raise exception 'not authorized for event dashboard' using errcode = '42501';
+  end if;
+  select jsonb_build_object(
+    'trackers', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', t.id, 'bib', t.bib, 'name', t.display_name,
+        'categoryName', coalesce(ec.name, 'Uncategorized'),
+        'latitude', l.latitude, 'longitude', l.longitude,
+        'speedKmh', coalesce(l.speed_kmh, 0), 'battery', coalesce(l.battery_level, 0),
+        'lastSeenAt', coalesce(l.recorded_at, t.last_seen_at),
+        'telemetryStatus', t.telemetry_status, 'offRoute', coalesce(pm.is_off_route, false),
+        'resultStatus', coalesce(pm.result_status, 'registered'::result_status),
+        'progress', case when coalesce(r.total_distance_m, 0) > 0 then least(1, greatest(0, coalesce(pm.distance_m, 0) / r.total_distance_m)) else 0 end
+      ) order by t.bib nulls last, t.display_name)
+      from tracker t
+      left join event_category ec on ec.id = t.event_category_id
+      left join route r on r.event_category_id = t.event_category_id
+      left join participant_metrics pm on pm.tracker_id = t.id
+      left join lateral (
+        select lu.latitude, lu.longitude, lu.speed_kmh, lu.battery_level, lu.recorded_at
+        from location_update lu where lu.tracker_id = t.id
+        order by lu.recorded_at desc, lu.id desc limit 1
+      ) l on true
+      where t.event_id = p_event_id
+    ), '[]'::jsonb),
+    'alerts', coalesce((
+      select jsonb_agg(jsonb_build_object(
+        'id', a.id, 'kind', a.kind, 'severity', a.severity, 'state', a.state,
+        'trackerId', a.tracker_id, 'bib', coalesce(t.bib, '—'), 'message', coalesce(a.message, ''),
+        'createdAtMs', floor(extract(epoch from a.created_at) * 1000), 'updatedAtMs', floor(extract(epoch from a.updated_at) * 1000)
+      ) order by a.created_at desc)
+      from operational_alert a left join tracker t on t.id = a.tracker_id
+      where a.event_id = p_event_id
+    ), '[]'::jsonb)
+  ) into v_result;
+  return v_result;
+end;
+$$;
+revoke all on function get_race_control_snapshot(uuid) from public, anon;
+grant execute on function get_race_control_snapshot(uuid) to authenticated;

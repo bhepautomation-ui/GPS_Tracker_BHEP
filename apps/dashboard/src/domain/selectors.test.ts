@@ -22,9 +22,10 @@ describe('filterTrackers', () => {
   it('urut BIB numerik', () => {
     expect(filterTrackers(list, { query: '', categoryId: 'all', status: 'all' }).map((t) => t.bib)).toEqual(['2', '3', '10']);
   });
-  it('search case-insensitive BIB/nama', () => {
+  it('search case-insensitive BIB/nama/device', () => {
     expect(filterTrackers(list, { query: 'alph', categoryId: 'all', status: 'all' }).map((t) => t.bib)).toEqual(['10']);
     expect(filterTrackers(list, { query: '3', categoryId: 'all', status: 'all' }).map((t) => t.bib)).toEqual(['3']);
+    expect(filterTrackers([tr({ bib: '7', deviceIdentifier: 'IMEI-ALPHA-7' })], { query: 'imei-alpha', categoryId: 'all', status: 'all' }).map((t) => t.bib)).toEqual(['7']);
   });
   it('filter kategori', () => {
     expect(filterTrackers(list, { query: '', categoryId: 'UCC 200K', status: 'all' }).map((t) => t.bib)).toEqual(['3']);

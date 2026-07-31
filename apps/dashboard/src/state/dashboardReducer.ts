@@ -28,7 +28,7 @@ export type DashboardAction =
 export function dashboardReducer(state: DashboardState, action: DashboardAction): DashboardState {
   switch (action.type) {
     case 'FRAME':
-      return { ...state, frame: action.frame };
+      return { ...state, frame: action.frame, error: null };
     case 'SELECT':
       return { ...state, selectedBib: action.bib };
     case 'SET_FILTER':

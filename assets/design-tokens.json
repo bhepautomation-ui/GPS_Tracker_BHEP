@@ -1,0 +1,37 @@
+{
+  "brand": "GPS Tracker BHEP",
+  "primitive": {
+    "color": {
+      "signal-red": {
+        "50": { "$value": "#FDEBEA", "$type": "color" },
+        "500": { "$value": "#B42318", "$type": "color" },
+        "600": { "$value": "#8F1C13", "$type": "color" }
+      },
+      "event-black": {
+        "100": { "$value": "#E7E9EC", "$type": "color" },
+        "500": { "$value": "#171717", "$type": "color" }
+      },
+      "graphite": {
+        "100": { "$value": "#E7E9EC", "$type": "color" },
+        "500": { "$value": "#5C626B", "$type": "color" },
+        "600": { "$value": "#3E434A", "$type": "color" }
+      }
+    }
+  },
+  "semantic": {
+    "color": {
+      "primary": { "$value": "{primitive.color.signal-red.500}", "$type": "color" },
+      "primary-hover": { "$value": "{primitive.color.signal-red.600}", "$type": "color" },
+      "secondary": { "$value": "{primitive.color.event-black.500}", "$type": "color" },
+      "accent": { "$value": "{primitive.color.graphite.500}", "$type": "color" },
+      "success": { "$value": "#16803C", "$type": "color" },
+      "warning": { "$value": "#AD6508", "$type": "color" },
+      "critical": { "$value": "#C93D38", "$type": "color" }
+    }
+  },
+  "typography": {
+    "heading": { "$value": "Inter, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
+    "body": { "$value": "Inter, ui-sans-serif, system-ui, sans-serif", "$type": "fontFamily" },
+    "mono": { "$value": "ui-monospace, SFMono-Regular, JetBrains Mono, Menlo, monospace", "$type": "fontFamily" }
+  }
+}

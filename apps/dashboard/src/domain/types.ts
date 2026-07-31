@@ -11,7 +11,8 @@ export type SimulationStatus = 'stopped' | 'running' | 'paused' | 'finished';
 export type SimulationSpeed = 1 | 2 | 5 | 10;
 
 export type Checkpoint = { id: string; name: string; sequence: number; position: Coordinate };
-export type Route = { id: string; name: string; points: Coordinate[]; checkpoints: Checkpoint[] };
+/** `categoryName` is absent only for the shared internal demo route. */
+export type Route = { id: string; name: string; categoryName?: string; points: Coordinate[]; checkpoints: Checkpoint[] };
 
 export type Category = { id: string; name: string };
 
@@ -29,6 +30,7 @@ export type TrackerSnapshot = {
   id: string;
   bib: string;
   name: string;
+  deviceIdentifier?: string;
   categoryName: string;
   position: Coordinate;
   progress: number;        // 0..1 sepanjang rute
@@ -78,4 +80,6 @@ export type SimulationFrame = {
   virtualTimeMs: number;
   trackers: TrackerSnapshot[];
   alerts: Alert[];
+  /** Operational route data is present for a live Race Control snapshot. */
+  routes?: Route[];
 };

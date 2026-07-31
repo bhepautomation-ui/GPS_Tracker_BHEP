@@ -6,6 +6,9 @@ Event pertama: **Jakarta UCC**, 25–30 Okt 2026 @ Antasari Place.
 > 📚 **Dokumentasi & konteks lengkap ada di Obsidian vault [`knowledge/`](knowledge/00-INDEX.md).**
 > Baca [`knowledge/Context/Current-State.md`](knowledge/Context/Current-State.md) untuk kondisi terkini.
 > Aturan kerja & protokol sesi: [`CLAUDE.md`](CLAUDE.md).
+>
+> Governance Product Builder berada di [`obsidian-vault/`](obsidian-vault/00%20Project%20Hub.md)
+> dengan state kanonik [`product-builder-state.json`](product-builder-state.json).
 
 ## Stack (ADR-001)
 React + Vite (dashboard) · React Native/Expo (mobile) · Supabase (Postgres/Auth/Realtime/Storage) ·
@@ -26,5 +29,14 @@ graphify-out/   # Knowledge graph otomatis (Graphify)
 ```
 
 ## Status
-Fondasi + schema DB siap. Scaffold app (Vite/Expo) & RLS policy = langkah berikutnya
-(lihat `knowledge/Context/Current-State.md`).
+Fondasi monorepo, schema Supabase, dan RLS migration sudah tersedia. Dashboard memiliki tooling,
+design shell, serta fondasi simulator lokal (domain/geometri/selectors, engine 25 tracker, dan
+data-source/provider) yang terverifikasi secara lokal. Mobile masih scaffold, dan adapter perangkat
+GPS nyata belum diimplementasikan.
+
+Status governance produk tetap: **Phase 6 — PRD: PASS; berikutnya Phase 7 — Information
+Architecture**. Jangan memperluas implementasi sebelum artefak Phase 7 divalidasi.
+
+Lihat sumber kondisi terkini dan bukti verifikasi di:
+- [`knowledge/Context/Current-State.md`](knowledge/Context/Current-State.md)
+- [`obsidian-vault/Reports/Build Progress 2026-07-28.md`](obsidian-vault/Reports/Build%20Progress%202026-07-28.md)

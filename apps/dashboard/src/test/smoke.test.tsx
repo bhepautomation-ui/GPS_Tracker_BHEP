@@ -1,6 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import App from '../App';
+import { TrackerPanel } from '../components/TrackerPanel';
+import { DashboardProvider } from '../state/DashboardProvider';
+import { SimulationEngine } from '../simulation/engine';
+import { buildScenario } from '../simulation/defaultScenario';
+import type { TrackerDataSource } from '../data/TrackerDataSource';
 
 // Leaflet butuh layout nyata yang tak ada di jsdom → mock chainable minimal.
 vi.mock('leaflet', () => {
@@ -9,14 +15,22 @@ vi.mock('leaflet', () => {
   Object.assign(chain, {
     setView: self, addTo: self, bindPopup: self, setLatLng: self, remove: self, on: self,
   });
-  Object.assign(chain, { setStyle: self, remove: self });
+  Object.assign(chain, { setStyle: self, remove: self, clearLayers: self });
   return {
-    default: { map: () => chain, tileLayer: () => chain, circleMarker: () => chain, polyline: () => chain },
+    default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain },
   };
 });
 
 describe('Dashboard shell', () => {
+  it('menampilkan landing page dengan CTA menuju demo Race Control', () => {
+    window.history.pushState({}, '', '/');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: /Effortless live tracking/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Explore the demo/i })).toHaveAttribute('href', '/dashboard');
+  });
+
   it('render tanpa .env dan menampilkan keenam area', () => {
+    window.history.pushState({}, '', '/dashboard');
     render(<App />);
     // Header
     expect(screen.getByText('GPS Tracker')).toBeInTheDocument();
@@ -24,11 +38,60 @@ describe('Dashboard shell', () => {
     expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
     // Tracker panel
     expect(screen.getByRole('heading', { name: 'Tracker' })).toBeInTheDocument();
+    expect(screen.getByRole('complementary', { name: 'Tracker list' })).toBeInTheDocument();
     // Map workspace
     expect(screen.getByText(/Demo Loop UCC/i)).toBeInTheDocument();
     // Alert panel
-    expect(screen.getByRole('heading', { name: 'Peringatan' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Alerts' })).toBeInTheDocument();
     // KPI bar
     expect(screen.getByText('Online')).toBeInTheDocument();
+  });
+
+  it('menampilkan direktori event pada public map tanpa event yang dipilih', () => {
+    window.history.pushState({}, '', '/public');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Live and upcoming events' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open demo map/i })).toHaveAttribute('href', '/dashboard');
+    window.history.pushState({}, '', '/');
+  });
+
+  it('dapat memilih dan menutup detail tracker dengan keyboard', async () => {
+    window.history.pushState({}, '', '/dashboard');
+    const user = userEvent.setup();
+    render(<App />);
+    const tracker = screen.getByRole('button', { name: /Rider 101/i });
+    tracker.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('complementary', { name: /Tracker details/i })).toBeInTheDocument();
+    const close = screen.getByRole('button', { name: 'Close tracker details' });
+    close.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.queryByRole('complementary', { name: /Tracker details/i })).not.toBeInTheDocument();
+  });
+
+  it('merender daftar 160 tracker untuk batas kapasitas demo', () => {
+    const scenario = buildScenario();
+    const base = scenario.trackers;
+    scenario.trackers = Array.from({ length: 160 }, (_, index) => ({
+      ...base[index % base.length],
+      id: `ui-load-${index + 1}`,
+      bib: String(1000 + index),
+      name: `UI Load Rider ${index + 1}`,
+    }));
+    const frame = new SimulationEngine(scenario).getFrame();
+    const source: TrackerDataSource = {
+      mode: 'simulation',
+      start: vi.fn(), pause: vi.fn(), setSpeed: vi.fn(), reset: vi.fn(), triggerIncident: vi.fn(),
+      transitionAlert: vi.fn(async () => undefined),
+      assignAlertToSelf: vi.fn(async () => undefined),
+      verifyCheckpoint: vi.fn(async () => undefined),
+      subscribe: (receive) => { receive(frame); return () => undefined; },
+      dispose: vi.fn(),
+    };
+
+    render(<DashboardProvider createSource={() => source}><TrackerPanel /></DashboardProvider>);
+
+    expect(screen.getByText('160/160')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /UI Load Rider/i })).toHaveLength(160);
   });
 });

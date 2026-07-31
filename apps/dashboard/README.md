@@ -13,8 +13,9 @@ npm run dev        # http://localhost:5173
 
 **Demo simulasi tidak butuh secret.** Dashboard demo memakai simulator lokal
 (`TrackerDataSource` → `SimulationDataSource`), jadi berjalan penuh **tanpa `.env`,
-tanpa Supabase, tanpa perangkat GPS**. `.env` hanya diperlukan untuk mode data nyata
-(`SupabaseDataSource`, menyusul).
+tanpa Supabase, tanpa perangkat GPS**. Isi `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, dan
+`VITE_RACE_CONTROL_EVENT_ID` untuk mode data nyata (`SupabaseDataSource`); akun staff harus memiliki
+assignment ke event tersebut.
 
 ## Scripts
 
@@ -28,5 +29,8 @@ tanpa Supabase, tanpa perangkat GPS**. `.env` hanya diperlukan untuk mode data n
 | `npm run test -- --run` | Vitest sekali jalan |
 | `npm run check` | typecheck + lint + test (gerbang CI lokal) |
 
-Status: baseline tooling siap (Task 1). Shell + peta Leaflet + marker realtime dasar.
-Berikutnya: design token, panel tracker/alert, KPI, kontrol simulasi (Task 2–12).
+Status: Phase 17 masih berjalan. Dashboard internal tetap memakai simulator lokal; kontrol reset dan
+emergency meminta konfirmasi. Public map tersedia pada `/public?event=<uuid>` dan hanya membaca RPC
+projection yang sudah menerapkan opt-in, delay, pembulatan lokasi, dan privacy zone. Isi
+`VITE_SUPABASE_URL` serta `VITE_SUPABASE_ANON_KEY` (publishable/anon key, bukan service role) untuk
+memuat public map dari remote.

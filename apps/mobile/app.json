@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "mobile-tmp",
-    "slug": "mobile-tmp",
+    "name": "GPS Tracker BHEP",
+    "slug": "gps-tracker-bhep",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,6 +20,20 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-secure-store",
+      ["expo-camera", { "cameraPermission": "GPS Tracker memakai kamera untuk memindai QR aktivasi peserta." }],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "GPS Tracker memakai lokasi Anda selama event untuk keselamatan dan Race Control.",
+          "locationAlwaysAndWhenInUsePermission": "GPS Tracker memakai lokasi latar belakang selama event untuk keselamatan dan Race Control.",
+          "isAndroidBackgroundLocationEnabled": true,
+          "isAndroidForegroundServiceEnabled": true
+        }
+      ]
+    ]
   }
 }

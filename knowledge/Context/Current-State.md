@@ -2,7 +2,7 @@
 title: Current State — Snapshot Kondisi Terkini
 type: context
 tags: [context, snapshot, source-of-truth]
-updated: 2026-07-22
+updated: 2026-07-28
 ---
 
 # 📍 Current State
@@ -84,7 +84,9 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 ## 🔄 Sedang Berjalan
 - `.env` dashboard & mobile **terisi** (URL + anon key dari MCP). `.env` ingestion terisi URL,
   `SUPABASE_SERVICE_ROLE_KEY` masih kosong → ingestion jalan mode DRY-RUN.
-- Dashboard masih UI shell statis; subscription Realtime, marker tracker, dan workflow alert belum dibuat.
+- Dashboard Task 1–5 sudah dikomit: tooling/design shell, domain/geometri/selectors, simulator
+  deterministik 25 tracker, data-source/provider, dan marker bergerak. Trigger insiden dan workflow
+  alert penuh belum dibuat.
 - Mobile masih landing page; tombol login, tracking lokasi, peta, warning, chat, dan checkpoint belum aktif.
 - Ingestion baru memakai `jsonTestAdapter`; adapter protokol perangkat nyata belum dipilih/dibuat.
 - ~~`npm run start` ingestion gagal di Node 22 (`--loader`)~~ → **FIXED** 2026-07-22
@@ -96,7 +98,13 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
 - ⚠️ **Catatan MCP:** ada 2 server Supabase. `supabase-gps` = project GPS (BENAR).
   `claude.ai Supabase` (bila muncul) = akun lain, hanya punya `lwconvafpleolowntqet`
   (**R_event_Management RFID produksi** — JANGAN apply schema GPS ke sini). Selalu pakai `supabase-gps`.
-- Graph knowledge (graphify) **di-refresh**: 293 nodes / 360 edges / 25 komunitas.
+- Graphify diselaraskan (2026-07-28) dengan **catatan Obsidian terbaru** (`knowledge/` +
+  `obsidian-vault/` Phase 00–17, Sessions, Operations, Reports — 74 note). Incremental
+  `--update` scope catatan saja (kode/SQL sengaja dilewati, tetap ter-flag untuk update penuh
+  berikutnya). Graph kini **3.309 node / 4.090 edge / 286 komunitas** (re-sync 2026-07-28 atas 3 note
+  yang di-edit: `phase-17-results-security`, `Phase-17-Development`, `Decision Log`). Output kanonik di
+  `graphify-out/` (`graph.html`, `graph.json`, `GRAPH_REPORT.md`). God node teratas kini
+  mencakup Decision Log, PRD v2, Phase 17 Result Publication Security, dan `SupabaseDataSource`.
 
 ## ⏭️ Next Step (untuk sesi berikutnya)
 0. ✅ **SELESAI** — spesifikasi demo disetujui dan implementation plan dibuat.
@@ -104,17 +112,20 @@ Lihat [[2026-07-22-fix-ingestion-runtime-env]].
    + **M2 Simulation Core** ([[2026-07-28-dashboard-simulation-engine-task-3-5]]): domain/geometri/
    selectors, engine deterministik 25 tracker, TrackerDataSource + DashboardProvider. **Marker
    bergerak** live (tanpa backend), 22 test hijau. Injection point `SupabaseDataSource` siap.
-   Berikutnya **Task 6–9**: poles peta (trail/auto-fit), StatePanel wiring, workflow alert transisi.
-2. ✅ **SELESAI (2026-07-22)** — konektor Supabase pulih; runtime ingestion & `.env` diperbaiki.
+2. **FASE AKTIF BERIKUTNYA:** Phase 7 — Information Architecture. Selesaikan sitemap, navigasi,
+   hierarki halaman, role/access, module map, hubungan halaman, dan content hierarchy.
+3. **Coding ditahan:** Task dashboard 6–12 baru dilanjutkan setelah fase perencanaan inti
+   Phase 7–16 selesai sesuai SOP AI Product Builder.
+4. ✅ **SELESAI (2026-07-22)** — konektor Supabase pulih; runtime ingestion & `.env` diperbaiki.
    Sisa: user tempel `service_role` ke `apps/ingestion/.env` untuk keluar dari mode DRY-RUN.
-3. ✅ **SELESAI (2026-07-22)** — [[0003_rls_policies]]: RLS panitia + demo-anon, trigger
+5. ✅ **SELESAI (2026-07-22)** — [[0003_rls_policies]]: RLS panitia + demo-anon, trigger
    auto-start/finish + `final_time_seconds`/`rank_in_category`, auto-DNS cron, advisor ditutup.
    Policy peserta ditunda ([[ADR-002-rls-auth-model]]).
-4. ✅ **SELESAI (2026-07-22)** — vertical slice realtime terbukti (seed Jakarta UCC → ingestion →
+6. ✅ **SELESAI (2026-07-22)** — vertical slice realtime terbukti (seed Jakarta UCC → ingestion →
    dashboard marker gerak). Lihat [[2026-07-22-rls-policies-vertical-slice]].
-5. **Berikutnya:** ganti `demo_anon_read` → policy authenticated-panitia + login dashboard;
-   integrasi panel alert/metrics (skill `ui-ux-pro-max`); lanjut backlog 12-task demo dashboard.
-6. **Kemudian:** ADR mekanisme JWT peserta → policy peserta; adapter protokol perangkat nyata (ADR-003).
+7. **Setelah planning gate:** ganti `demo_anon_read` → policy authenticated-panitia + login dashboard;
+   integrasi panel alert/metrics; lanjut backlog 12-task demo dashboard.
+8. **Kemudian:** ADR mekanisme JWT peserta → policy peserta; adapter protokol perangkat nyata (ADR-003).
    Catatan: trigger belum set `is_backfill` (sudah di-set di ingestion saat insert) — cek konsistensi.
 
 ## ✅ Temuan Advisor Keamanan — DITUTUP di [[0003_rls_policies]] (2026-07-22)

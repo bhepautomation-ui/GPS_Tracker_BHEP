@@ -1,0 +1,17 @@
+/* Generated-aligned brand tokens. Source: docs/brand-guidelines.md */
+:root {
+  --brand-signal-red: #B42318;
+  --brand-signal-red-dark: #8F1C13;
+  --brand-signal-red-light: #FDEBEA;
+  --brand-event-black: #171717;
+  --brand-charcoal: #2D2F33;
+  --brand-graphite: #5C626B;
+  --brand-graphite-dark: #3E434A;
+  --brand-graphite-light: #E7E9EC;
+  --brand-success: #16803C;
+  --brand-warning: #AD6508;
+  --brand-critical: #C93D38;
+  --brand-font-heading: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --brand-font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
+}

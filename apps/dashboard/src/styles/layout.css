@@ -26,6 +26,7 @@
 .panel--alerts { border-left: 1px solid var(--border); }
 
 .workspace { position: relative; background: var(--bg-map); min-width: 0; }
+.workspace__error { position: absolute; z-index: var(--z-panel); inset: 0; background: color-mix(in srgb, var(--surface) 92%, transparent); }
 
 /* Laptop */
 @media (max-width: 1280px) {
@@ -41,4 +42,76 @@
     transform: translateX(100%); transition: transform .2s ease;
   }
   .panel--alerts.is-open { transform: translateX(0); }
+}
+
+/* Phone — turn the operational workspace into a deliberate vertical review flow.
+   Map remains first, while tracker and alert queues become touch-scrollable sections. */
+@media (max-width: 720px) {
+  html, body, #root { min-height: 100%; height: auto; }
+  .app {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    height: auto;
+    overflow: visible;
+  }
+  .app__body {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+    min-height: auto;
+  }
+  .workspace { order: -1; min-height: 360px; }
+  .map-hud { top: var(--sp-2); left: var(--sp-2); min-width: 0; }
+  .map-legend { left: var(--sp-2); right: var(--sp-2); bottom: 42px; justify-content: space-between; gap: 4px; overflow-x: auto; }
+  .map-note { left: var(--sp-2); bottom: var(--sp-2); right: var(--sp-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .panel { max-height: 390px; overflow-y: auto; }
+  .panel--tracker { border-right: 0; border-top: 1px solid var(--border); }
+  .panel--alerts {
+    position: static;
+    width: auto;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    box-shadow: none;
+    transform: none;
+  }
+  .header {
+    min-height: 58px;
+    padding: var(--sp-2) var(--sp-3);
+    gap: var(--sp-2);
+  }
+  .header__event, .header__sep { display: none; }
+  .header__brand { font-size: var(--fs-base); }
+  .header__clock { font-size: var(--fs-sm); text-align: right; }
+  .header__clock small { font-size: 10px; }
+  .rt { display: none; }
+  .drawer-toggle { display: none; }
+  .controls {
+    min-height: 102px;
+    padding: var(--sp-2) var(--sp-3);
+    flex-wrap: wrap;
+    align-content: center;
+    gap: var(--sp-2);
+  }
+  .controls__group:last-of-type { width: 100%; }
+  .controls .header__spacer { display: none; }
+  .status-tag { margin-left: auto; }
+  .kpi {
+    grid-auto-flow: initial;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    order: 5;
+  }
+  .kpi__cell { padding: 12px var(--sp-3); border-bottom: 1px solid var(--border); }
+  .kpi__cell:nth-child(2n) { border-right: 0; }
+  .kpi__value { font-size: 26px; }
+  .tracker-detail { position: fixed; right: var(--sp-2); left: var(--sp-2); top: auto; bottom: var(--sp-2); width: auto; max-height: 72dvh; overflow: auto; }
+  .landing__nav, .landing__hero, .landing__capabilities, .landing__operation, .landing__footer { width: min(100% - 32px, 1180px); }
+  .landing__nav { min-height: 64px; height: auto; flex-wrap: wrap; padding: var(--sp-3) 0; gap: var(--sp-2); }.landing__navlinks { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; }.landing__demo-link { margin-left: auto; white-space: nowrap; }
+  .landing__hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding: 48px 0 60px; }.landing__lede { font-size: var(--fs-base); }
+  .landing__actions { align-items: stretch; flex-direction: column; }.landing__cta, .landing__secondary { text-align: center; }
+  .landing__preview { min-height: 340px; }.landing__grid, .landing__operation { grid-template-columns: 1fr; }.landing__capabilities, .landing__operation { padding: 54px 0; }.landing__operation { gap: 32px; }
+  .landing__footer { gap: 8px; flex-direction: column; }
+  .public-directory__nav, .public-directory__hero, .public-directory__events, .public-directory__footer { width: min(100% - 32px, 1180px); }
+  .public-directory__nav { min-height: 64px; height: auto; flex-wrap: wrap; padding: var(--sp-3) 0; gap: var(--sp-2); }.public-directory__links { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; }
+  .public-directory__hero { grid-template-columns: 1fr; gap: 36px; min-height: auto; padding: 48px 0 60px; }.public-directory__hero-copy > p:not(.landing__eyebrow) { font-size: var(--fs-base); }.public-directory__map-art { min-height: 290px; }.public-directory__events { padding: 54px 0 64px; }.public-directory__grid { grid-template-columns: 1fr; }.public-event-card { display: grid; grid-template-columns: 132px 1fr; }.public-event-card__map { height: auto; min-height: 190px; }.public-event-card__body { min-height: 190px; }.public-directory__footer { align-items: flex-start; flex-direction: column; }
 }
