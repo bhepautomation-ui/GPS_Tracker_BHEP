@@ -4,7 +4,9 @@ import { IconRoute } from './icons';
 import { useDashboard } from '../state/dashboardContext';
 import type { Freshness } from '../domain/types';
 import { TrackerDetailPanel } from './TrackerDetailPanel';
+import { ElevationChart } from './ElevationChart';
 import { StatePanel } from './StatePanel';
+import { routeLengthMeters } from '../domain/geometry';
 
 const FRESH_COLOR: Record<Freshness, string> = {
   fresh: '#22c55e', delayed: '#eab308', stale: '#f59e0b', offline: '#6b7280', critical: '#ef4444',
@@ -74,6 +76,12 @@ export function MapWorkspace() {
     }
   }, [trackers, selectedBib]);
 
+  const elevationRoute = routes[0] ?? null;
+  const selected = trackers.find((t) => t.bib === selectedBib);
+  const markerKm = selected && elevationRoute
+    ? selected.progress * (routeLengthMeters(elevationRoute.points) / 1000) : undefined;
+  const markerLabel = selected ? `#${selected.startNo ?? selected.bib} ${selected.name}` : undefined;
+
   return (
     <div className="workspace">
       <div ref={el} style={{ position: 'absolute', inset: 0 }} />
@@ -91,6 +99,7 @@ export function MapWorkspace() {
       <span className="map-note"><IconRoute /> {routes.length ? routes.map((route) => route.name).join(' · ') : 'Route unavailable'} · {trackers.length} trackers</span>
       {error && <div className="workspace__error" role="alert"><StatePanel state="error" message={error} /></div>}
       <TrackerDetailPanel />
+      {elevationRoute && <ElevationChart route={elevationRoute} markerKm={markerKm} markerLabel={markerLabel} />}
     </div>
   );
 }

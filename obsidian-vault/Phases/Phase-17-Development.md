@@ -277,6 +277,11 @@ updated: 2026-07-28
   **Trail "Show/Hide" ditunda** (butuh sampling engine terpisah — saat poles peta). Dashboard check
   PASS (42 test, +3 `trackerDetail`) dan build PASS. Sanity: rider peringkat menampilkan kartu ala
   referensi ultra-tracker.
+- `DEMO-04` ([[CR-004-demo-experience]] Increment 4 — grafik elevasi): komponen `ElevationChart`
+  **SVG murni (tanpa library)** dirender sebagai strip di bawah peta. Profil dihitung sendiri dari
+  panjang rute via `buildElevationProfile` (deterministik — tanpa plumbing lewat data source), dengan
+  **tick tiap checkpoint** dan **penanda posisi** peserta terpilih (garis + dot pada profil, dari
+  `progress × routeKm`). Dashboard check PASS (44 test, +2 `ElevationChart`) dan build PASS.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,
