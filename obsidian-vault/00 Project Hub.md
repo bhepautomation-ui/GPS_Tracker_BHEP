@@ -57,6 +57,7 @@ tags: [product-builder, gps-tracker, hub]
 - [[2026-07-28-phase-16-implementation-plan]]
 - [[CR-001-prd-v2-user-update]]
 - [[CR-002-ui-language-english]]
+- [[2026-08-01-organizer-route-and-device-setup]]
 - [[Build Progress 2026-07-28]]
 - [[Decision Log]]
 

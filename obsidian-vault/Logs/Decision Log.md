@@ -387,6 +387,15 @@ tags: [decisions, product-builder]
   Hijau/amber/merah severity tetap khusus status telemetri dan keselamatan agar makna operasional tidak
   hilang atau tercampur dengan warna brand.
 
+## 2026-08-01 — Organizer Route and Device Setup menjadi prioritas utama Phase 17
+
+- Prioritas implementasi berikutnya adalah workspace Organizer yang event-scoped untuk route GPX/manual,
+  participant registry, device inventory, dan assignment peserta-device.
+- Keputusan yang dikunci: staff event existing saja; waypoint editor tanpa road-routing provider; route
+  draft dengan publish eksplisit; participant dan device dua tahap; ingestion secret tetap bukan akses
+  organizer.
+- Rencana canonical: [[2026-08-01-organizer-route-and-device-setup]].
+
 ## 2026-07-28 — Baseline mobile memakai state simulasi yang transparan
 
 - Aplikasi React Native menerapkan alur peserta minimum dari screen specification: entry, status,

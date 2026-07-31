@@ -350,10 +350,12 @@ updated: 2026-07-28
 > [!warning] Live dashboard sudah memakai snapshot bounded, realtime refresh, rute/checkpoint event,
 > drawer detail, dan code-split Leaflet. Uji jaringan/perangkat nyata tetap diperlukan sebelum release.
 
-1. Lengkapi task operasi dashboard dan adapter vendor GPS yang masih tersisa; setiap task diuji
+1. **PRIORITAS UTAMA:** implementasikan [[2026-08-01-organizer-route-and-device-setup]]: authenticated
+   Organizer Workspace, route GPX/manual versioned, participant registry, device fleet, dan assignment.
+2. Lengkapi task operasi dashboard dan adapter vendor GPS yang masih tersisa; setiap task diuji
    sebelum ditandai selesai.
-2. Lengkapi public route GPX dan uji jaringan lambat untuk menutup `PUB-01` end-to-end.
-3. Lanjutkan QA/release sesuai [[Phase-16-Implementation-Plan]].
+3. Lengkapi public route GPX dan uji jaringan lambat untuk menutup `PUB-01` end-to-end.
+4. Lanjutkan QA/release sesuai [[Phase-16-Implementation-Plan]].
 
 ## Batasan saat ini
 

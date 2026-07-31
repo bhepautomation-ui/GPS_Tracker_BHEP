@@ -355,14 +355,14 @@
     "semantic_hash": "377dcfc7ef33cfb48381782a2551b678"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/00 Project Hub.md": {
-    "mtime": 1785286989.075355,
-    "ast_hash": "7ca0e6c3bea2ff7af9d14d9780b51a8e",
-    "semantic_hash": "7ca0e6c3bea2ff7af9d14d9780b51a8e"
+    "mtime": 1785518834.88151,
+    "ast_hash": "4aeb28a75952c807332995116af55dad",
+    "semantic_hash": ""
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/02 Source Register.md": {
-    "mtime": 1785286989.0763838,
-    "ast_hash": "8a8495164b19bdf4f98270859baa0c56",
-    "semantic_hash": "8a8495164b19bdf4f98270859baa0c56"
+    "mtime": 1785518834.8842027,
+    "ast_hash": "31485bd178539a7170a95e1590cf7113",
+    "semantic_hash": ""
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Changes/CR-001-prd-v2-user-update.md": {
     "mtime": 1784732467.4025562,
@@ -445,9 +445,9 @@
     "semantic_hash": "635a6e16923b8a15617fe7ce1fe67c17"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Logs/Decision Log.md": {
-    "mtime": 1785287412.1737766,
-    "ast_hash": "eb27afb439e9f1aca2ee6764a2ea594d",
-    "semantic_hash": "eb27afb439e9f1aca2ee6764a2ea594d"
+    "mtime": 1785518834.897273,
+    "ast_hash": "bb7b5ce4beb7f00ee93a294d22e6d512",
+    "semantic_hash": ""
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Phases/Phase-04-Competitor-and-Market-Analysis.md": {
     "mtime": 1785206037.8137462,
@@ -515,9 +515,9 @@
     "semantic_hash": "bc316ec03f76affada236f7c7f2f69a1"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Phases/Phase-17-Development.md": {
-    "mtime": 1785516864.5214639,
-    "ast_hash": "ff31fb7498808e0d69b881e29b5e02ed",
-    "semantic_hash": "ff31fb7498808e0d69b881e29b5e02ed"
+    "mtime": 1785518834.895463,
+    "ast_hash": "56a5c081de2de5bca92fdb15a0137930",
+    "semantic_hash": ""
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Phases/Phase-06-PRD.md": {
     "mtime": 1784732467.3996902,
@@ -1423,5 +1423,15 @@
     "mtime": 1785517754.9507349,
     "ast_hash": "1d7ad3ab93baa3b45043372becefd9fb",
     "semantic_hash": "1d7ad3ab93baa3b45043372becefd9fb"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Plans/2026-08-01-organizer-route-and-device-setup.md": {
+    "mtime": 1785518834.879465,
+    "ast_hash": "2216e27d2c86f2192244b0cba84ec757",
+    "semantic_hash": ""
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Sessions/2026-08-01-organizer-priority.md": {
+    "mtime": 1785518834.8797717,
+    "ast_hash": "926043998730cf2ab3690c96aa1f95c5",
+    "semantic_hash": ""
   }
 }
