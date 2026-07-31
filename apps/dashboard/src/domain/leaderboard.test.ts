@@ -28,6 +28,21 @@ describe('leaderboardRows', () => {
     expect(rows[0].ascentM).toBeGreaterThanOrEqual(0);
   });
 
+  it('computes per-checkpoint splits, positions and rank movement', () => {
+    // fast rider reaches both CPs; slow rider only the first.
+    const fast = tr({ bib: '1', progress: 0.9, avgSpeedKmh: 30 });
+    const slow = tr({ bib: '2', progress: 0.5, avgSpeedKmh: 12 });
+    const rows = leaderboardRows([fast, slow], route);
+    const f = rows.find((r) => r.bib === '1')!;
+    expect(f.segments).toHaveLength(2);
+    expect(f.segments[0].arrivalClock).toMatch(/^\d\d:\d\d /);   // reached CP A
+    expect(f.segments[0].position).toBe(1);                       // fastest to A
+    expect(f.segments[1].arrivalClock).not.toBeNull();           // reached CP B
+    const s = rows.find((r) => r.bib === '2')!;
+    expect(s.segments[1].arrivalClock).toBeNull();               // never reached B (50km < 60km)
+    expect(s.segments[0].position).toBe(2);
+  });
+
   it('filters by category', () => {
     const rows = leaderboardRows(
       [tr({ bib: '1', categoryName: 'Solo' }), tr({ bib: '2', categoryName: 'Pairs' })], route, 'Pairs');

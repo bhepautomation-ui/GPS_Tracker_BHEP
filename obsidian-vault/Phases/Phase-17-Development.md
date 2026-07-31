@@ -306,6 +306,15 @@ updated: 2026-07-28
   critical di public map — semua satu engine, tanpa backend. Auto-play saat mount. Link `/participant`
   ditambahkan di nav landing. Test integrasi: darurat di `/participant` → `navigate('/dashboard')` →
   alert "darurat medis" tampil (satu App, satu engine). Dashboard check PASS (48 test) dan build PASS.
+- `DEMO-08` ([[CR-004-demo-experience]] Increment 8 — Leaderboard Lapis B/C): tabel **Splits** per-CP.
+  `leaderboard.ts` menghitung, per tracker, **waktu tiba tiap CP** (`elapsedRaceHours` yang di-share
+  dengan `trackerDetail` → konsisten), **Segment Time** antar-CP, **Position per-CP** (ranking
+  arrival dalam kategori), dan **rank movement ↑/↓** vs CP sebelumnya; clock deterministik dari
+  `RACE_START` UTC tetap. Komponen `Leaderboard` dapat toggle **Overview | Splits** (header grup
+  per-CP: Time/Seg/Pos). Lapis C: tab Solo/Pairs/Crew sudah ada; **Compare side-by-side sengaja
+  ditunda** (YAGNI demo). Dashboard check PASS (49 test, +1 splits) dan build PASS. Sanity: splits
+  meniru persis referensi (mis. `Kalvernik 16:02 seg=2 hrs 46 mins pos2 ↑3`).
+  **→ Build order CR-004 (Increment 0–8) SELESAI.**
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

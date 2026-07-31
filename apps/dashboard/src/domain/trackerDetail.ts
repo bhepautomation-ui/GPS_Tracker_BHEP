@@ -37,6 +37,13 @@ function stoppedFraction(seed: number): number {
   return 0.05 + ((Math.sin(seed * 9.1 + 0.4) + 1) / 2) * 0.15;
 }
 
+const seedOf = (t: TrackerSnapshot) => t.startNo ?? (Number(t.bib) || 1);
+export const raceSpeedKmh = (t: TrackerSnapshot) => (t.avgSpeedKmh && t.avgSpeedKmh > 0 ? t.avgSpeedKmh : Math.max(1, t.speedKmh));
+export const stoppedFractionOf = (t: TrackerSnapshot) => stoppedFraction(seedOf(t));
+/** Total race-scale hours a tracker takes to cover `distanceKm` (moving + proportional stops). */
+export const elapsedRaceHours = (t: TrackerSnapshot, distanceKm: number) =>
+  (distanceKm / raceSpeedKmh(t)) / (1 - stoppedFractionOf(t));
+
 export function trackerDetail(tracker: TrackerSnapshot, trackers: TrackerSnapshot[], route: Route): RichDetail {
   const routeKm = routeLengthMeters(route.points) / 1000;
   const progress = Math.min(1, Math.max(0, tracker.progress));
@@ -52,10 +59,10 @@ export function trackerDetail(tracker: TrackerSnapshot, trackers: TrackerSnapsho
   const distanceToLeaderKm = leader && leader.bib !== tracker.bib ? (leader.progress - progress) * routeKm : null;
   const distanceToNextKm = ahead ? (ahead.progress - progress) * routeKm : null;
 
-  const avgMovingSpeedKmh = tracker.avgSpeedKmh && tracker.avgSpeedKmh > 0 ? tracker.avgSpeedKmh : Math.max(1, tracker.speedKmh);
+  const avgMovingSpeedKmh = raceSpeedKmh(tracker);
   const movingHours = distanceOnTrackKm / avgMovingSpeedKmh;
-  const sf = stoppedFraction(tracker.startNo ?? (Number(tracker.bib) || 1));
-  const totalHours = movingHours / (1 - sf);
+  const sf = stoppedFractionOf(tracker);
+  const totalHours = elapsedRaceHours(tracker, distanceOnTrackKm);
   const stoppedHours = totalHours - movingHours;
   const avgRouteSpeedKmh = totalHours > 0 ? distanceOnTrackKm / totalHours : 0;
   const etaFinishHours = distanceToGoKm / avgMovingSpeedKmh;

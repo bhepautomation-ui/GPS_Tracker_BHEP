@@ -254,6 +254,10 @@
 .leaderboard__name { min-width: 150px; white-space: normal; }
 .leaderboard__name small { display: block; color: var(--text-faint); font-size: 10px; }
 .leaderboard__table .dim { color: var(--text-faint); }
+.leaderboard__spacer { flex: 1; }
+.leaderboard__cpgroup { text-align: center !important; border-left: 1px solid var(--border-strong); background: var(--surface) !important; }
+.leaderboard__table .up { color: var(--fresh); font-weight: 700; }
+.leaderboard__table .down { color: var(--sev-critical); font-weight: 700; }
 
 /* Elevation profile strip (CR-004 Increment 4) */
 .elevation { position: absolute; z-index: var(--z-panel); left: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4);
