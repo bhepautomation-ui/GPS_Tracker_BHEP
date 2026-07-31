@@ -282,6 +282,14 @@ updated: 2026-07-28
   panjang rute via `buildElevationProfile` (deterministik — tanpa plumbing lewat data source), dengan
   **tick tiap checkpoint** dan **penanda posisi** peserta terpilih (garis + dot pada profil, dari
   `progress × routeKm`). Dashboard check PASS (44 test, +2 `ElevationChart`) dan build PASS.
+- `DEMO-05` ([[CR-004-demo-experience]] Increment 5 — Leaderboard Core/Lapis A): modul pure
+  `domain/leaderboard.ts` (`leaderboardRows`) menurunkan baris ranking per kategori dengan reuse
+  `trackerDetail` + tambah **altitude/ascent** (dari `buildElevationProfile` + prefix-ascent) dan
+  **CP passed x/7**. Komponen `Leaderboard` (tabel ~20 kolom scroll-x, header sticky, tab
+  Solo/Pairs/Crew) di-share utk public map. Race Control dapat **toggle Map/Leaderboard** di
+  workspace; klik baris → select tracker. Header event name diperbarui dari "Jakarta UCC" basi.
+  Dashboard check PASS (47 test, +2 `leaderboard` +1 toggle) dan build PASS. **Compare + segmen
+  per-CP + panah ↑↓ (Lapis B/C) = Increment 8.**
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

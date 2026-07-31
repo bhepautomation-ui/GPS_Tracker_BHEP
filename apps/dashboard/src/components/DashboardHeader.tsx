@@ -1,7 +1,7 @@
 import { IconSatellite, IconPanel } from './icons';
 import { useDashboard } from '../state/dashboardContext';
 
-const EVENT_NAME = 'Jakarta UCC · 25–30 Oct 2026 · Antasari Place';
+const EVENT_NAME = 'Meridian Divide · Grand Traverse · Demo Event';
 
 function formatClock(ms: number): string {
   const s = Math.floor(ms / 1000);

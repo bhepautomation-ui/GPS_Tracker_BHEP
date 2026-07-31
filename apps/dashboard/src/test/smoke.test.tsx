@@ -40,7 +40,7 @@ describe('Dashboard shell', () => {
     expect(screen.getByRole('heading', { name: 'Tracker' })).toBeInTheDocument();
     expect(screen.getByRole('complementary', { name: 'Tracker list' })).toBeInTheDocument();
     // Map workspace
-    expect(screen.getByText(/Meridian Divide/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Meridian Divide/i).length).toBeGreaterThan(0);
     // Alert panel
     expect(screen.getByRole('heading', { name: 'Alerts' })).toBeInTheDocument();
     // KPI bar
@@ -86,6 +86,17 @@ describe('Dashboard shell', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Live and upcoming events' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open demo map/i })).toHaveAttribute('href', '/dashboard');
+    window.history.pushState({}, '', '/');
+  });
+
+  it('toggle Leaderboard menampilkan tabel ranking', async () => {
+    window.history.pushState({}, '', '/dashboard');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('tab', { name: 'Leaderboard' }));
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'To leader' })).toBeInTheDocument();
+    expect(screen.getAllByRole('row').length).toBeGreaterThan(1);
     window.history.pushState({}, '', '/');
   });
 

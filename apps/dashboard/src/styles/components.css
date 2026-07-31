@@ -204,6 +204,25 @@
 .tracker-detail__checkpoints { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: 6px; }
 .tracker-detail__checkpoints .eyebrow { width: 100%; }
 
+/* Leaderboard + workspace view toggle (CR-004 Increment 5) */
+.viewtabs { position: absolute; z-index: var(--z-overlay); top: var(--sp-3); left: 50%; transform: translateX(-50%);
+  display: inline-flex; gap: 4px; padding: 4px; background: color-mix(in srgb, var(--surface) 94%, transparent);
+  border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-1); }
+.board-overlay { position: absolute; z-index: var(--z-panel); inset: 0; background: var(--surface); overflow: hidden; }
+.leaderboard { display: flex; flex-direction: column; height: 100%; }
+.leaderboard__tabs { display: flex; gap: 6px; padding: 44px var(--sp-4) var(--sp-3); flex-wrap: wrap; border-bottom: 1px solid var(--border); }
+.leaderboard__scroll { flex: 1; overflow: auto; }
+.leaderboard__table { width: 100%; border-collapse: collapse; font-size: var(--fs-xs); white-space: nowrap; }
+.leaderboard__table th { position: sticky; top: 0; z-index: 1; text-align: left; padding: 8px 10px; color: var(--text-dim);
+  background: var(--surface-2); border-bottom: 1px solid var(--border-strong); font-size: 10px; text-transform: uppercase; letter-spacing: .04em; }
+.leaderboard__table td { padding: 7px 10px; border-bottom: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.leaderboard__table td.num { text-align: right; }
+.leaderboard__table tr:hover td { background: var(--surface-2); }
+.leaderboard__table tr.is-selected td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.leaderboard__name { min-width: 150px; white-space: normal; }
+.leaderboard__name small { display: block; color: var(--text-faint); font-size: 10px; }
+.leaderboard__table .dim { color: var(--text-faint); }
+
 /* Elevation profile strip (CR-004 Increment 4) */
 .elevation { position: absolute; z-index: var(--z-panel); left: var(--sp-4); right: var(--sp-4); bottom: var(--sp-4);
   padding: 6px 10px 4px; background: color-mix(in srgb, var(--surface) 94%, transparent);

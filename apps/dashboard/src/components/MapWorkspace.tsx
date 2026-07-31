@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import { IconRoute } from './icons';
 import { useDashboard } from '../state/dashboardContext';
 import type { Freshness } from '../domain/types';
 import { TrackerDetailPanel } from './TrackerDetailPanel';
 import { ElevationChart } from './ElevationChart';
+import { Leaderboard } from './Leaderboard';
 import { StatePanel } from './StatePanel';
 import { routeLengthMeters } from '../domain/geometry';
 
@@ -81,10 +82,20 @@ export function MapWorkspace() {
   const markerKm = selected && elevationRoute
     ? selected.progress * (routeLengthMeters(elevationRoute.points) / 1000) : undefined;
   const markerLabel = selected ? `#${selected.startNo ?? selected.bib} ${selected.name}` : undefined;
+  const [view, setView] = useState<'map' | 'board'>('map');
 
   return (
     <div className="workspace">
       <div ref={el} style={{ position: 'absolute', inset: 0 }} />
+      <div className="viewtabs" role="tablist" aria-label="Workspace view">
+        <button role="tab" aria-selected={view === 'map'} className="chip-btn" onClick={() => setView('map')}>Map</button>
+        <button role="tab" aria-selected={view === 'board'} className="chip-btn" onClick={() => setView('board')}>Leaderboard</button>
+      </div>
+      {view === 'board' && elevationRoute && (
+        <div className="board-overlay">
+          <Leaderboard trackers={trackers} route={elevationRoute} selectedBib={selectedBib} onSelect={(bib) => actions.select(bib)} />
+        </div>
+      )}
       <section className="map-hud" aria-label="Ringkasan live map">
         <div className="map-hud__eyebrow"><span className={`sdot sdot--${status === 'running' ? 'fresh' : 'offline'}`} /> LIVE TRACKING</div>
         <strong>{trackers.length} participants visible</strong>
