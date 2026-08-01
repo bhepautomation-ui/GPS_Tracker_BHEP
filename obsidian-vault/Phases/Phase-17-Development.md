@@ -315,6 +315,17 @@ updated: 2026-07-28
   ditunda** (YAGNI demo). Dashboard check PASS (49 test, +1 splits) dan build PASS. Sanity: splits
   meniru persis referensi (mis. `Kalvernik 16:02 seg=2 hrs 46 mins pos2 ↑3`).
   **→ Build order CR-004 (Increment 0–8) SELESAI.**
+- `DEMO-ORG` ([[2026-08-01-organizer-route-and-device-setup]] — **versi demo/simulasi**, keputusan user):
+  Organizer Workspace `/organizer` di atas engine simulasi/local, **nol migrasi DB**. Shell + nav
+  (Overview/Route Studio/Participants/Device Fleet/Readiness), event header, badge staff-session fasad.
+  **Overview** (`organizerSummary` pure). **Route Studio** editor waypoint Leaflet (klik-tambah,
+  reorder ↑↓, hapus) + import GPX (`parseGpx` pure) + draft→**Publish** versi immutable + history.
+  **Participants** (form tambah + import CSV, guard start# unik). **Device Fleet** (inventory + register
+  IMEI + assign, guard duplikat IMEI / device terpakai / peserta sudah punya device — `domain/roster.ts`
+  pure). **Readiness** (exception peserta-tanpa-device / orphan device). Dashboard check PASS (**61
+  test**, +organizer/roster/parseGpx) dan build PASS. **Backend nyata ditunda**: migrasi
+  `route_version`/`event_device_inventory`/RPC/RLS/bucket GPX + auth staff nyata = track terpisah,
+  file migrasi **untuk review dulu** (tidak di-apply ke `dxjwwyklsektdmhgfvxx`).
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

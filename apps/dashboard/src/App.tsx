@@ -8,6 +8,7 @@ import { AlertPanel } from './components/AlertPanel';
 import { KpiBar } from './components/KpiBar';
 import { PublicTrackingPage } from './components/PublicTrackingPage';
 import { ParticipantFrame } from './components/ParticipantFrame';
+import { OrganizerWorkspace } from './components/OrganizerWorkspace';
 import { LandingPage } from './components/LandingPage';
 import { AccessPage } from './components/AccessPage';
 import { useRoutePath, useLinkInterceptor } from './router';
@@ -33,6 +34,7 @@ export default function App() {
 function Route({ path, source }: { path: string; source: TrackerDataSource }) {
   if (path.startsWith('/public')) return <PublicTrackingPage />;
   if (path.startsWith('/participant')) return <ParticipantFrame />;
+  if (path.startsWith('/organizer')) return <OrganizerWorkspace />;
   if (path.startsWith('/login')) return <AccessPage mode="login" />;
   if (path.startsWith('/signup')) return <AccessPage mode="signup" />;
   if (!path.startsWith('/dashboard')) return <LandingPage />;

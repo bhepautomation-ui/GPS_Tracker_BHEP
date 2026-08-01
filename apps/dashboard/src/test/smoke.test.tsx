@@ -103,6 +103,50 @@ describe('Dashboard shell', () => {
     act(() => { navigate('/'); });
   });
 
+  it('organizer workspace: overview tiles + navigasi ke Participants', async () => {
+    window.history.pushState({}, '', '/organizer');
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Event overview' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Readiness' })).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Participants' }));
+    expect(screen.getByRole('table')).toBeInTheDocument();
+    expect(screen.getByRole('columnheader', { name: 'Device' })).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Readiness' }));
+    expect(screen.getByRole('heading', { name: /Readiness/ })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('organizer registry: tambah peserta + register device', async () => {
+    window.history.pushState({}, '', '/organizer');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('tab', { name: 'Participants' }));
+    await user.type(screen.getByLabelText('Start number'), '999');
+    await user.type(screen.getByLabelText('Name'), 'Test Rider');
+    await user.click(screen.getByRole('button', { name: 'Add' }));
+    expect(screen.getByText('Test Rider')).toBeInTheDocument();
+    await user.click(screen.getByRole('tab', { name: 'Device Fleet' }));
+    await user.type(screen.getByLabelText('IMEI'), 'abc');
+    await user.click(screen.getByRole('button', { name: 'Register device' }));
+    expect(screen.getByText(/IMEI must be 14/i)).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
+  it('Route Studio: edit waypoints dan publish versi baru', async () => {
+    window.history.pushState({}, '', '/organizer');
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('tab', { name: 'Route Studio' }));
+    expect(screen.getByRole('heading', { name: 'Route Studio' })).toBeInTheDocument();
+    expect(screen.getByText(/14 waypoints/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Delete waypoint 1' }));
+    expect(screen.getByText(/13 waypoints/i)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Publish version' }));
+    expect(screen.getByText('v2')).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
   it('toggle Leaderboard menampilkan tabel ranking', async () => {
     window.history.pushState({}, '', '/dashboard');
     const user = userEvent.setup();
