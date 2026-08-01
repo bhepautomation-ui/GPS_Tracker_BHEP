@@ -41,8 +41,15 @@
       "output_tokens": 0,
       "files": 5,
       "note": "brand tidy + accent migration"
+    },
+    {
+      "date": "2026-08-01T05:53:28.407080+00:00",
+      "input_tokens": 94287,
+      "output_tokens": 0,
+      "files": 17,
+      "note": "organizer workspace demo"
     }
   ],
-  "total_input_tokens": 840075,
+  "total_input_tokens": 934362,
   "total_output_tokens": 0
 }
