@@ -5,9 +5,9 @@
     "semantic_hash": "39fcaa6fd7f6d4d670500978ca977562"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/product-builder-state.json": {
-    "mtime": 1785213704.9847417,
-    "ast_hash": "30587b810baa9800165f713c3f2ef4eb",
-    "semantic_hash": "30587b810baa9800165f713c3f2ef4eb"
+    "mtime": 1785661286.4136472,
+    "ast_hash": "df7f140678e447284f9a7cc8ff6e89a6",
+    "semantic_hash": "df7f140678e447284f9a7cc8ff6e89a6"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/.claude/settings.json": {
     "mtime": 1784600044.112165,
@@ -175,9 +175,9 @@
     "semantic_hash": "b6047cb48430aab17d0c9a3cec1e4bb5"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/test/smoke.test.tsx": {
-    "mtime": 1785564385.6307049,
-    "ast_hash": "44a83d73fd184f3bd52ca964f51ae425",
-    "semantic_hash": "44a83d73fd184f3bd52ca964f51ae425"
+    "mtime": 1785661818.7516599,
+    "ast_hash": "7a08d2e1b2d59fecb6f7952d527f44aa",
+    "semantic_hash": "7a08d2e1b2d59fecb6f7952d527f44aa"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/simulation/engine.test.ts": {
     "mtime": 1785514441.4684017,
@@ -230,19 +230,19 @@
     "semantic_hash": "c52aacbfd69cfb9d582998246766d276"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/MapWorkspace.tsx": {
-    "mtime": 1785517771.2811363,
-    "ast_hash": "ad845cd479d870442cae51e3eee24971",
-    "semantic_hash": "ad845cd479d870442cae51e3eee24971"
+    "mtime": 1785661588.124117,
+    "ast_hash": "152fea1022254c104442b1c133720f12",
+    "semantic_hash": "152fea1022254c104442b1c133720f12"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/PublicTrackingPage.tsx": {
-    "mtime": 1785517817.9798632,
-    "ast_hash": "db7336dc6dd550cc2e8aacb9240c82ee",
-    "semantic_hash": "db7336dc6dd550cc2e8aacb9240c82ee"
+    "mtime": 1785661631.8240073,
+    "ast_hash": "2adc6383986f532e4938eedf046ab17c",
+    "semantic_hash": "2adc6383986f532e4938eedf046ab17c"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/DashboardHeader.tsx": {
-    "mtime": 1785515446.4214385,
-    "ast_hash": "6ac4935989144987ece3ff0fd2102c80",
-    "semantic_hash": "6ac4935989144987ece3ff0fd2102c80"
+    "mtime": 1785661797.1606898,
+    "ast_hash": "efddd3f893553b97fbfe636bbda4bbae",
+    "semantic_hash": "efddd3f893553b97fbfe636bbda4bbae"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/icons.tsx": {
     "mtime": 1784728461.1627247,
@@ -300,9 +300,9 @@
     "semantic_hash": "6361df64b124683d6aa9f02c6d6bdf3d"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/mobile/App.tsx": {
-    "mtime": 1785220940.2244382,
-    "ast_hash": "35ea894462a2baf18aabe82f2c0ae8b4",
-    "semantic_hash": "35ea894462a2baf18aabe82f2c0ae8b4"
+    "mtime": 1785661973.2776084,
+    "ast_hash": "cbad749f1a71bdbf60cb8569abea13b9",
+    "semantic_hash": "cbad749f1a71bdbf60cb8569abea13b9"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/mobile/app.json": {
     "mtime": 1785215473.3254106,
@@ -355,14 +355,14 @@
     "semantic_hash": "377dcfc7ef33cfb48381782a2551b678"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/00 Project Hub.md": {
-    "mtime": 1785660403.4268203,
-    "ast_hash": "ce4fbb2e673a5d80b24cc326e7051dfa",
-    "semantic_hash": "ce4fbb2e673a5d80b24cc326e7051dfa"
+    "mtime": 1785661284.4498467,
+    "ast_hash": "9d5e8a2302dd92c6565c5319c34dd239",
+    "semantic_hash": "9d5e8a2302dd92c6565c5319c34dd239"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/02 Source Register.md": {
-    "mtime": 1785564464.2412891,
-    "ast_hash": "07b3e90d2b2daf281fb6f6b4da043c0e",
-    "semantic_hash": "07b3e90d2b2daf281fb6f6b4da043c0e"
+    "mtime": 1785661285.6114986,
+    "ast_hash": "bbe074d11cfb1966c40dad81ea65e2bb",
+    "semantic_hash": "bbe074d11cfb1966c40dad81ea65e2bb"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Changes/CR-001-prd-v2-user-update.md": {
     "mtime": 1784732467.4025562,
@@ -515,9 +515,9 @@
     "semantic_hash": "bc316ec03f76affada236f7c7f2f69a1"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Phases/Phase-17-Development.md": {
-    "mtime": 1785563328.200859,
-    "ast_hash": "4e1848490802d7c8949b440c03f7f43e",
-    "semantic_hash": "4e1848490802d7c8949b440c03f7f43e"
+    "mtime": 1785662030.371901,
+    "ast_hash": "c4a263bebdad3eb9e4b323b4ce740ce0",
+    "semantic_hash": "c4a263bebdad3eb9e4b323b4ce740ce0"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Phases/Phase-06-PRD.md": {
     "mtime": 1784732467.3996902,
@@ -575,14 +575,14 @@
     "semantic_hash": "4e6e0561a3a4a7836b36d889055d198d"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/00-INDEX.md": {
-    "mtime": 1785201220.5671089,
-    "ast_hash": "47e90a03ef03123e962f4edda105a561",
-    "semantic_hash": "47e90a03ef03123e962f4edda105a561"
+    "mtime": 1785661287.7628338,
+    "ast_hash": "674b75aff58df60e9fc75d3584f0053f",
+    "semantic_hash": "674b75aff58df60e9fc75d3584f0053f"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Context/Current-State.md": {
-    "mtime": 1785660433.5116904,
-    "ast_hash": "06d5c61d83c19283e3265f81335873d6",
-    "semantic_hash": "06d5c61d83c19283e3265f81335873d6"
+    "mtime": 1785661287.0690966,
+    "ast_hash": "b00cafb6a927958705a32fc6856f42ed",
+    "semantic_hash": "b00cafb6a927958705a32fc6856f42ed"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/knowledge/Decisions/ADR-002-rls-auth-model.md": {
     "mtime": 1784693736.7742777,
@@ -1375,9 +1375,9 @@
     "semantic_hash": "9a5e3b7c5c43dd3faeb564b73eda5ebe"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/PublicDemoMap.tsx": {
-    "mtime": 1785517789.1663785,
-    "ast_hash": "67d4626de855a925efc90c61f721daa1",
-    "semantic_hash": "67d4626de855a925efc90c61f721daa1"
+    "mtime": 1785661612.6815543,
+    "ast_hash": "3d1a1882993e96c6b8469453029a100d",
+    "semantic_hash": "3d1a1882993e96c6b8469453029a100d"
   },
   "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/components/ParticipantFrame.tsx": {
     "mtime": 1785516059.2533088,
@@ -1473,5 +1473,25 @@
     "mtime": 1785564479.9481888,
     "ast_hash": "e5d58455a4154fcb5b2909daff017430",
     "semantic_hash": "e5d58455a4154fcb5b2909daff017430"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Sessions/2026-08-02-full-project-review.md": {
+    "mtime": 1785661334.6717944,
+    "ast_hash": "0bc70326a7b0fddc6599c8e4f83b5c8b",
+    "semantic_hash": "0bc70326a7b0fddc6599c8e4f83b5c8b"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/obsidian-vault/Reports/Full-Project-Review-2026-08-02.md": {
+    "mtime": 1785661334.0389936,
+    "ast_hash": "3238466ac8deecc699e456aa5a6792f2",
+    "semantic_hash": "3238466ac8deecc699e456aa5a6792f2"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/lib/leafletPopup.ts": {
+    "mtime": 1785661551.235183,
+    "ast_hash": "98f2b10ea8554d6198242402d72332b7",
+    "semantic_hash": "98f2b10ea8554d6198242402d72332b7"
+  },
+  "/Volumes/DATA/GPS TRACKER PROJECT/apps/dashboard/src/lib/leafletPopup.test.ts": {
+    "mtime": 1785661639.4402518,
+    "ast_hash": "bbdd9ed8f506596dd221819c5609caf4",
+    "semantic_hash": "bbdd9ed8f506596dd221819c5609caf4"
   }
 }

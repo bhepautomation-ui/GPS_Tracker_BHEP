@@ -40,7 +40,10 @@
   "risks": [
     "Implementasi Task 1–5 mendahului Phase 7–16; coding lanjutan ditahan sampai gate perencanaan selesai.",
     "Graphify CLI 0.8.18 lebih lama daripada skill 0.9.23.",
-    "Parser SQL Graphify belum tersedia sehingga file SQL tidak seluruhnya masuk code graph."
+    "Parser SQL Graphify belum tersedia sehingga file SQL tidak seluruhnya masuk code graph.",
+    "Review 2026-08-02 menemukan RLS event-scoped belum role-scoped; field_staff dapat melewati RPC melalui direct Data API pada tabel sensitif.",
+    "Dashboard web belum memiliki auth staff nyata dan UI live/mobile masih dapat menampilkan data demo sebagai fakta operasional.",
+    "Popup Leaflet menerima nilai database sebagai HTML dan berisiko stored XSS sampai konten dibuat sebagai text node atau di-escape."
   ],
   "decisions": [
     "Seluruh artefak Phase 0–16 telah dilengkapi; Phase 17 Development berjalan sesuai implementation plan.",
@@ -75,7 +78,8 @@
     "supabase/migrations/20260728042727_add_race_control_device_identifier.sql",
     "supabase/migrations/20260728043111_add_alert_self_assignment.sql",
     "apps/mobile/App.tsx",
-    ".github/workflows/ci.yml"
+    ".github/workflows/ci.yml",
+    "obsidian-vault/Reports/Full-Project-Review-2026-08-02.md"
   ],
   "overall_status": "DEVELOPMENT_IN_PROGRESS"
 }

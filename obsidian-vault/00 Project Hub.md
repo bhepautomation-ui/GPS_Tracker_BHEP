@@ -1,7 +1,7 @@
 ---
 title: Project Hub — GPS Tracker Product Builder
 type: hub
-updated: 2026-07-28
+updated: 2026-08-02
 tags: [product-builder, gps-tracker, hub]
 ---
 
@@ -64,6 +64,8 @@ tags: [product-builder, gps-tracker, hub]
 - [[2026-08-01-organizer-priority]]
 - [[2026-08-01-organizer-workspace-demo]]
 - [[Build Progress 2026-07-28]]
+- [[Full-Project-Review-2026-08-02]]
+- [[2026-08-02-full-project-review]]
 - [[Decision Log]]
 
 ## Operasi

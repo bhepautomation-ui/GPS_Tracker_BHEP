@@ -2,7 +2,7 @@
 title: INDEX — Peta Pengetahuan GPS Tracker
 type: moc
 tags: [moc, index, hub]
-updated: 2026-07-21
+updated: 2026-08-02
 ---
 
 # 🗺️ 00-INDEX — Peta Pengetahuan
@@ -52,6 +52,7 @@ PRD + kode. Output di `graphify-out/`:
 - [[2026-07-22-rls-policies-vertical-slice]] — migration 0003 (RLS + trigger) + vertical slice realtime terbukti
 - [[2026-07-22-dashboard-shell-task-1-2]] — Jalur B: baseline tooling + design token + shell dashboard (Task 1–2)
 - [[2026-07-28-dashboard-simulation-engine-task-3-5]] — simulation engine 25 tracker + data source + provider; marker bergerak (Task 3–5)
+- `../obsidian-vault/Reports/Full-Project-Review-2026-08-02.md` — review menyeluruh Phase 17 dan blocker release
 
 
 ---

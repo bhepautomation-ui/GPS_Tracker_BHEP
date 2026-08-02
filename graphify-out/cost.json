@@ -55,8 +55,15 @@
       "output_tokens": 0,
       "files": 11,
       "note": "organizer review fixes + governance"
+    },
+    {
+      "date": "2026-08-02T09:37:09.221787+00:00",
+      "input_tokens": 91600,
+      "output_tokens": 0,
+      "files": 16,
+      "note": "review follow-up P0-04/P0-03"
     }
   ],
-  "total_input_tokens": 1011344,
+  "total_input_tokens": 1102944,
   "total_output_tokens": 0
 }

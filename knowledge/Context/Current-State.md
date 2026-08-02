@@ -2,13 +2,22 @@
 title: Current State — Snapshot Kondisi Terkini
 type: context
 tags: [context, snapshot, source-of-truth]
-updated: 2026-07-28
+updated: 2026-08-02
 ---
 
 # 📍 Current State
 
 > [!important] Sumber kebenaran kondisi project.
 > Baca ini **tiap mulai sesi**. Update ini **tiap akhir sesi**.
+
+## Review kanonik 2026-08-02
+
+State governance kanonik adalah **Phase 17 — Development: IN PROGRESS**, bukan Phase 7. Review
+menyeluruh terbaru ada di `../obsidian-vault/Reports/Full-Project-Review-2026-08-02.md`.
+Proyek belum release-ready: RLS belum membatasi `assignment_role`, auth web masih façade, data demo
+dapat tampil sebagai live/participant truth, popup Leaflet berisiko stored XSS, dan vendor/field/QA
+belum selesai. Next step prioritas adalah role-aware RLS + negative direct-Data-API tests, lalu
+auth web nyata dan pemisahan tegas demo/live.
 
 ## Ringkasan
 Knowledge base lengkap + **fondasi kode jalan** + **schema DB sudah LIVE di Supabase**.
