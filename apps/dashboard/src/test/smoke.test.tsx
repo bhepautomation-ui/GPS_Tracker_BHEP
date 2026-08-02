@@ -15,10 +15,11 @@ vi.mock('leaflet', () => {
   const self = () => chain;
   Object.assign(chain, {
     setView: self, addTo: self, bindPopup: self, setLatLng: self, remove: self, on: self, fitBounds: self,
+    getLatLng: () => ({ lat: 0, lng: 0 }),
   });
   Object.assign(chain, { setStyle: self, remove: self, clearLayers: self });
   return {
-    default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain, latLngBounds: () => chain },
+    default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain, marker: () => chain, divIcon: () => chain, latLngBounds: () => chain },
   };
 });
 
@@ -103,8 +104,22 @@ describe('Dashboard shell', () => {
     act(() => { navigate('/'); });
   });
 
+  it('organizer gate: staff sign-in fasad sebelum workspace', async () => {
+    sessionStorage.removeItem('org-staff');
+    window.history.pushState({}, '', '/organizer');
+    const user = userEvent.setup();
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Staff sign in' })).toBeInTheDocument();
+    await user.type(screen.getByLabelText('Email'), 'staff@bhep.com');
+    await user.type(screen.getByLabelText('Password'), 'password123');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(screen.getByRole('heading', { name: 'Event overview' })).toBeInTheDocument();
+    window.history.pushState({}, '', '/');
+  });
+
   it('organizer workspace: overview tiles + navigasi ke Participants', async () => {
     window.history.pushState({}, '', '/organizer');
+    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
     expect(screen.getByRole('heading', { name: 'Event overview' })).toBeInTheDocument();
@@ -119,6 +134,7 @@ describe('Dashboard shell', () => {
 
   it('organizer registry: tambah peserta + register device', async () => {
     window.history.pushState({}, '', '/organizer');
+    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole('tab', { name: 'Participants' }));
@@ -135,6 +151,7 @@ describe('Dashboard shell', () => {
 
   it('Route Studio: edit waypoints dan publish versi baru', async () => {
     window.history.pushState({}, '', '/organizer');
+    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole('tab', { name: 'Route Studio' }));

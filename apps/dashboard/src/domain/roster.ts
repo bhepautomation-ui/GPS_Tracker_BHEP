@@ -54,3 +54,18 @@ export function assignDevice(devices: Device[], imei: string, startNo: number): 
   if (devices.some((d) => d.assignedTo === startNo && d.imei !== imei)) return { devices, error: 'Participant already has an active device.' };
   return { devices: devices.map((d) => (d.imei === imei ? { ...d, assignedTo: startNo } : d)) };
 }
+
+export function unassignDevice(devices: Device[], imei: string): Device[] {
+  return devices.map((d) => (d.imei === imei ? { ...d, assignedTo: null } : d));
+}
+
+// Import participant rows against an existing roster; returns how many were actually added.
+export function importParticipants(roster: RosterEntry[], rows: RosterEntry[]): { roster: RosterEntry[]; added: number; rejected: number } {
+  let next = roster, added = 0;
+  for (const row of rows) {
+    const result = addParticipant(next, row);
+    if (result.error) continue;
+    next = result.roster; added++;
+  }
+  return { roster: next, added, rejected: rows.length - added };
+}

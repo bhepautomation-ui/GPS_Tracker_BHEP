@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { addParticipant, parseParticipantsCsv, addDevice, assignDevice } from './roster';
+import { addParticipant, parseParticipantsCsv, addDevice, assignDevice, unassignDevice, importParticipants } from './roster';
 import type { Device, RosterEntry } from './roster';
 
 const roster: RosterEntry[] = [{ startNo: 1, name: 'A', category: 'Solo' }];
@@ -31,5 +31,23 @@ describe('roster guards', () => {
     expect(assignDevice(devices, '860000000000001', 2).error).toMatch(/already assigned/);
     expect(assignDevice(devices, '860000000000002', 1).error).toMatch(/already has/);
     expect(assignDevice(devices, '860000000000002', 3).devices.find((d) => d.imei === '860000000000002')!.assignedTo).toBe(3);
+  });
+
+  it('unassign clears the holder so the device can be reassigned', () => {
+    const devices: Device[] = [{ imei: '860000000000001', model: 'X', assignedTo: 1 }];
+    const freed = unassignDevice(devices, '860000000000001');
+    expect(freed[0].assignedTo).toBeNull();
+    expect(assignDevice(freed, '860000000000001', 2).devices[0].assignedTo).toBe(2);
+  });
+
+  it('importParticipants reports actual added vs rejected against existing roster', () => {
+    const existing: RosterEntry[] = [{ startNo: 1, name: 'A', category: 'Solo' }];
+    const res = importParticipants(existing, [
+      { startNo: 1, name: 'Clash', category: 'Solo' },   // conflicts with existing → rejected
+      { startNo: 2, name: 'New', category: 'Pairs' },
+    ]);
+    expect(res.added).toBe(1);
+    expect(res.rejected).toBe(1);
+    expect(res.roster).toHaveLength(2);
   });
 });

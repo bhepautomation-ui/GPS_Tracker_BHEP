@@ -64,6 +64,17 @@ Design doc: `docs/plans/2026-07-31-demo-experience-design.md`. **Ditunda (jujur)
 Compare side-by-side, uji jaringan lambat nyata. 14 commit lokal (Phase 7–17 + graphify + 9 demo) —
 **belum di-push** kecuali diminta.
 
+**Sesi 2026-08-01 ([[CR-005-organizer-workspace]] — Organizer Workspace demo, via executing-plans):**
+plan organizer route+device dieksekusi **demo-first** (shared engine, **nol migrasi DB**; migrasi =
+file review-only). `/organizer`: gerbang staff sign-in fasad, Overview (`organizerSummary`), **Route
+Studio** (editor waypoint Leaflet draggable + import GPX `parseGpx` + draft→publish versi), **Participant
+Registry** (form + CSV hitung akurat), **Device Fleet** (inventory + assign/unassign, guard duplikat/
+konflik — `domain/roster.ts`), **Readiness**. Review pengguna ditindak (guard, drag, CSV count,
+unassign) + governance (CR-005, session note, SRC-059). Dashboard check PASS (**64 test**) + build PASS.
+**Ditunda (track backend nyata):** auth Supabase/RLS route guard, persistence, `route_version`/
+`event_device_inventory`/RPC/RLS/bucket GPX, wiring publish→active route live. Lihat
+[[2026-08-01-organizer-workspace-demo]].
+
 ## ✅ Sudah Selesai
 - Repository Git aktif dan baseline project sudah dipublikasikan ke
   `https://github.com/bhepautomation-ui/GPS_Tracker_BHEP` pada branch `main` (2026-07-21).

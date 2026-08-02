@@ -67,5 +67,6 @@ tags: [sources, traceability, product-builder]
 | SRC-056 | Referensi visual pengguna `Screenshot 2026-.png` | Pola layout direktori Live Maps: hero pengantar dan grid event | Ditinjau 2026-07-29; hanya pola layout, bukan aset/merek/data |
 | SRC-057 | `../docs/brand-guidelines.md` dan `../assets/design-tokens.*` | Working brand identity, messaging, visual rules, and portable token source | Aktif mulai 2026-07-29 |
 | SRC-058 | `Plans/2026-08-01-organizer-route-and-device-setup.md` | Rencana prioritas Organizer Workspace: route GPX/manual dan participant-device setup | Approved 2026-08-01 |
+| SRC-059 | `../apps/dashboard/src/components/OrganizerWorkspace.tsx`, `../apps/dashboard/src/components/RouteStudio.tsx`, `../apps/dashboard/src/domain/organizer.ts`, dan `../apps/dashboard/src/domain/roster.ts` | Implementasi **demo/simulasi** Organizer Workspace (shell+gate fasad, Route Studio waypoint/GPX/publish, Registry, Device Fleet, Readiness); backend nyata ditunda | Commit `f12fec5` + review-fix; demo, no DB ([[CR-005-organizer-workspace]]) |
 
 SOP berasal dari lampiran pengguna `pasted-text.txt` dan telah disalin utuh ke `AGENTS.md` pada 2026-07-22.

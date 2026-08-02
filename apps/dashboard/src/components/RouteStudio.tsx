@@ -45,8 +45,15 @@ export function RouteStudio() {
     const pts = draft.map((p) => [p.lat, p.lng] as [number, number]);
     if (pts.length >= 2) L.polyline(pts, { color: ACCENT, weight: 3, opacity: 0.7 }).addTo(lyr);
     draft.forEach((p, i) => {
-      const mk = L.circleMarker([p.lat, p.lng], { radius: i === selected ? 8 : 6, color: ACCENT, fillColor: i === selected ? ACCENT : '#fff', fillOpacity: 1, weight: 2 }).addTo(lyr);
+      const mk = L.marker([p.lat, p.lng], {
+        draggable: true,
+        icon: L.divIcon({ className: `studio__pin${i === selected ? ' is-selected' : ''}`, html: String(i + 1), iconSize: [22, 22] }),
+      }).addTo(lyr);
       mk.on('click', () => setSelected(i));
+      mk.on('dragend', () => {
+        const ll = mk.getLatLng();
+        setDraft((d) => d.map((q, idx) => (idx === i ? { lat: ll.lat, lng: ll.lng } : q)));
+      });
     });
   }, [draft, selected]);
 
@@ -100,7 +107,7 @@ export function RouteStudio() {
             </span>
           </li>)}
         </ol>
-        <p className="studio__hint">Click the map to add a waypoint.</p>
+        <p className="studio__hint">Click the map to add a waypoint · drag a pin to move it.</p>
 
         <h2 className="organizer__h2">Published versions</h2>
         <ul className="studio__versions">

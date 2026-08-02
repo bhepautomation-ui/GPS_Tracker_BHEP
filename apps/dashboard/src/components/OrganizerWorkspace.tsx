@@ -4,11 +4,14 @@ import { useSharedSource } from '../state/sourceContext';
 import { demoRoute } from '../simulation/defaultScenario';
 import { organizerSummary } from '../domain/organizer';
 import {
-  seedRoster, addParticipant, parseParticipantsCsv, addDevice, assignDevice,
+  seedRoster, addParticipant, parseParticipantsCsv, importParticipants, addDevice, assignDevice, unassignDevice,
   type RosterEntry, type Device,
 } from '../domain/roster';
 import { RouteStudio } from './RouteStudio';
+import { validateAccess, type AccessErrors } from './AccessPage';
 import { IconSatellite } from './icons';
+
+const STAFF_KEY = 'org-staff';
 
 type View = 'overview' | 'route' | 'participants' | 'devices' | 'readiness';
 const NAV: { id: View; label: string }[] = [
@@ -20,6 +23,40 @@ const NAV: { id: View; label: string }[] = [
 ];
 
 export function OrganizerWorkspace() {
+  const [authed, setAuthed] = useState(() => sessionStorage.getItem(STAFF_KEY) === '1');
+  if (!authed) return <OrganizerSignIn onSignIn={() => { sessionStorage.setItem(STAFF_KEY, '1'); setAuthed(true); }} />;
+  return <OrganizerApp />;
+}
+
+// Demo staff gate: an event-staff sign-in façade guards /organizer. Real Supabase staff auth +
+// event-scoped route guard is the deferred backend track.
+function OrganizerSignIn({ onSignIn }: { onSignIn: () => void }) {
+  const [values, setValues] = useState({ name: '', email: '', password: '' });
+  const [errors, setErrors] = useState<AccessErrors>({});
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const found = validateAccess('login', values);
+    setErrors(found);
+    if (!Object.keys(found).length) onSignIn();
+  };
+  return <main className="access-page">
+    <a className="access-page__brand" href="/"><IconSatellite /> GPS Tracker <span>BHEP</span></a>
+    <section className="access-card" aria-labelledby="org-signin">
+      <p className="landing__eyebrow">ORGANIZER WORKSPACE</p>
+      <h1 id="org-signin">Staff sign in</h1>
+      <p>Event staff only. Sign in to manage routes, participants, and devices.</p>
+      <form className="access-form" onSubmit={submit} noValidate>
+        <div className="access-field"><label>Email<input type="email" autoComplete="email" value={values.email} onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))} placeholder="staff@organisation.com" /></label>{errors.email && <small className="access-form__error" role="alert">{errors.email}</small>}</div>
+        <div className="access-field"><label>Password<input type="password" autoComplete="current-password" value={values.password} onChange={(e) => setValues((v) => ({ ...v, password: e.target.value }))} placeholder="Enter your password" /></label>{errors.password && <small className="access-form__error" role="alert">{errors.password}</small>}</div>
+        <button className="btn btn--primary" type="submit">Sign in</button>
+        <p className="access-form__note">Demo · no real account is created</p>
+      </form>
+      <a className="access-card__back" href="/">← Back to overview</a>
+    </section>
+  </main>;
+}
+
+function OrganizerApp() {
   const source = useSharedSource();
   const [trackers, setTrackers] = useState<TrackerSnapshot[]>([]);
   const [view, setView] = useState<View>('overview');
@@ -101,10 +138,10 @@ function ParticipantsView({ roster, setRoster, devices }: {
   };
   const importCsv = async (file: File) => {
     const { rows: parsed, errors } = parseParticipantsCsv(await file.text());
-    let next = roster;
-    for (const p of parsed) next = addParticipant(next, p).roster;
+    const { roster: next, added, rejected } = importParticipants(roster, parsed);
     setRoster(next);
-    setError(errors.length ? `Imported ${parsed.length}; skipped ${errors.length} row(s).` : `Imported ${parsed.length} participant(s).`);
+    const skipped = errors.length + rejected; // malformed rows + start-number clashes with the roster
+    setError(`Imported ${added}${skipped ? ` · skipped ${skipped} (invalid or duplicate)` : ''}.`);
   };
 
   return <section aria-label="Participants">
@@ -176,11 +213,12 @@ function DeviceFleetView({ devices, setDevices, roster }: {
 
     <div className="organizer__tablewrap">
       <table className="organizer__table">
-        <thead><tr><th>IMEI</th><th>Model</th><th>Assigned to</th></tr></thead>
+        <thead><tr><th>IMEI</th><th>Model</th><th>Assigned to</th><th></th></tr></thead>
         <tbody>
           {devices.map((d) => <tr key={d.imei}>
             <td className="num">{d.imei}</td><td>{d.model}</td>
             <td>{d.assignedTo != null ? `#${d.assignedTo} ${nameOf.get(d.assignedTo) ?? ''}` : <span className="organizer__unassigned">Unassigned</span>}</td>
+            <td>{d.assignedTo != null && <button className="btn btn--icon" aria-label={`Unassign device ${d.imei}`} onClick={() => { setDevices(unassignDevice(devices, d.imei)); setError(''); }}>Unassign</button>}</td>
           </tr>)}
         </tbody>
       </table>

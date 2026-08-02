@@ -410,3 +410,14 @@ tags: [decisions, product-builder]
   scoped per tracker. Aplikasi menyetel sesi melalui SDK dan memakai SecureStore pada perangkat native.
 - Service role tidak pernah menjadi environment variable publik. Publishable key diprioritaskan;
   legacy anon key hanya fallback kompatibilitas sementara.
+
+## 2026-08-01 — Organizer Workspace dibangun demo-first (executing-plans)
+
+- Plan Organizer (route + device setup) dieksekusi via skill executing-plans. Pada review checkpoint,
+  pengguna memutuskan **versi demo/simulasi dulu** (di atas shared engine, **tanpa migrasi DB**) dan
+  **branch/review dulu** untuk migrasi apa pun — tidak di-apply ke `dxjwwyklsektdmhgfvxx` tanpa
+  persetujuan eksplisit. Tercatat di [[CR-005-organizer-workspace]].
+- Review pengguna atas demo ditindak: gerbang staff sign-in fasad untuk `/organizer`, waypoint
+  draggable, hitung import CSV akurat (added vs rejected), dan device unassign/replace. Temuan
+  backend (route_version/RPC/RLS/persistence/live-route wiring) diterima sebagai **track terpisah**
+  yang ditunda, bukan defer diam-diam.
