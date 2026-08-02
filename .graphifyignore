@@ -12,3 +12,4 @@ apps/mobile/assets/
 
 # Dokumentasi skill/tooling vendor pihak ketiga — bukan pengetahuan project.
 .agents/
+.superpowers/

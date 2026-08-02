@@ -1,0 +1,50 @@
+<h2>Where R_Event_Management can strengthen GPS Tracker</h2>
+<p class="subtitle">Two Supabase projects remain separate. The integration moves approved event and participant data one way into the GPS operations domain.</p>
+
+<div class="section">
+  <div class="mockup">
+    <div class="mockup-header">Recommended boundary: participant operations → GPS operations</div>
+    <div class="mockup-body" style="display:grid;grid-template-columns:1fr 100px 1fr;gap:18px;align-items:center;padding:22px">
+      <div style="border:1px solid #d4d4d8;border-radius:12px;padding:18px;background:#fff">
+        <div class="label">R_Event_Management</div>
+        <h3>Participant source of truth</h3>
+        <p>Event, category, approved participant, BIB, RFID tag, kit handover, timing status, and participant audit.</p>
+        <p><strong>Own Supabase + Better Auth</strong></p>
+      </div>
+      <div style="text-align:center;color:#b42318;font-size:28px;font-weight:700">→</div>
+      <div style="border:2px solid #b42318;border-radius:12px;padding:18px;background:#fff">
+        <div class="label">GPS Tracker BHEP</div>
+        <h3>GPS safety &amp; live operations</h3>
+        <p>Route version, tracker GPS inventory, device assignment, telemetry, alerts, public map, and Race Control.</p>
+        <p><strong>Own Supabase + RLS</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>Candidate reuse points</h3>
+  <div class="options" data-multiselect>
+    <div class="option" data-choice="participant-sync" onclick="toggleSelect(this)">
+      <div class="letter">1</div><div class="content"><h3>Participant &amp; category sync</h3><p>Approved BIB, name, category, status, and event identity are copied into GPS Tracker for device assignment.</p></div>
+    </div>
+    <div class="option" data-choice="registration-ui" onclick="toggleSelect(this)">
+      <div class="letter">2</div><div class="content"><h3>Import &amp; validation patterns</h3><p>Reuse its hardened XLSX/CSV validation and import workflow as a design reference—not copied code or shared tables.</p></div>
+    </div>
+    <div class="option" data-choice="handover" onclick="toggleSelect(this)">
+      <div class="letter">3</div><div class="content"><h3>Kit/device handover workflow</h3><p>Adapt its RFID starter-kit audit flow for GPS tracker collection, return, and readiness verification.</p></div>
+    </div>
+    <div class="option" data-choice="checkpoint" onclick="toggleSelect(this)">
+      <div class="letter">4</div><div class="content"><h3>Checkpoint &amp; result signals</h3><p>Optionally consume timing/checkpoint events to enrich GPS Race Control; GPS remains authoritative for GPS telemetry and safety alerts.</p></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="pros-cons">
+    <div class="pros"><h4>Keep separate</h4><ul><li>No cross-product RLS coupling</li><li>No shared credentials or auth migration</li><li>Each system retains a clear owner</li></ul></div>
+    <div class="cons"><h4>Do not sync</h4><ul><li>RFID secrets and scan infrastructure</li><li>Better Auth sessions</li><li>Raw GPS telemetry or device credentials back to event management</li></ul></div>
+  </div>
+</div>
+
+<p class="subtitle">Click every reuse point you consider in scope. This is exploration only; no integration has been implemented.</p>

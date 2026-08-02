@@ -48,8 +48,15 @@
       "output_tokens": 0,
       "files": 17,
       "note": "organizer workspace demo"
+    },
+    {
+      "date": "2026-08-02T08:50:57.876384+00:00",
+      "input_tokens": 76982,
+      "output_tokens": 0,
+      "files": 11,
+      "note": "organizer review fixes + governance"
     }
   ],
-  "total_input_tokens": 934362,
+  "total_input_tokens": 1011344,
   "total_output_tokens": 0
 }
