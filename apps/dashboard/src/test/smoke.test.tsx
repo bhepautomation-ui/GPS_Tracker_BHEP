@@ -34,8 +34,9 @@ describe('Dashboard shell', () => {
   it('render tanpa .env dan menampilkan keenam area', () => {
     window.history.pushState({}, '', '/dashboard');
     render(<App />);
-    // Header
+    // Header — simulation mode is explicitly labelled (no demo data posing as live)
     expect(screen.getByText('GPS Tracker')).toBeInTheDocument();
+    expect(screen.getByText('SIMULATION')).toBeInTheDocument();
     // Simulation controls
     expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
     // Tracker panel

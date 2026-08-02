@@ -9,6 +9,7 @@ import { Leaderboard } from './Leaderboard';
 import { StatePanel } from './StatePanel';
 import { routeLengthMeters } from '../domain/geometry';
 import { accentColor } from '../lib/theme';
+import { popupContent } from '../lib/leafletPopup';
 
 const FRESH_COLOR: Record<Freshness, string> = {
   fresh: '#22c55e', delayed: '#eab308', stale: '#f59e0b', offline: '#6b7280', critical: '#ef4444',
@@ -43,9 +44,9 @@ export function MapWorkspace() {
       L.polyline(points, { color: ACCENT, weight: 3, opacity: 0.55 }).addTo(layer);
       route.checkpoints.forEach((checkpoint) =>
         L.circleMarker([checkpoint.position.lat, checkpoint.position.lng], { radius: 4, color: '#8b90a0', fillColor: '#8b90a0', fillOpacity: 0.8 })
-          .addTo(layer).bindPopup(checkpoint.name));
-      L.circleMarker(points[0], { radius: 6, color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Start`);
-      L.circleMarker(points[points.length - 1], { radius: 6, color: '#e6e8ee', fillColor: '#e6e8ee', fillOpacity: 0.9 }).addTo(layer).bindPopup(`${route.name} · Finish`);
+          .addTo(layer).bindPopup(popupContent(checkpoint.name)));
+      L.circleMarker(points[0], { radius: 6, color: '#22c55e', fillColor: '#22c55e', fillOpacity: 0.9 }).addTo(layer).bindPopup(popupContent(route.name, 'Start'));
+      L.circleMarker(points[points.length - 1], { radius: 6, color: '#e6e8ee', fillColor: '#e6e8ee', fillOpacity: 0.9 }).addTo(layer).bindPopup(popupContent(route.name, 'Finish'));
     }
     // Frame the route once it loads so the map isn't left on its initial center.
     const all = routes.flatMap((route) => route.points.map((p) => [p.lat, p.lng] as [number, number]));
@@ -68,7 +69,7 @@ export function MapWorkspace() {
         mk.setStyle({ color: selected ? ACCENT : color, fillColor: color, weight: selected ? 4 : 2 });
       } else {
         mk = L.circleMarker(pos, { radius: 7, color, fillColor: color, fillOpacity: 0.9, weight: 2 })
-          .addTo(m).bindPopup(`BIB ${t.bib} · ${t.name}`);
+          .addTo(m).bindPopup(popupContent(`BIB ${t.bib}`, t.name));
         mk.on('click', () => selectRef.current(t.bib));
         markers.current.set(t.bib, mk);
       }

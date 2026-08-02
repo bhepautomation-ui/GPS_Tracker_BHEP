@@ -18,7 +18,7 @@ import { disableParticipantLocation, enableParticipantLocation } from './lib/loc
 
 type Screen = 'welcome' | 'home' | 'route' | 'help' | 'profile' | 'staff' | 'activation';
 
-const eventName = 'Jakarta UCC · Event Bersepeda';
+const eventName = 'Event tracking';
 
 function StatusPill({ label, tone = 'success' }: { label: string; tone?: 'success' | 'warning' | 'danger' | 'info' }) {
   return <Text style={[styles.pill, styles[`pill_${tone}`]]}>{label}</Text>;
@@ -194,23 +194,26 @@ function StaffScreen({ onSignOut }: { onSignOut: () => void }) {
 }
 
 function HomeScreen({ participant, onEmergency, onRoute }: { participant: ParticipantSnapshot | null; onEmergency: () => void; onRoute: () => void }) {
-  const progress = participant?.progress ?? .42;
-  const distanceKm = participant ? (participant.distanceM / 1000).toFixed(1) : '18,6';
   return <ScrollView contentContainerStyle={styles.scroll}>
     <AppHeader title="Status Saya" subtitle={eventName} />
-    <View style={styles.connectionRow}><StatusPill label="Connected" /><Text style={styles.muted}>Updated 14:32 WIB</Text></View>
-    <View style={styles.heroCard}>
-      <Text style={styles.eyebrow}>PESERTA</Text><Text style={styles.bib}>BIB {participant?.bib ?? '101'} · {participant?.name ?? 'Rina Putri'}</Text>
-      <Text style={styles.heroValue}>{Math.round(progress * 100)}%</Text><Text style={styles.mutedLight}>Progres rute · {distanceKm} km ditempuh</Text>
-      <View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${Math.round(progress * 100)}%` }]} /></View>
-    </View>
-    <Pressable accessibilityRole="button" accessibilityLabel="Buka peta dan rute saya" onPress={onRoute} style={styles.mapCard}>
-      <View><Text style={styles.mapTitle}>My map</Text><Text style={styles.mapCopy}>Latest location available · 14:32 WIB</Text></View>
-      <Text style={styles.mapArrow}>›</Text>
-      {participant?.lastPosition && Platform.OS !== 'web' ? <MapView pointerEvents="none" style={styles.miniMap} initialRegion={{ ...participant.lastPosition, latitudeDelta: .012, longitudeDelta: .012 }}><Polyline coordinates={participant.routePoints} strokeColor="#1D4ED8" strokeWidth={4} /><Marker coordinate={participant.lastPosition} title="Latest location" /></MapView> : <View style={styles.mapRoute}><View style={styles.mapPin} /><View style={styles.mapLine} /><View style={styles.mapCheckpoint} /></View>}
-    </Pressable>
-    <Text accessibilityRole="header" style={styles.sectionTitle}>Checkpoint berikutnya</Text>
-    <View style={styles.card}><View style={styles.rowBetween}><View><Text style={styles.cardTitle}>Checkpoint · {participant?.nextCheckpoint ?? 'Taman Menteng'}</Text><Text style={styles.muted}>Detail jarak tersedia saat lokasi diperbarui</Text></View><StatusPill label="Aktif" tone="info" /></View></View>
+    {participant ? <>
+      <View style={styles.connectionRow}><StatusPill label="Sesi aktif" tone="success" /></View>
+      <View style={styles.heroCard}>
+        <Text style={styles.eyebrow}>PESERTA</Text><Text style={styles.bib}>BIB {participant.bib} · {participant.name}</Text>
+        <Text style={styles.heroValue}>{participant.progress != null ? `${Math.round(participant.progress * 100)}%` : '—'}</Text><Text style={styles.mutedLight}>Progres rute · {(participant.distanceM / 1000).toFixed(1)} km ditempuh</Text>
+        <View style={styles.progressTrack}><View style={[styles.progressFill, { width: `${participant.progress != null ? Math.round(participant.progress * 100) : 0}%` }]} /></View>
+      </View>
+      <Pressable accessibilityRole="button" accessibilityLabel="Buka peta dan rute saya" onPress={onRoute} style={styles.mapCard}>
+        <View><Text style={styles.mapTitle}>My map</Text><Text style={styles.mapCopy}>{participant.lastPosition ? 'Lokasi terakhir tersedia' : 'Lokasi belum tersedia'}</Text></View>
+        <Text style={styles.mapArrow}>›</Text>
+        {participant.lastPosition && Platform.OS !== 'web' ? <MapView pointerEvents="none" style={styles.miniMap} initialRegion={{ ...participant.lastPosition, latitudeDelta: .012, longitudeDelta: .012 }}><Polyline coordinates={participant.routePoints} strokeColor="#1D4ED8" strokeWidth={4} /><Marker coordinate={participant.lastPosition} title="Latest location" /></MapView> : null}
+      </Pressable>
+      <Text accessibilityRole="header" style={styles.sectionTitle}>Checkpoint berikutnya</Text>
+      <View style={styles.card}><View style={styles.rowBetween}><View><Text style={styles.cardTitle}>{participant.nextCheckpoint ? `Checkpoint · ${participant.nextCheckpoint}` : 'Checkpoint berikutnya belum tersedia'}</Text><Text style={styles.muted}>Detail jarak tersedia saat lokasi diperbarui</Text></View><StatusPill label="Aktif" tone="info" /></View></View>
+    </> : <View style={styles.card}>
+      <Text style={styles.cardTitle}>Data belum tersedia</Text>
+      <Text style={styles.muted}>Status, progres, lokasi, dan checkpoint muncul setelah sesi peserta aktif dan data tracking tersedia. Tidak ada angka atau identitas yang ditampilkan sebelum itu.</Text>
+    </View>}
     <Pressable accessibilityRole="button" accessibilityLabel="Send emergency assistance" onPress={onEmergency} style={styles.emergencyButton}><Text style={styles.emergencyText}>Emergency assistance</Text><Text style={styles.emergencyHint}>Send your latest location to Race Control</Text></Pressable>
   </ScrollView>;
 }
@@ -220,15 +223,17 @@ function RouteScreen({ participant }: { participant: ParticipantSnapshot | null 
   const nativeRoutePoints = participant?.routePoints ?? [];
   const hasNativeRoute = Platform.OS !== 'web' && nativePosition !== null && nativeRoutePoints.length > 1;
   return <ScrollView contentContainerStyle={styles.scroll}>
-    <AppHeader title="My route" subtitle="44 km category" />
+    <AppHeader title="My route" subtitle={participant ? 'Rute kategori Anda' : 'Rute belum tersedia'} />
     <View style={styles.routeMap}>
       {hasNativeRoute && nativePosition ? <MapView pointerEvents="none" style={styles.routeNativeMap} initialRegion={{ ...nativePosition, latitudeDelta: .04, longitudeDelta: .04 }}>
         <Polyline coordinates={nativeRoutePoints} strokeColor="#1D4ED8" strokeWidth={4} />
         <Marker coordinate={nativePosition} title="Latest location" />
-      </MapView> : <><Text style={styles.routeMapLabel}>The route will appear once location and route data are available.</Text><View style={styles.mapRoute}><View style={styles.mapPin} /><View style={styles.mapLine} /><View style={styles.mapCheckpoint} /></View></>}
+      </MapView> : <Text style={styles.routeMapLabel}>The route will appear once location and route data are available.</Text>}
     </View>
     <Text accessibilityRole="header" style={styles.sectionTitle}>Checkpoint & cut-off</Text>
-    {[['CP 1', 'Senayan', 'Completed · 09:42'], ['CP 2', 'Kuningan', 'Completed · 11:08'], ['CP 3', 'Taman Menteng', 'Next · 6.4 km'], ['Finish', 'Jakarta UCC', 'Estimated 17:10']].map(([label, place, state], index) => <View key={label} style={styles.checkpointRow}><View style={[styles.checkpointDot, index < 2 && styles.checkpointDone]} /><View><Text style={styles.cardTitle}>{label} · {place}</Text><Text style={styles.muted}>{state}</Text></View></View>)}
+    <View style={styles.card}><Text style={styles.muted}>{participant?.nextCheckpoint
+      ? `Checkpoint berikutnya: ${participant.nextCheckpoint}. Daftar checkpoint dan cut-off lengkap tampil saat data rute tersedia.`
+      : 'Daftar checkpoint dan cut-off tampil setelah data rute peserta tersedia. Tidak ada checkpoint contoh yang ditampilkan.'}</Text></View>
   </ScrollView>;
 }
 

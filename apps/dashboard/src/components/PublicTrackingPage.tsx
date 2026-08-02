@@ -5,6 +5,7 @@ import { routesToGpx } from '../domain/gpx';
 import { PublicDemoMap } from './PublicDemoMap';
 import { useSharedSource } from '../state/sourceContext';
 import { accentColor } from '../lib/theme';
+import { popupContent } from '../lib/leafletPopup';
 
 const ACCENT = accentColor();
 
@@ -99,7 +100,7 @@ function PublicSupabaseMap() {
     routeLayer.current.clearLayers();
     for (const route of routes) {
       L.geoJSON(route.geometry, { style: { color: ACCENT, weight: 4, opacity: .75 } })
-        .bindPopup(`<strong>${route.route_name}</strong><br>${route.category_name}`).addTo(routeLayer.current);
+        .bindPopup(popupContent(route.route_name, route.category_name)).addTo(routeLayer.current);
     }
   }, [routes]);
 
@@ -111,7 +112,7 @@ function PublicSupabaseMap() {
       const point: L.LatLngExpression = [tracker.latitude, tracker.longitude];
       points.push(point);
       L.circleMarker(point, { radius: 7, color: ACCENT, fillColor: ACCENT, fillOpacity: .9, weight: 2 })
-        .bindPopup(`<strong>${tracker.bib ?? '—'} ${tracker.display_name}</strong><br>${tracker.category_name}<br>${tracker.public_status}`)
+        .bindPopup(popupContent(`${tracker.bib ?? '—'} ${tracker.display_name}`, tracker.category_name, tracker.public_status))
         .addTo(markers.current);
     }
     if (points.length === 1) map.current.setView(points[0], 14);

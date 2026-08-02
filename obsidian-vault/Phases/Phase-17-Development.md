@@ -326,6 +326,18 @@ updated: 2026-07-28
   test**, +organizer/roster/parseGpx) dan build PASS. **Backend nyata ditunda**: migrasi
   `route_version`/`event_device_inventory`/RPC/RLS/bucket GPX + auth staff nyata = track terpisah,
   file migrasi **untuk review dulu** (tidak di-apply ke `dxjwwyklsektdmhgfvxx`).
+- `REVIEW-2026-08-02` (tindak lanjut [[Full-Project-Review-2026-08-02]]):
+  - **P0-04 (stored XSS) DITUTUP:** semua popup Leaflet (MapWorkspace, PublicDemoMap, PublicTrackingPage)
+    kini memakai `lib/leafletPopup.ts` `popupContent()` yang membangun DOM via `textContent` — nilai
+    tak terpercaya (nama/BIB/rute/checkpoint, termasuk import CSV `<img onerror=...>`) tidak lagi
+    dieksekusi. Regression test payload HTML ditambahkan.
+  - **P0-03 (false live data) DITUTUP:** DashboardHeader kini **mode-aware** (label + badge
+    SIMULATION/LIVE; live tak menampilkan nama event demo atau "Idle" palsu — pakai "Awaiting data"/
+    "Live"). Mobile `App.tsx` HomeScreen/RouteScreen membuang fallback fiktif ("BIB 101 Rina Putri",
+    42%, 18,6 km, "Connected 14:32", checkpoint Jakarta hardcoded) → empty/awaiting state jujur;
+    `eventName` basi dinetralkan. Dashboard check PASS (66 test) + build PASS; mobile typecheck PASS.
+  - **Belum ditutup (batch berikutnya):** P0-01 role-aware RLS (migration file untuk review),
+    P0-02 auth web nyata + route guard, P0-05 CR rekonsiliasi scope MVP mobile, P1-x test hardening.
 - `PUB-01` (route GPX export): public map menambah tombol "Download route (GPX)" yang mengonversi
   GeoJSON rute publik (`get_public_event_routes`) menjadi GPX 1.1 murni di klien via
   `src/domain/gpx.ts` (walk Feature/GeometryCollection/LineString/MultiLineString, swap lon/lat,

@@ -49,6 +49,9 @@
   font-weight: 700; letter-spacing: -.02em; font-size: var(--fs-md); }
 .header__brand .icon { width: 18px; height: 18px; color: var(--accent); }
 .header__event { color: var(--text-dim); font-size: var(--fs-sm); }
+.header__mode { margin-left: 8px; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; }
+.header__mode--sim { background: color-mix(in srgb, var(--sev-warning) 18%, transparent); color: var(--sev-warning); }
+.header__mode--live { background: color-mix(in srgb, var(--fresh) 18%, transparent); color: var(--fresh); }
 .header__sep { width: 1px; height: 22px; background: var(--border); }
 .header__spacer { flex: 1; }
 .header__clock { font-family: var(--font-mono); font-size: var(--fs-md);
