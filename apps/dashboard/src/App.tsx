@@ -1,16 +1,12 @@
-import { useRef, useState } from 'react';
-import { DashboardProvider } from './state/DashboardProvider';
-import { DashboardHeader } from './components/DashboardHeader';
-import { SimulationControls } from './components/SimulationControls';
-import { TrackerPanel } from './components/TrackerPanel';
-import { MapWorkspace } from './components/MapWorkspace';
-import { AlertPanel } from './components/AlertPanel';
-import { KpiBar } from './components/KpiBar';
+import { useRef } from 'react';
 import { PublicTrackingPage } from './components/PublicTrackingPage';
 import { ParticipantFrame } from './components/ParticipantFrame';
 import { OrganizerWorkspace } from './components/OrganizerWorkspace';
 import { LandingPage } from './components/LandingPage';
 import { AccessPage } from './components/AccessPage';
+import { SiteNav } from './components/SiteNav';
+import { RaceControl } from './components/RaceControl';
+import { TrackersPage } from './components/TrackersPage';
 import { useRoutePath, useLinkInterceptor } from './router';
 import { createDefaultSource } from './data/defaultSource';
 import { SourceContext } from './state/sourceContext';
@@ -32,31 +28,28 @@ export default function App() {
 }
 
 function Route({ path, source }: { path: string; source: TrackerDataSource }) {
-  if (path.startsWith('/public')) return <PublicTrackingPage />;
-  if (path.startsWith('/participant')) return <ParticipantFrame />;
-  if (path.startsWith('/organizer')) return <OrganizerWorkspace />;
   if (path.startsWith('/login')) return <AccessPage mode="login" />;
   if (path.startsWith('/signup')) return <AccessPage mode="signup" />;
-  if (!path.startsWith('/dashboard')) return <LandingPage />;
+  if (path.startsWith('/workspace') || path.startsWith('/organizer')) return <OrganizerWorkspace />;
+  if (path.startsWith('/dashboard')) return <RaceControl source={source} />;
+  if (path.startsWith('/events/')) return <PublicTrackingPage eventSlug={path.split('/')[2] ?? ''} />;
   return (
-    <DashboardProvider createSource={() => source}>
-      <DashboardShell />
-    </DashboardProvider>
+    <div className="shell">
+      <SiteNav />
+      <div className="shell__body">
+        <Surface path={path} />
+      </div>
+    </div>
   );
 }
 
-function DashboardShell() {
-  const [alertsOpen, setAlertsOpen] = useState(false);
-  return (
-    <div className="app">
-      <DashboardHeader onToggleAlerts={() => setAlertsOpen((o) => !o)} />
-      <SimulationControls />
-      <div className="app__body">
-        <TrackerPanel />
-        <MapWorkspace />
-        <AlertPanel open={alertsOpen} onClose={() => setAlertsOpen(false)} />
-      </div>
-      <KpiBar />
-    </div>
-  );
+function Surface({ path }: { path: string }) {
+  if (path.startsWith('/events')) return <PublicTrackingPage directory />;
+  if (path.startsWith('/public')) return <PublicTrackingPage />;
+  if (path.startsWith('/trackers')) return <TrackersPage />;
+  // Not linked from the desktop nav: participants use the mobile app and sign in there.
+  // The route stays reachable so the demo can show an emergency reaching Race Control.
+  if (path.startsWith('/participant')) return <ParticipantFrame />;
+  if (!path.startsWith('/dashboard')) return <LandingPage />;
+  return <LandingPage />;
 }

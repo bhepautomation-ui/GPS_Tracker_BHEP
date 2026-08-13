@@ -25,14 +25,14 @@
     16
   ],
   "open_questions": [
-    "Pertanyaan produk dan teknis rinci tetap dilacak dalam PRD v2.",
+    "Pertanyaan produk dan teknis rinci terbaru dilacak dalam PRD v3.",
     "Gun time vs individual start, policy public tracking, incident commander, dan batas chat P0 perlu diputuskan pada fase lanjutan."
   ],
   "blockers": [
     "Refinement field-level untuk staff serta task P0 Phase 17 yang tersisa (public route/network test, operasi dashboard, adapter vendor GPS, QA, dan release readiness) masih diperlukan sebelum fase development dapat ditutup."
   ],
   "assumptions": [
-    "PRD v2 adalah sumber requirement utama.",
+    "PRD v3 adalah sumber requirement aktif terbaru; PRD v2 dipertahankan sebagai historical reference.",
     "Field roles memakai shell yang sama dengan scope assignment.",
     "Public tracking diaktifkan hanya melalui policy event.",
     "Implementasi yang sudah ada diperlakukan sebagai baseline teknis, bukan bukti selesainya fase perencanaan."
@@ -48,9 +48,11 @@
   "decisions": [
     "Seluruh artefak Phase 0–16 telah dilengkapi; Phase 17 Development berjalan sesuai implementation plan.",
     "obsidian-vault adalah memori governance; knowledge dipertahankan sebagai konteks teknis lama.",
-    "graphify-out root adalah satu-satunya output Graphify kanonik."
+    "graphify-out root adalah satu-satunya output Graphify kanonik.",
+    "PRD v3 dibuat pada 2026-08-13 untuk menyinkronkan requirement dengan rebaseline frontend/workspace/live events yang sudah diimplementasikan."
   ],
   "artifacts": [
+    "2026-08-13-gps-tracking-event-prd-v3.md",
     "2026-07-22-gps-tracking-event-prd-v2.md",
     "obsidian-vault/Phases/Phase-06-PRD.md",
     "obsidian-vault/Phases/Phase-00-Idea-Intake.md",

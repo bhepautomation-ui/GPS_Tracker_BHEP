@@ -2,13 +2,72 @@
 title: Current State — Snapshot Kondisi Terkini
 type: context
 tags: [context, snapshot, source-of-truth]
-updated: 2026-08-02
+updated: 2026-08-13
 ---
 
 # 📍 Current State
 
 > [!important] Sumber kebenaran kondisi project.
 > Baca ini **tiap mulai sesi**. Update ini **tiap akhir sesi**.
+
+## Sesi 2026-08-13 (Codex sebagai eksekutor — PRD v3 + Create Map/Trackers/Live Events)
+
+**Eksekutor:** Codex (bukan Claude Code) menjalankan implementasi sepanjang 2026-08-13; sinkronisasi
+ini hanya membaca hasilnya. Session log lengkap: `../../obsidian-vault/Sessions/2026-08-13-prd-v3-implementation-sync.md`
++ 14 catatan sesi granular lain di `obsidian-vault/Sessions/2026-08-13-*.md` (Create Map basic/tabbed/
+type-modal/admin-parity, map right-layer-panel, map/Route Studio merge, Trackers admin parity, public
+Live Events tabs/frontend/reference-parity, workspace brand color pass, referensi FollowMyChallenge/Rhino).
+
+**PRD naik ke v3** (`../../2026-08-13-gps-tracking-event-prd-v3.md`, status `implementation-aligned-draft`,
+SHA-256 `a42a6d4580d905526515b0287808eedb9a2c2c6b3094a1558f1cb15cf412e2a6`) via
+[[CR-006-prd-v3-implementation-sync]] — PRD v2 (`SRC-003`) jadi historical reference, disuperseded.
+PRD v3 mendokumentasikan bentuk produk yang **sudah terimplementasi**, bukan menambah scope baru:
+navigasi publik 4-menu, `Organizer Workspace` top-nav, `Tracking Maps` list + event settings + Race
+Control sebagai aksi eksplisit, `+ Create Map` → `Create New Tracking Map` + `Single Map` admin
+tab-based, `Trackers` admin (tracker management + message templates + SIM cards), `/events` direktori
+publik + detail dengan tab `Live/Windy/Leaderboard/Replay/Analytics/#Photo`, brand Signal Red/graphite
+(bukan aset RACEMAP/FollowMyChallenge — eksplisit non-goal "menyalin brand/logo/aset visual").
+**PRD v3 eksplisit BUKAN klaim production-ready**: sebagian besar rebaseline masih demo/client-side,
+belum terhubung ke auth/API/storage/billing/weather-provider/replay-telemetry/analytics/photo-ingestion
+nyata (lihat §5 Non-Goals PRD v3).
+
+**Graphify**: di-sync ulang berkali-kali sepanjang hari (20 snapshot `graphify-out/2026-08-13*`
+untracked), run terakhir 10:51 → **2.407 node / 3.903 edge / 207 komunitas**, `graphify-out/`
+kanonik sudah mutakhir — tidak ada source/vault yang lebih baru dari run ini, tidak perlu re-run.
+
+**Governance turut diperbarui oleh Codex**: `obsidian-vault/00 Project Hub.md`, `02 Source Register.md`
+(SRC-003 status berubah), `Logs/Decision Log.md`, `Phases/Phase-06-PRD.md` (tandai PRD v3 sebagai
+baseline aktif), `product-builder-state.json` (masih `current_phase: 17`, tidak transisi fase).
+
+**Terverifikasi 2026-08-13 (Claude):** `npm run check` dashboard PASS — **72 test**, 1 warning
+Fast Refresh non-blocking (naik dari 71 test sesi 08-12, konsisten dengan penambahan Map/Route
+Studio panel kanan). `npm run build` PASS (bundle utama 506 kB, sudah di atas ambang 500 kB —
+pertimbangkan code-splitting/`manualChunks` bila naik lagi). Klaim "documentation sync only" di
+session note Codex **akurat untuk task PRD v3 itu sendiri**, tapi working tree masih membawa
+perubahan kode dashboard signifikan dari sesi-sesi sebelumnya (Create Map, Trackers admin, dst.)
+yang juga belum dikomit — semuanya lulus verifikasi, jadi aman digabung dalam commit berikutnya.
+
+## Sesi 2026-08-12 (App Review + Navigation/Workspace Rebaseline)
+
+Session log lengkap: `../../obsidian-vault/Sessions/2026-08-12-app-review.md`.
+**Review**: dashboard `npm run check` 67→71 test PASS di seluruh increment, build PASS,
+mobile/ingestion check PASS. **Temuan masih terbuka** (belum ada perbaikan sejak 2026-08-02):
+Critical — `can_access_event()` masih abaikan `assignment_role` (RLS belum role-aware); web
+auth (`/login`, `/signup`, `/organizer`) masih façade, `/dashboard` belum ada route guard nyata.
+High — profil mobile peserta masih hardcode (`Rina Putri · BIB 101`) saat snapshot kosong/beda;
+`/public?event=...` live mode kepasangan ke source mode Race Control, fallback ke demo kecuali
+`VITE_RACE_CONTROL_EVENT_ID` juga live. **Sudah membaik**: popup Leaflet XSS fixed
+(`popupContent()` pakai text-node DOM), mobile home/route tak lagi tampilkan progress palsu.
+**Implementasi setelah review**: navigasi publik 4-item (Features/GPS Trackers/Live Events/Sign
+up-Log in) + `/trackers` katalog + `/events` direktori; alur sign-in dipindah ke `/workspace`
+(RACEMAP-inspired: top nav, daftar Tracking Maps, search/filter, sidebar usage, Get Help tab) —
+`RaceControl`/`RouteStudio`/registry/device-fleet dipakai ulang, bukan dibangun ulang. Skill
+`frontend-design` terpasang untuk polish visual (public-facing boleh brand-forward, Organizer
+Workspace tetap utilitarian, Race Control tetap map-first/rendah-distraksi). **Graphify** sudah
+di-sync 3× sesi ini (terakhir 2,194 node / 3,700 edge / 190 komunitas, `graphify-out/` terkini) —
+tidak perlu re-run, tidak ada perubahan source/vault sejak sync terakhir. **Catatan governance**:
+14+ commit lokal termasuk sesi ini **belum di-push**; banyak file (komponen baru, vault, 3 folder
+snapshot `graphify-out/2026-08-12*`) masih uncommitted.
 
 ## Review kanonik 2026-08-02
 
@@ -138,7 +197,22 @@ unassign) + governance (CR-005, session note, SRC-059). Dashboard check PASS (**
   (`graph.html`, `graph.json`, `GRAPH_REPORT.md`). God node: Decision Log, PRD v2, Phase 17 Result
   Publication Security, `SupabaseDataSource`, `SimulationEngine`. Node baru `routesToGpx`/GPX export ter-index.
 
-## ⏭️ Next Step (untuk sesi berikutnya)
+## ⏭️ Next Step (untuk sesi berikutnya) — refresh 2026-08-13 (setelah sync Codex)
+-1. **Verifikasi dulu:** jalankan `npm run check` + `npm run build` di `apps/dashboard` (dan
+    typecheck mobile/ingestion) untuk konfirmasi klaim Codex "documentation sync only" — banyak file
+    `apps/dashboard/src/**` masih berstatus modified/untracked dan belum tervalidasi sesi ini.
+0. **Prioritas Critical (belum mulai):** role-aware RLS (`can_access_event()` harus cek
+   `assignment_role`, bukan sekadar event-assigned) + auth web nyata (`/login`/`/signup` buat
+   session Supabase asli, route guard di `/dashboard` & `/workspace`).
+1. **Prioritas High:** hapus fallback identitas mobile hardcode saat snapshot kosong/beda;
+   lepas ketergantungan `/public` live-mode dari source mode Race Control (harus independen per
+   event, bukan lewat `VITE_RACE_CONTROL_EVENT_ID` bersama).
+2. **Medium:** hapus/hubungkan `RaceControl.tsx` yang masih untracked & tak dipakai kalau memang
+   redundan dengan shell dashboard di `App.tsx`; tes parser/socket/auth/idempotency + backpressure
+   untuk ingestion.
+3. Item lama di bawah ini (Phase 7 IA dst.) sudah **selesai** per `obsidian-vault/00 Project Hub.md`
+   (Phase 0–16 PASS, Phase 17 Development IN PROGRESS) — daftar berikut disisakan sebagai arsip
+   histori, jangan dipakai sebagai rencana aktif.
 0. ✅ **SELESAI** — spesifikasi demo disetujui dan implementation plan dibuat.
 1. ✅ **Task 1–5 SELESAI** — Jalur B. M0+M1 (tooling + shell, [[2026-07-22-dashboard-shell-task-1-2]])
    + **M2 Simulation Core** ([[2026-07-28-dashboard-simulation-engine-task-3-5]]): domain/geometri/

@@ -29,7 +29,7 @@ export function AccessPage({ mode }: { mode: Mode }) {
     setErrors(found);
     if (Object.keys(found).length) return;
     setSubmitting(true);
-    window.setTimeout(() => navigate('/dashboard'), 700); // simulate a request
+    window.setTimeout(() => navigate('/workspace'), 700); // simulate a request
   };
 
   return <main className="access-page">

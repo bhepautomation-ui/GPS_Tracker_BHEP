@@ -2,7 +2,7 @@
 title: INDEX — Peta Pengetahuan GPS Tracker
 type: moc
 tags: [moc, index, hub]
-updated: 2026-08-02
+updated: 2026-08-13 (Codex sync)
 ---
 
 # 🗺️ 00-INDEX — Peta Pengetahuan
@@ -53,6 +53,9 @@ PRD + kode. Output di `graphify-out/`:
 - [[2026-07-22-dashboard-shell-task-1-2]] — Jalur B: baseline tooling + design token + shell dashboard (Task 1–2)
 - [[2026-07-28-dashboard-simulation-engine-task-3-5]] — simulation engine 25 tracker + data source + provider; marker bergerak (Task 3–5)
 - `../obsidian-vault/Reports/Full-Project-Review-2026-08-02.md` — review menyeluruh Phase 17 dan blocker release
+- `../obsidian-vault/Sessions/2026-08-12-app-review.md` — review Phase 17 lanjutan + rebaseline navigasi publik & Organizer Workspace (RACEMAP-inspired) + 3× graphify re-sync
+- `../2026-08-13-gps-tracking-event-prd-v3.md` — **PRD v3 (baseline aktif)**, disetujui via `../obsidian-vault/Changes/CR-006-prd-v3-implementation-sync.md`; PRD v2 jadi historical reference
+- `../obsidian-vault/Sessions/2026-08-13-prd-v3-implementation-sync.md` — sinkronisasi dokumentasi PRD v3 oleh Codex (Create Map, Trackers admin, public Live Events tabs) + graphify re-sync ke 2.407 node/3.903 edge/207 komunitas
 
 
 ---

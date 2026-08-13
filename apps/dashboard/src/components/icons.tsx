@@ -11,6 +11,14 @@ export const IconPlay = (p: P) => (<S {...p}><polygon points="6 3 20 12 6 21 6 3
 export const IconPause = (p: P) => (<S {...p}><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></S>);
 export const IconReset = (p: P) => (<S {...p}><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></S>);
 export const IconSearch = (p: P) => (<S {...p}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></S>);
+export const IconPlus = (p: P) => (<S {...p}><path d="M12 5v14" /><path d="M5 12h14" /></S>);
+export const IconChevronDown = (p: P) => (<S {...p}><path d="m6 9 6 6 6-6" /></S>);
+export const IconMap = (p: P) => (<S {...p}><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z" /><path d="M9 3v15" /><path d="M15 6v15" /></S>);
+export const IconList = (p: P) => (<S {...p}><path d="M8 6h13" /><path d="M8 12h13" /><path d="M8 18h13" /><path d="M3 6h.01" /><path d="M3 12h.01" /><path d="M3 18h.01" /></S>);
+export const IconFilter = (p: P) => (<S {...p}><path d="M3 5h18" /><path d="M7 12h10" /><path d="M10 19h4" /></S>);
+export const IconMore = (p: P) => (<S {...p}><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></S>);
+export const IconEdit = (p: P) => (<S {...p}><path d="M12 20h9" /><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" /></S>);
+export const IconRunner = (p: P) => (<S {...p}><circle cx="13" cy="4" r="2" /><path d="M4 17l4-4 2-5 4 3 3 1" /><path d="M10 13l3 7" /><path d="M8 13l-2 7" /></S>);
 export const IconWarning = (p: P) => (<S {...p}><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" /><path d="M12 9v4" /><path d="M12 17h.01" /></S>);
 export const IconPanel = (p: P) => (<S {...p}><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M15 3v18" /></S>);
 export const IconRadio = (p: P) => (<S {...p}><path d="M4.9 19.1a10 10 0 0 1 0-14.2" /><path d="M7.8 16.2a6 6 0 0 1 0-8.4" /><circle cx="12" cy="12" r="2" /><path d="M16.2 7.8a6 6 0 0 1 0 8.4" /><path d="M19.1 4.9a10 10 0 0 1 0 14.2" /></S>);

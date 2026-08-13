@@ -1,6 +1,10 @@
 /* ============================================================================
-   Layout — app shell grid (header · controls · body[tracker|map|alerts] · kpi)
+   Layout — site shell (persistent nav · surface) then app shell grid
    ============================================================================ */
+/* Persistent top nav on every surface; the surface below owns the remaining height. */
+.shell { display: grid; grid-template-rows: 56px 1fr; height: 100%; }
+.shell__body { min-height: 0; overflow: auto; }
+
 .app {
   display: grid;
   grid-template-rows: 52px 46px 1fr 68px;
@@ -105,13 +109,83 @@
   .kpi__cell:nth-child(2n) { border-right: 0; }
   .kpi__value { font-size: 26px; }
   .tracker-detail { position: fixed; right: var(--sp-2); left: var(--sp-2); top: auto; bottom: var(--sp-2); width: auto; max-height: 72dvh; overflow: auto; }
-  .landing__nav, .landing__hero, .landing__capabilities, .landing__operation, .landing__footer { width: min(100% - 32px, 1180px); }
-  .landing__nav { min-height: 64px; height: auto; flex-wrap: wrap; padding: var(--sp-3) 0; gap: var(--sp-2); }.landing__navlinks { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; }.landing__demo-link { margin-left: auto; white-space: nowrap; }
+  .landing__hero, .landing__capabilities, .landing__operation, .landing__footer { width: min(100% - 32px, 1180px); }
+  /* Nav wraps to two rows on phones → let the shell row grow instead of clipping. */
+  .shell { grid-template-rows: auto 1fr; }
+  .sitenav__inner { flex-wrap: wrap; padding: var(--sp-3) 0; gap: var(--sp-2); width: min(100% - 32px, 1180px); }
+  .sitenav__links { order: 3; width: 100%; margin-left: 0; padding-bottom: 2px; overflow-x: auto; }
+  .sitenav__dropdown { position: fixed; top: 108px; right: 16px; left: 16px; }
+  .landing__demo-link { margin-left: auto; white-space: nowrap; }
   .landing__hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding: 48px 0 60px; }.landing__lede { font-size: var(--fs-base); }
   .landing__actions { align-items: stretch; flex-direction: column; }.landing__cta, .landing__secondary { text-align: center; }
   .landing__preview { min-height: 340px; }.landing__grid, .landing__operation { grid-template-columns: 1fr; }.landing__capabilities, .landing__operation { padding: 54px 0; }.landing__operation { gap: 32px; }
+  .landing__featureband { grid-template-columns: 1fr; padding-bottom: 54px; }
+  .landing__leaderboard-preview { max-height: 360px; }
   .landing__footer { gap: 8px; flex-direction: column; }
-  .public-directory__nav, .public-directory__hero, .public-directory__events, .public-directory__footer { width: min(100% - 32px, 1180px); }
-  .public-directory__nav { min-height: 64px; height: auto; flex-wrap: wrap; padding: var(--sp-3) 0; gap: var(--sp-2); }.public-directory__links { order: 3; width: 100%; margin-left: 0; overflow-x: auto; padding-bottom: 2px; }
+  .catalog-hero, .catalog-grid, .catalog-band { width: min(100% - 32px, 1180px); }
+  .catalog-hero { padding: 48px 0 32px; }
+  .catalog-grid, .catalog-band { grid-template-columns: 1fr; }
+  .organizer { grid-template-rows: auto 1fr; height: auto; min-height: 100dvh; overflow: visible; }
+  .organizer__nav { position: sticky; top: 0; flex-wrap: wrap; gap: 8px 14px; min-height: 58px; height: auto; padding: 10px 14px; }
+  .organizer__tabs { order: 3; width: 100%; height: auto; overflow-x: auto; padding-bottom: 2px; }
+  .organizer__user { margin-left: auto; }
+  .organizer__public, .organizer__user strong { display: none; }
+  .organizer__main { overflow: visible; }
+  .organizer__maps { grid-template-columns: 1fr; }
+  .organizer__content { padding: 0 16px 44px; border-right: 0; }
+  .organizer__head { align-items: stretch; padding-top: 34px; }
+  .organizer__tools { width: 100%; margin-left: 0; overflow-x: auto; }
+  .organizer__search { grid-template-columns: minmax(190px, 1fr) 36px; flex: 1; }
+  .organizer__desktop-create { display: none; }
+  .organizer__mobile-create { display: inline-flex; width: max-content; }
+  .organizer__maprow { grid-template-columns: 92px minmax(0, 1fr); }
+  .organizer__thumb { min-height: 92px; }
+  .organizer__thumb .icon { width: 54px; height: 54px; }
+  .organizer__rowactions { grid-column: 1 / -1; grid-template-columns: 62px 1fr 56px; }
+  .organizer__usage { padding: 22px 16px 48px; border-top: 1px solid var(--border); background: rgba(255,255,255,.7); }
+  .organizer__placeholder-grid { grid-template-columns: 1fr; }
+  .organizer__subpage { width: min(100% - 32px, 1180px); padding: 32px 0 54px; }
+  .trackers-admin { grid-template-columns: 1fr; }
+  .trackers-admin__filters,
+  .trackers-admin__main,
+  .trackers-admin__inspector { min-height: 0; max-height: none; border-right: 0; border-bottom: 1px solid var(--border); }
+  .trackers-admin__toolbar { grid-template-columns: 1fr; justify-content: stretch; }
+  .trackers-admin__reuse { grid-template-columns: 1fr; }
+  .trackers-admin__templatebar,
+  .trackers-admin__templatebar--public,
+  .trackers-admin__simtools { align-items: stretch; flex-direction: column; justify-content: flex-start; }
+  .trackers-admin__templatebar .trackers-admin__search,
+  .trackers-admin__simtools .trackers-admin__search { width: 100%; }
+  .trackers-admin__simcard { grid-template-columns: 1fr; margin-top: 18px; padding: 22px 16px; }
+  .create-type { align-items: start; padding: 14px; }
+  .create-type__dialog { padding: 18px 20px 22px; }
+  .create-type__dialog > p { max-width: none; }
+  .create-type__grid { grid-template-columns: 1fr; gap: 14px; }
+  .create-type__card { min-height: 250px; }
+  .create-type__card header { padding: 0 16px; }
+  .create-type__card p { padding: 16px; }
+  .create-type__card > .btn { margin: 0 16px 16px; min-height: 34px; }
+  .create-map__eventbar { position: static; align-items: stretch; flex-direction: column; padding: 10px 14px; }
+  .create-map__eventactions { flex-wrap: wrap; white-space: normal; }
+  .create-map__layout { grid-template-columns: 1fr; }
+  .create-map__steps { position: static; grid-auto-flow: column; min-height: auto; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+  .create-map__stepgroup { display: contents; }
+  .create-map__steps span { display: none; }
+  .create-map__steps button { white-space: nowrap; }
+  .create-map__main { padding: 28px 16px 52px; }
+  .create-map__intro p { font-size: var(--fs-lg); }
+  .create-map__qr, .create-map__grid--event, .create-map__trackgrid, .create-map__checkout > div, .create-map__addon,
+  .create-map__settinggrid, .create-map__settinggrid--wide, .create-map__docgrid, .create-map__apigrid,
+  .create-map__checkgrid, .create-map__keygrid, .create-map__metricgrid, .create-map__mapeditor,
+  .create-map__mapworkbench { grid-template-columns: 1fr; }
+  .create-map__elementbar { border-left: 0; border-top: 1px solid var(--border); }
+  .create-map__mapframe { min-height: 620px; border-right: 0; border-bottom: 1px solid var(--border); }
+  .create-map__mapright { min-height: auto; }
+  .create-map__qr > div:nth-child(2) { padding: 22px; font-size: var(--fs-lg); }
+  .create-map__upload--logo { width: auto; margin: 16px; }
+  .create-map__addon { justify-items: start; }
+  .organizer__raceview { min-height: 780px; }
+  .organizer__racebar { align-items: flex-start; flex-direction: column; }
+  .public-directory__hero, .public-directory__events, .public-directory__footer { width: min(100% - 32px, 1180px); }
   .public-directory__hero { grid-template-columns: 1fr; gap: 36px; min-height: auto; padding: 48px 0 60px; }.public-directory__hero-copy > p:not(.landing__eyebrow) { font-size: var(--fs-base); }.public-directory__map-art { min-height: 290px; }.public-directory__events { padding: 54px 0 64px; }.public-directory__grid { grid-template-columns: 1fr; }.public-event-card { display: grid; grid-template-columns: 132px 1fr; }.public-event-card__map { height: auto; min-height: 190px; }.public-event-card__body { min-height: 190px; }.public-directory__footer { align-items: flex-start; flex-direction: column; }
 }

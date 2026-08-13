@@ -1,7 +1,7 @@
 ---
 title: Project Hub — GPS Tracker Product Builder
 type: hub
-updated: 2026-08-02
+updated: 2026-08-13
 tags: [product-builder, gps-tracker, hub]
 ---
 
@@ -60,12 +60,29 @@ tags: [product-builder, gps-tracker, hub]
 - [[CR-003-landing-access-routes]]
 - [[CR-004-demo-experience]]
 - [[CR-005-organizer-workspace]]
+- [[CR-006-prd-v3-implementation-sync]]
 - [[2026-08-01-organizer-route-and-device-setup]]
 - [[2026-08-01-organizer-priority]]
 - [[2026-08-01-organizer-workspace-demo]]
 - [[Build Progress 2026-07-28]]
 - [[Full-Project-Review-2026-08-02]]
 - [[2026-08-02-full-project-review]]
+- [[2026-08-12-app-review]]
+- [[2026-08-13-create-map-basic]]
+- [[2026-08-13-create-map-admin-parity]]
+- [[2026-08-13-create-map-type-modal]]
+- [[2026-08-13-create-map-tabbed-sections]]
+- [[2026-08-13-trackers-admin-parity]]
+- [[2026-08-13-created-map-links]]
+- [[2026-08-13-event-admin-map-detail]]
+- [[2026-08-13-map-right-layer-panel]]
+- [[2026-08-13-map-route-studio-merge]]
+- [[2026-08-13-workspace-brand-color-pass]]
+- [[2026-08-13-public-live-events-frontend]]
+- [[2026-08-13-public-live-event-tabs]]
+- [[2026-08-13-followmychallenge-rhino-tabs-reference]]
+- [[2026-08-13-public-live-event-reference-parity]]
+- [[2026-08-13-prd-v3-implementation-sync]]
 - [[Decision Log]]
 
 ## Operasi

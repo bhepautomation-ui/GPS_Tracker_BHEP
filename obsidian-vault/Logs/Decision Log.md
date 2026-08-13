@@ -421,3 +421,179 @@ tags: [decisions, product-builder]
   draggable, hitung import CSV akurat (added vs rejected), dan device unassign/replace. Temuan
   backend (route_version/RPC/RLS/persistence/live-route wiring) diterima sebagai **track terpisah**
   yang ditunda, bukan defer diam-diam.
+
+## 2026-08-12 — Public navigation rebaseline menjadi 4 menu dan Race Control masuk workspace
+
+- Public website disederhanakan menjadi empat menu utama: Features, GPS Trackers, Live Events, dan
+  Sign up / Log in. Race Control dan Organizer tidak lagi diekspos sebagai item navbar publik.
+- Demo sign-in kini masuk ke `/workspace`. Workspace Organizer menjadi tempat menu internal:
+  Tracking Maps, Trackers, Supports, dan + Create Map.
+- Race Control tetap dipertahankan dan digunakan ulang sebagai detail/shortcut operasional dari
+  workspace, bukan dibangun ulang. `/dashboard`, `/organizer`, dan `/public` tetap dipertahankan
+  sebagai route kompatibilitas.
+
+## 2026-08-12 — Frontend Design skill menjadi quality layer untuk UI berikutnya
+
+- Skill lokal Claude `frontend-design` ditemukan di `/Users/bayu/.claude/skills/frontend-design/SKILL.md`
+  setelah pengguna memasang `creative-design/frontend-design`.
+- Keputusan: gunakan skill ini untuk iterasi frontend berikutnya agar public site, catalog, event
+  directory, dan workspace tidak terasa generik atau AI-slop.
+- Guardrail: arahan visual berani dari skill tersebut tetap harus tunduk pada brand GPS Tracker BHEP,
+  tema light operational, aksesibilitas, safety-first UX, dan kebutuhan Race Control yang map-first
+  serta rendah distraksi.
+
+## 2026-08-12 — Post-login workspace mengikuti pola RACEMAP-inspired tanpa clone brand
+
+- Halaman setelah login (`/workspace`) memakai struktur operasional seperti attachment RACEMAP:
+  top navigation horizontal, Tracking Maps list, search/filter, row actions, usage sidebar, dan help tab.
+- Keputusan visual: attachment dipakai sebagai referensi layout/UX saja; brand, logo, aset, dan copy tetap
+  milik GPS Tracker/BHEP.
+- Race Control tetap fitur existing yang dibuka dari tombol `Map` di row event, bukan dibangun ulang.
+  Route Studio tetap entry `+ Create Map`, sedangkan registry/device fleet tetap di `Trackers > Management`.
+  `Message Template`, `Simcard`, dan `Support` tetap placeholder sampai iterasi detail per menu.
+
+## 2026-08-13 — Create Map memakai Basic setup RACEMAP-inspired sebagai draft awal
+
+- `+ Create Map` kini masuk ke Basic setup page yang memuat informasi minimum event: name, location,
+  sport, timezone, start/end, logo, track file, website/contact/details, registration URL, preview, dan
+  setup checklist.
+- URL admin RACEMAP spesifik tidak dapat dibaca publik oleh tool, sehingga field awal diturunkan dari
+  RACEMAP docs yang dapat diakses: Quick start guide, Event details, dan Map settings.
+- Keputusan scope: demo local state saja; tidak menambah persistence Supabase, production auth, billing,
+  atau full wizard. `RouteStudio` existing tetap dipakai sebagai bagian Map & track.
+
+## 2026-08-13 — Create Map diselaraskan ulang setelah inspeksi Chrome logged-in
+
+- Setelah user login sendiri di Chrome, halaman RACEMAP Basic aktual dapat diinspeksi read-only.
+- Basic page final untuk iterasi ini mengikuti struktur aktual: secondary event bar, setup rail
+  Essentials/Available/Expert, QR/key link card, Provide event information, logo upload, tracks/POIs/splits,
+  checkout, add-ons, dan Route Studio demo.
+- Contact/detail/registration fields dari draft pertama tidak lagi menjadi isi utama Basic; area tersebut
+  akan masuk ke menu Visualisation/detail event pada iterasi berikutnya bila dibutuhkan.
+
+## 2026-08-13 — Create Map dan Trackers mengikuti struktur admin RACEMAP-inspired
+
+- Menu `+ Create Map` diperluas dari Basic menjadi semua section admin yang terlihat di RACEMAP:
+  Visualisation, Participants, Documentation, Prediction, Data API, Sponsor Logo, Leaderboard,
+  Advanced, Passcode/Keys, Analytics, dan Integrations.
+- `Trackers` internal kini mengikuti pola tracker admin: filter rail, table area, inspector, public
+  message template catalog, dan SIM card table. Registry peserta dan device fleet existing tetap digunakan.
+- Scope tetap frontend-only demo; tidak ada submit ke RACEMAP, tidak ada pembacaan credential/browser
+  storage, dan belum ada integration backend/payment/provider nyata.
+
+## 2026-08-13 — Create Map dimulai dari modal pemilihan tipe map
+
+- Klik `+ Create Map` tidak lagi langsung masuk ke Basic setup. User terlebih dahulu melihat modal
+  `Create New Tracking Map` berisi `Single Map`, `Safemap`, `Group Map`, dan `Stages`.
+- Untuk iterasi ini hanya `Single Map` yang aktif dan masuk ke setup existing. Tiga tipe lain terlihat
+  sebagai disabled options agar IA sesuai referensi tetapi scope implementasi tetap terkendali.
+
+## 2026-08-13 — Create Map Single Map memakai tab mandiri
+
+- Koreksi pengguna diterima: section `Map`, `Visualisation`, `Participants`, `Prediction`, `Data API`,
+  `Sponsor Logo`, `Leaderboard`, `Advanced`, `Passcode/Keys`, `Analytics`, dan `Integrations` bukan konten
+  lanjutan di dalam `Basic`.
+- Setiap item setup rail sekarang menjadi render target mandiri. `Basic` hanya menampung basic setup,
+  QR/key link, checkout, dan add-ons; `Map` menampung map editor dan `RouteStudio` existing.
+- Scope tetap frontend-only. Belum ada persistence backend, billing activation, atau integrasi provider nyata.
+
+## 2026-08-13 — Trackers admin mengikuti struktur RACEMAP reference
+
+- Chrome Computer Use dipakai read-only untuk melihat `/admin/trackers`, `/admin/message-templates`,
+  dan `/admin/sim-cards` pada sesi RACEMAP yang sudah login oleh pengguna.
+- `Trackers > Management` mengikuti pola filter tree kiri, toolbar `Add Tracker`/search/actions,
+  split table, row tracker demo, dan inspector kanan dengan tab `Tracker`, `Cell`, `Cell Range`.
+- `Message Template` mengikuti pola dua tabel: `Your templates` kosong dan `Public templates` dengan
+  kolom `Name`, `Id`, `Variant`, `Public`, `Tracker Types`, `Action`.
+- `Simcard` mengikuti pola card centered `SIM-Cards`, loaded count, search `ICCID, Name or MSISDN...`,
+  table columns, dan empty state `No SIM Cards subscribed!`.
+
+## 2026-08-13 — Created maps masuk ke Tracking Maps dan bisa dibuka
+
+- `+ Create Map > Single Map > Save basic setup` kini membuat/menyimpan event map demo di state workspace
+  dan menampilkannya di daftar `Tracking Maps`, mengikuti pola `/admin/events`.
+- Event ID di row `Tracking Maps` dibuat sebagai button/link operasional. Klik event ID atau tombol `Map`
+  membuka Race Control existing untuk map tersebut dengan bar konteks berisi nama dan ID event.
+- Scope tetap client-side state. Persistence Supabase, URL subpath detail event, dan real event list API
+  tetap belum diaktifkan pada pass ini.
+
+## 2026-08-13 — Tracking Maps membuka event admin lengkap sebelum Race Control
+
+- Koreksi pengguna diterima: dari daftar `Tracking Maps`, event tidak boleh hanya membuka Race Control.
+  Event harus tetap memiliki pengaturan admin lengkap seperti `Basic`, `Map`, `Visualisation`,
+  `Participants`, `Prediction`, `Data API`, `Sponsor`, `Leaderboard`, `Advanced`, `Passcode/Keys`,
+  `Analytics`, dan `Integrations`.
+- Keputusan IA: klik event ID membuka event settings tab `Basic`; tombol row `Map` membuka tab `Map`;
+  tombol peserta membuka tab `Participants`; Race Control menjadi aksi eksplisit di event settings.
+- Map tab dibuat map-first mengikuti attachment pengguna: toolbar base-map, route overlay, kontrol map,
+  scale, dan elevation chart. `RouteStudio` existing tetap dipertahankan di bawahnya sebagai editor rute.
+
+## 2026-08-13 — Map tab memakai right-side layer control rail
+
+- Koreksi visual pengguna diterima: tab `Map` harus memiliki panel kanan seperti referensi, bukan hanya
+  kontrol map di bawah atau panel `Add Elements` terpisah.
+- Keputusan UI: panel kanan dibuat sebagai accordion operasional dengan `Tracks and Lines` expanded,
+  track demo `JUARCC25_150`, aksi `Add Track`, `Remove all tracks`, serta section `Points of Interest`,
+  `Splits`, `Viewport`, `External Layers`, dan `Import/Export`.
+- `RouteStudio` tetap tersedia di bawah map workbench sebagai editor internal, tetapi area utama tab
+  sekarang mengikuti pola map + right rail.
+
+## 2026-08-13 — Map tab hanya memakai satu map
+
+- Koreksi pengguna diterima: tab `Map` tidak boleh menampilkan map utama dan map `RouteStudio` kedua.
+- Keputusan implementasi: render `RouteStudio` di bawah Map tab dihapus. Fungsi demo yang masih perlu
+  terlihat, yaitu waypoint count, delete waypoint, dan publish version, digabung ke panel kanan
+  `Tracks and Lines`.
+- Untuk sementara route editing masih frontend-only state. Integrasi editing rute langsung di kanvas map
+  utama akan menjadi iterasi berikutnya bila dibutuhkan.
+
+## 2026-08-13 — Workspace memakai warna brand BHEP
+
+- Koreksi pengguna diterima: RACEMAP-inspired layout tidak boleh membawa warna brand RACEMAP.
+- Keputusan visual: Signal Red `#B42318` menjadi primary/active/route/elevation accent; hover surface
+  memakai Signal Red Light; panel dan rail memakai graphite/neutral surfaces.
+- Status warna tetap semantic, bukan brand accent: ongoing tetap success, upcoming memakai warning,
+  finished graphite, trial amber.
+
+## 2026-08-13 — Public Live Events mengikuti pola live maps dengan brand BHEP
+
+- Keputusan UI: `/events` menjadi public event directory dengan section `Live Now`,
+  `Starting in the next seven days`, dan archive singkat, mengikuti pola discovery live maps.
+- Event card membuka route detail `/events/<slug>`; route detail memakai fullscreen map experience
+  dengan event header, controls, route/checkpoint layer, participant labels, dan status update bar.
+- Popup participant muncul setelah marker diklik, berisi detail rank, tracker, next checkpoint,
+  distance, speed, ETA/time, weather, battery, dan track show/hide.
+- Scope tetap frontend-only demo. `/public` tetap dipertahankan sebagai route kompatibilitas untuk
+  public tracking engine existing.
+
+## 2026-08-13 — Public live event tabs menjadi view aktif
+
+- Koreksi pengguna diterima: tab `Windy`, `Leaderboard`, `Replay`, `Analytics`, dan `#Photo`
+  tidak boleh hanya dekoratif.
+- Keputusan implementasi: semua tab memakai state client-side di detail event publik dan berpindah
+  sebagai overlay/view di atas map fullscreen yang sama.
+- `Live` mempertahankan click-to-open participant popup. Tab lain menjadi frontend demo panels:
+  weather layer, leaderboard table, replay timeline, analytics metrics/chart, dan geotagged photo feed.
+- Real weather API, replay telemetry, analytics backend, dan photo ingestion tetap future integration.
+
+## 2026-08-13 — Public live tabs mengikuti perilaku referensi per surface
+
+- Koreksi lanjutan diterima: hasil inspeksi FollowMyChallenge Rhino Cup harus diterapkan, bukan hanya
+  disimpan sebagai referensi.
+- Keputusan UI: `Windy` dan `Replay` menjadi full map modes; `Analytics` menjadi dashboard penuh;
+  `#Photo` menjadi feed sosial penuh; `Leaderboard` menjadi tab kondisional per event.
+- `Rhino Cup I` menyembunyikan tab `Leaderboard`, sementara event demo lain seperti `Munich Milan Gravel 2026`
+  tetap menampilkan leaderboard agar fitur existing masih bisa digunakan.
+- Scope tetap frontend-only. Integrasi Windy API, replay telemetry, analytics backend, dan photo ingestion
+  ditunda ke iterasi backend/production.
+
+## 2026-08-13 — PRD v3 menjadi baseline requirement aktif
+
+- Pengguna meminta sinkronisasi PRD karena perubahan Phase 17 sudah banyak dan PRD v2 tidak lagi
+  mencerminkan bentuk produk saat ini.
+- Keputusan change-control: PRD v2 tidak dihapus; dibuat PRD v3 sebagai artefak root baru
+  `2026-08-13-gps-tracking-event-prd-v3.md`.
+- PRD v3 menyelaraskan public navigation, Organizer Workspace, Tracking Maps, Create Map/Single Map admin,
+  Trackers admin, Public Live Events, route compatibility, brand rules, acceptance criteria, risiko,
+  dan batas demo-vs-production.
+- Phase aktif tetap Phase 17 Development; PRD v3 menjadi baseline requirement untuk pekerjaan berikutnya.

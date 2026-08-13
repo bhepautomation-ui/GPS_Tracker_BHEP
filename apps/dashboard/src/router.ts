@@ -6,9 +6,11 @@ const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((l) => l());
 
 export function navigate(path: string) {
-  if (path === window.location.pathname + window.location.search) return;
+  if (path === window.location.pathname + window.location.search + window.location.hash) return;
   window.history.pushState({}, '', path);
   emit();
+  const hash = path.split('#')[1];
+  if (hash) window.setTimeout(() => document.getElementById(hash)?.scrollIntoView({ block: 'start' }), 0);
 }
 
 function subscribe(cb: () => void) {

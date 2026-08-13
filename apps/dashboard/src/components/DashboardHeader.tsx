@@ -19,7 +19,8 @@ export function DashboardHeader({ onToggleAlerts }: { onToggleAlerts: () => void
   const stateText = isSimulation ? (status === 'running' ? 'Simulation active' : 'Idle') : (totalCount > 0 ? 'Live' : 'Awaiting data');
   return (
     <header className="header">
-      <span className="header__brand"><IconSatellite /> GPS Tracker</span>
+      {/* Brand lives in the persistent SiteNav above — this bar carries event context only. */}
+      <span className="header__brand"><IconSatellite /> Race Control</span>
       <span className="header__sep" />
       <span className="header__event">{eventLabel}</span>
       <span className={`header__mode header__mode--${isSimulation ? 'sim' : 'live'}`}>{isSimulation ? 'SIMULATION' : 'LIVE'}</span>
