@@ -1,5 +1,6 @@
 import { IconSatellite } from './icons';
 import { useRoutePath } from '../router';
+import { useAuth, signOut } from '../lib/auth';
 
 const FEATURE_LINKS = [
   { href: '/#safemap', label: 'SafeMap' },
@@ -17,6 +18,7 @@ const TRACKER_LINKS = [
 /** Persistent top bar on every desktop surface, so a selected menu always has a way back. */
 export function SiteNav() {
   const path = useRoutePath();
+  const { session, appUser } = useAuth();
   return <nav className="sitenav" aria-label="Main navigation">
     <div className="sitenav__inner">
       <a className="landing__brand" href="/"><IconSatellite /> GPS Tracker <span>BHEP</span></a>
@@ -24,13 +26,21 @@ export function SiteNav() {
         <NavMenu label="Features" links={FEATURE_LINKS} />
         <NavMenu label="GPS Trackers" links={TRACKER_LINKS} active={path.startsWith('/trackers')} />
         <a className="sitenav__item" href="/events" aria-current={path.startsWith('/events') ? 'page' : undefined}>Live Events</a>
-        <details className="sitenav__menu">
-          <summary className="sitenav__item">Sign up / Log in</summary>
-          <div className="sitenav__dropdown">
-            <a href="/signup">Sign up</a>
-            <a href="/login">Log in</a>
-          </div>
-        </details>
+        {session
+          ? <details className="sitenav__menu">
+            <summary className="sitenav__item">{appUser?.full_name || session.user.email}</summary>
+            <div className="sitenav__dropdown">
+              <a href="/workspace">Workspace</a>
+              <button type="button" onClick={() => signOut()}>Sign out</button>
+            </div>
+          </details>
+          : <details className="sitenav__menu">
+            <summary className="sitenav__item">Sign up / Log in</summary>
+            <div className="sitenav__dropdown">
+              <a href="/signup">Sign up</a>
+              <a href="/login">Log in</a>
+            </div>
+          </details>}
       </div>
     </div>
   </nav>;

@@ -2932,8 +2932,8 @@
 .sitenav__item::after { content: ''; }
 .sitenav__menu { position: relative; }
 .sitenav__dropdown { position: absolute; z-index: var(--z-overlay); top: calc(100% + 6px); left: 0; min-width: 190px; display: grid; gap: 2px; padding: 8px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-2); }
-.sitenav__dropdown a { display: block; padding: 9px 10px; border-radius: var(--r-sm); }
-.sitenav__dropdown a:hover { background: var(--surface-2); }
+.sitenav__dropdown a, .sitenav__dropdown button { display: block; width: 100%; padding: 9px 10px; border-radius: var(--r-sm); text-align: left; background: none; border: none; font: inherit; color: inherit; cursor: pointer; }
+.sitenav__dropdown a:hover, .sitenav__dropdown button:hover { background: var(--surface-2); }
 .sitenav__item:hover, .sitenav a:not(.landing__brand):hover, .sitenav__item[aria-current="page"], .sitenav__links a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 
 /* ---- Product landing ------------------------------------------------------ */

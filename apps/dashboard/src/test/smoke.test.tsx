@@ -1,8 +1,9 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, act, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, act, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import App from '../App';
 import { navigate } from '../router';
+import { supabase } from '../lib/supabase';
 import { TrackerPanel } from '../components/TrackerPanel';
 import { DashboardProvider } from '../state/DashboardProvider';
 import { SimulationEngine } from '../simulation/engine';
@@ -21,6 +22,61 @@ vi.mock('leaflet', () => {
   return {
     default: { map: () => chain, tileLayer: () => chain, layerGroup: () => chain, circleMarker: () => chain, polyline: () => chain, marker: () => chain, divIcon: () => chain, latLngBounds: () => chain },
   };
+});
+
+// Supabase fake: mockable auth + a single app_user row, so tests control sign-in state
+// directly instead of going through the network.
+vi.mock('../lib/supabase', () => {
+  let currentSession: unknown = null;
+  const listeners: Array<(event: string, session: unknown) => void> = [];
+  const appUserRow = { id: 'staff-1', full_name: 'Test Staff', role: 'operator' };
+
+  const supabase = {
+    auth: {
+      getSession: vi.fn(async () => ({ data: { session: currentSession } })),
+      onAuthStateChange: vi.fn((cb: (event: string, session: unknown) => void) => {
+        listeners.push(cb);
+        return { data: { subscription: { unsubscribe: vi.fn() } } };
+      }),
+      signInWithPassword: vi.fn(async () => ({ data: {}, error: null })),
+      signUp: vi.fn(async () => ({ data: { session: null }, error: null })),
+      signOut: vi.fn(async () => {
+        currentSession = null;
+        listeners.forEach((cb) => cb('SIGNED_OUT', null));
+      }),
+    },
+    from: vi.fn(() => ({
+      select: vi.fn(() => ({
+        eq: vi.fn(() => ({
+          single: vi.fn(async () => ({ data: appUserRow })),
+        })),
+      })),
+    })),
+    __setSession: (session: unknown) => {
+      currentSession = session;
+      listeners.forEach((cb) => cb('SIGNED_IN', session));
+    },
+    __reset: () => {
+      currentSession = null;
+      listeners.length = 0;
+    },
+  };
+
+  return { supabase, isSupabaseConfigured: true };
+});
+
+const mockSupabase = supabase as unknown as {
+  __setSession: (session: unknown) => void;
+  __reset: () => void;
+  auth: {
+    signInWithPassword: ReturnType<typeof vi.fn>;
+    signUp: ReturnType<typeof vi.fn>;
+  };
+};
+const STAFF_SESSION = { user: { id: 'staff-1', email: 'staff@bhep.com' } };
+
+beforeEach(() => {
+  mockSupabase.__reset();
 });
 
 describe('Dashboard shell', () => {
@@ -58,11 +114,13 @@ describe('Dashboard shell', () => {
     expect(within(nav).getByRole('link', { name: 'M2M SIM Card' })).toBeInTheDocument();
   });
 
-  it('render tanpa .env dan menampilkan keenam area', () => {
+  it('render tanpa .env dan menampilkan keenam area', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/dashboard');
     render(<App />);
     // Header — simulation mode is explicitly labelled (no demo data posing as live)
-    expect(within(screen.getByRole('banner')).getByText('Race Control')).toBeInTheDocument();
+    const banner = await screen.findByRole('banner');
+    expect(within(banner).getByText('Race Control')).toBeInTheDocument();
     expect(screen.getByText('SIMULATION')).toBeInTheDocument();
     // Simulation controls
     expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
@@ -136,35 +194,52 @@ describe('Dashboard shell', () => {
   });
 
   it('navigasi landing → dashboard di sisi klien tanpa reload', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/');
     const user = userEvent.setup();
     render(<App />);
     await user.click(screen.getByRole('link', { name: /Explore the demo/i }));
     expect(window.location.pathname).toBe('/dashboard');
-    expect(screen.getByRole('button', { name: /Play/i })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: /Play/i })).toBeInTheDocument();
     window.history.pushState({}, '', '/');
   });
 
-  it('fasad signup: isi valid → loading → mendarat di /workspace', () => {
-    vi.useFakeTimers();
+  it('signup: isi valid → Supabase signUp → mendarat di /workspace', async () => {
     window.history.pushState({}, '', '/signup');
+    // Real Supabase notifies onAuthStateChange listeners as part of signUp() before its
+    // promise resolves — mirror that here rather than just returning a session in the payload.
+    mockSupabase.auth.signUp.mockImplementationOnce(async () => {
+      mockSupabase.__setSession(STAFF_SESSION);
+      return { data: { session: STAFF_SESSION }, error: null };
+    });
+    const user = userEvent.setup();
     render(<App />);
-    fireEvent.change(screen.getByLabelText('Full name'), { target: { value: 'Jane Operator' } });
-    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'jane@bhep.com' } });
-    fireEvent.change(screen.getByLabelText('Password'), { target: { value: 'password123' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    expect(screen.getByRole('button', { name: /Creating account/i })).toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(700); });
-    expect(window.location.pathname).toBe('/workspace');
-    vi.useRealTimers();
+    await user.type(screen.getByLabelText('Full name'), 'Jane Operator');
+    await user.type(screen.getByLabelText('Email'), 'jane@bhep.com');
+    await user.type(screen.getByLabelText('Password'), 'password123');
+    await user.click(screen.getByRole('button', { name: 'Create account' }));
+    await waitFor(() => expect(window.location.pathname).toBe('/workspace'));
     window.history.pushState({}, '', '/');
   });
 
-  it('fasad login: submit kosong menampilkan error validasi, tak berpindah', () => {
+  it('login: submit kosong menampilkan error validasi, tak berpindah', () => {
     window.history.pushState({}, '', '/login');
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(screen.getByText('Enter a valid email address.')).toBeInTheDocument();
+    expect(window.location.pathname).toBe('/login');
+    window.history.pushState({}, '', '/');
+  });
+
+  it('login: kredensial salah menampilkan pesan error dari Supabase', async () => {
+    window.history.pushState({}, '', '/login');
+    mockSupabase.auth.signInWithPassword.mockResolvedValueOnce({ data: {}, error: { message: 'Invalid login credentials' } });
+    const user = userEvent.setup();
+    render(<App />);
+    await user.type(screen.getByLabelText('Email'), 'staff@bhep.com');
+    await user.type(screen.getByLabelText('Password'), 'wrongpassword');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByText('Invalid login credentials')).toBeInTheDocument();
     expect(window.location.pathname).toBe('/login');
     window.history.pushState({}, '', '/');
   });
@@ -178,7 +253,8 @@ describe('Dashboard shell', () => {
     window.history.pushState({}, '', '/');
   });
 
-  it('darurat peserta muncul sebagai alert kritis di Race Control (satu engine, lintas-view)', () => {
+  it('darurat peserta muncul sebagai alert kritis di Race Control (satu engine, lintas-view)', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/participant');
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: /Emergency · Medical help/i }));
@@ -186,29 +262,27 @@ describe('Dashboard shell', () => {
     expect(screen.getByText(/Emergency sent/i)).toBeInTheDocument();
     // Same shared engine → navigating to Race Control shows the alert it produced.
     act(() => { navigate('/dashboard'); });
-    expect(screen.getByText(/darurat medis/i)).toBeInTheDocument();
+    expect(await screen.findByText(/darurat medis/i)).toBeInTheDocument();
     act(() => { navigate('/'); });
   });
 
-  it('organizer gate: staff sign-in fasad sebelum workspace', async () => {
-    sessionStorage.removeItem('org-staff');
+  it('organizer gate: redirect ke /login saat belum sign in, tampilkan workspace setelah sign in', async () => {
     window.history.pushState({}, '', '/workspace');
-    const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole('heading', { name: 'Staff sign in' })).toBeInTheDocument();
-    await user.type(screen.getByLabelText('Email'), 'staff@bhep.com');
-    await user.type(screen.getByLabelText('Password'), 'password123');
-    await user.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(screen.getByRole('heading', { name: 'Tracking Maps' })).toBeInTheDocument();
+    await waitFor(() => expect(window.location.pathname).toBe('/login'));
+
+    act(() => { mockSupabase.__setSession(STAFF_SESSION); });
+    act(() => { navigate('/workspace'); });
+    expect(await screen.findByRole('heading', { name: 'Tracking Maps' })).toBeInTheDocument();
     window.history.pushState({}, '', '/');
   });
 
   it('workspace menu: Tracking Maps, Trackers, Support, dan + Create Map', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/workspace');
-    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByRole('button', { name: 'Tracking Maps' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Tracking Maps' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Trackers' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Support' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '+ Create Map' })).toBeInTheDocument();
@@ -223,11 +297,11 @@ describe('Dashboard shell', () => {
   });
 
   it('workspace Tracking Maps: search/filter list dan Map membuka Event Settings lalu Race Control', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/workspace');
-    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
-    expect(screen.getByLabelText('Meridian Divide Demo Event tracking map')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Meridian Divide Demo Event tracking map')).toBeInTheDocument();
     await user.type(screen.getByLabelText('Search events'), 'Jakarta');
     expect(screen.getByLabelText('Jakarta UCC Night Segment tracking map')).toBeInTheDocument();
     expect(screen.queryByLabelText('Meridian Divide Demo Event tracking map')).toBeNull();
@@ -254,11 +328,11 @@ describe('Dashboard shell', () => {
   });
 
   it('workspace Trackers submenu menampilkan Message Template dan SIM Cards admin views', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/workspace');
-    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Trackers' }));
+    await user.click(await screen.findByRole('button', { name: 'Trackers' }));
     await user.click(screen.getByRole('menuitem', { name: 'Message Template' }));
     expect(screen.getByRole('heading', { name: 'Public templates:' })).toBeInTheDocument();
     expect(screen.getByText('Activate Crash Alert')).toBeInTheDocument();
@@ -272,11 +346,11 @@ describe('Dashboard shell', () => {
   });
 
   it('organizer registry: tambah peserta + register device', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/workspace');
-    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Trackers' }));
+    await user.click(await screen.findByRole('button', { name: 'Trackers' }));
     await user.click(screen.getByRole('menuitem', { name: 'Management' }));
     await user.type(screen.getByLabelText('Start number'), '999');
     await user.type(screen.getByLabelText('Name'), 'Test Rider');
@@ -289,11 +363,11 @@ describe('Dashboard shell', () => {
   });
 
   it('Map tab: route editing menyatu di panel kanan tanpa map kedua', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/workspace');
-    sessionStorage.setItem('org-staff', '1');
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: '+ Create Map' }));
+    await user.click(await screen.findByRole('button', { name: '+ Create Map' }));
     expect(screen.getByRole('dialog', { name: 'Create New Tracking Map' })).toBeInTheDocument();
     const singleMap = screen.getByLabelText('Single Map map type');
     expect(within(singleMap).getByText('€25.00 excl. VAT')).toBeInTheDocument();
@@ -363,10 +437,11 @@ describe('Dashboard shell', () => {
   });
 
   it('toggle Leaderboard menampilkan tabel ranking', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/dashboard');
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('tab', { name: 'Leaderboard' }));
+    await user.click(await screen.findByRole('tab', { name: 'Leaderboard' }));
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByRole('columnheader', { name: 'To leader' })).toBeInTheDocument();
     expect(screen.getAllByRole('row').length).toBeGreaterThan(1);
@@ -374,9 +449,11 @@ describe('Dashboard shell', () => {
   });
 
   it('dapat memilih dan menutup detail tracker dengan keyboard', async () => {
+    mockSupabase.__setSession(STAFF_SESSION);
     window.history.pushState({}, '', '/dashboard');
     const user = userEvent.setup();
     render(<App />);
+    await screen.findByRole('button', { name: /Play/i });
     const tracker = screen.getAllByRole('button').find((b) => b.classList.contains('trow'))!;
     tracker.focus();
     await user.keyboard('{Enter}');

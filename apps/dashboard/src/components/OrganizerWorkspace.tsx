@@ -7,15 +7,15 @@ import {
   seedRoster, addParticipant, parseParticipantsCsv, importParticipants, addDevice, assignDevice, unassignDevice,
   type RosterEntry, type Device,
 } from '../domain/roster';
-import { validateAccess, type AccessErrors } from './AccessPage';
 import {
   IconChevronDown, IconEdit, IconFilter, IconFlag, IconList, IconMap, IconMore, IconPlus, IconRadio, IconRoute,
   IconRunner, IconSatellite, IconSearch, IconWarning, IconInbox,
 } from './icons';
 import { RaceControl } from './RaceControl';
 import type { TrackerDataSource } from '../data/TrackerDataSource';
-
-const STAFF_KEY = 'org-staff';
+import { useAuth, signOut } from '../lib/auth';
+import { navigate } from '../router';
+import { StatePanel } from './StatePanel';
 
 type View = 'maps' | 'event-admin' | 'race-control' | 'tracker-management' | 'message-template' | 'simcard' | 'support' | 'create';
 type MapStatus = 'all' | 'ongoing' | 'upcoming' | 'finished';
@@ -170,40 +170,24 @@ const CREATE_NAV: { group: string; items: { id: CreateTab; label: string; icon: 
 ];
 
 export function OrganizerWorkspace() {
-  const [authed, setAuthed] = useState(() => sessionStorage.getItem(STAFF_KEY) === '1');
-  if (!authed) return <OrganizerSignIn onSignIn={() => { sessionStorage.setItem(STAFF_KEY, '1'); setAuthed(true); }} />;
-  return <OrganizerApp onSignOut={() => { sessionStorage.removeItem(STAFF_KEY); setAuthed(false); }} />;
+  const { session, appUser, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading && !session) navigate('/login');
+  }, [loading, session]);
+
+  if (loading || (session && !appUser)) return <StatePanel state="loading" message="Checking your session…" />;
+  if (!session) return null;
+  return <OrganizerApp appUser={appUser} onSignOut={signOut} />;
 }
 
-// Demo staff gate: an event-staff sign-in façade guards /organizer. Real Supabase staff auth +
-// event-scoped route guard is the deferred backend track.
-function OrganizerSignIn({ onSignIn }: { onSignIn: () => void }) {
-  const [values, setValues] = useState({ name: '', email: '', password: '' });
-  const [errors, setErrors] = useState<AccessErrors>({});
-  const submit = (event: React.FormEvent) => {
-    event.preventDefault();
-    const found = validateAccess('login', values);
-    setErrors(found);
-    if (!Object.keys(found).length) onSignIn();
-  };
-  return <main className="access-page">
-    <a className="access-page__brand" href="/"><IconSatellite /> GPS Tracker <span>BHEP</span></a>
-    <section className="access-card" aria-labelledby="org-signin">
-      <p className="landing__eyebrow">ORGANIZER WORKSPACE</p>
-      <h1 id="org-signin">Staff sign in</h1>
-      <p>Event staff only. Sign in to manage routes, participants, and devices.</p>
-      <form className="access-form" onSubmit={submit} noValidate>
-        <div className="access-field"><label>Email<input type="email" autoComplete="email" value={values.email} onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))} placeholder="staff@organisation.com" /></label>{errors.email && <small className="access-form__error" role="alert">{errors.email}</small>}</div>
-        <div className="access-field"><label>Password<input type="password" autoComplete="current-password" value={values.password} onChange={(e) => setValues((v) => ({ ...v, password: e.target.value }))} placeholder="Enter your password" /></label>{errors.password && <small className="access-form__error" role="alert">{errors.password}</small>}</div>
-        <button className="btn btn--primary" type="submit">Sign in</button>
-        <p className="access-form__note">Demo · no real account is created</p>
-      </form>
-      <a className="access-card__back" href="/">← Back to overview</a>
-    </section>
-  </main>;
+function initials(name?: string | null) {
+  if (!name) return 'ST';
+  const parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts[1]?.[0] ?? '')).toUpperCase();
 }
 
-function OrganizerApp({ onSignOut }: { onSignOut: () => void }) {
+function OrganizerApp({ appUser, onSignOut }: { appUser: { full_name: string | null } | null; onSignOut: () => void }) {
   const source = useSharedSource();
   const [trackers, setTrackers] = useState<TrackerSnapshot[]>([]);
   const [view, setView] = useState<View>('maps');
@@ -275,9 +259,9 @@ function OrganizerApp({ onSignOut }: { onSignOut: () => void }) {
       </nav>
       <div className="organizer__user">
         <a className="organizer__public" href="/">Public site</a>
-        <strong>bayu heraldi</strong>
-        <button className="organizer__avatar" onClick={onSignOut} aria-label="Sign out demo staff">
-          BH<span>10</span>
+        <strong>{appUser?.full_name || 'Staff'}</strong>
+        <button className="organizer__avatar" onClick={onSignOut} aria-label="Sign out">
+          {initials(appUser?.full_name)}
         </button>
       </div>
     </header>

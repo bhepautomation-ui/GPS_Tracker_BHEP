@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { PublicTrackingPage } from './components/PublicTrackingPage';
 import { ParticipantFrame } from './components/ParticipantFrame';
 import { OrganizerWorkspace } from './components/OrganizerWorkspace';
@@ -7,9 +7,11 @@ import { AccessPage } from './components/AccessPage';
 import { SiteNav } from './components/SiteNav';
 import { RaceControl } from './components/RaceControl';
 import { TrackersPage } from './components/TrackersPage';
-import { useRoutePath, useLinkInterceptor } from './router';
+import { StatePanel } from './components/StatePanel';
+import { useRoutePath, useLinkInterceptor, navigate } from './router';
 import { createDefaultSource } from './data/defaultSource';
 import { SourceContext } from './state/sourceContext';
+import { AuthProvider, useAuth } from './lib/auth';
 import type { TrackerDataSource } from './data/TrackerDataSource';
 
 export default function App() {
@@ -21,9 +23,11 @@ export default function App() {
   if (!sourceRef.current) sourceRef.current = createDefaultSource();
 
   return (
-    <SourceContext.Provider value={sourceRef.current}>
-      <Route path={path} source={sourceRef.current} />
-    </SourceContext.Provider>
+    <AuthProvider>
+      <SourceContext.Provider value={sourceRef.current}>
+        <Route path={path} source={sourceRef.current} />
+      </SourceContext.Provider>
+    </AuthProvider>
   );
 }
 
@@ -31,7 +35,7 @@ function Route({ path, source }: { path: string; source: TrackerDataSource }) {
   if (path.startsWith('/login')) return <AccessPage mode="login" />;
   if (path.startsWith('/signup')) return <AccessPage mode="signup" />;
   if (path.startsWith('/workspace') || path.startsWith('/organizer')) return <OrganizerWorkspace />;
-  if (path.startsWith('/dashboard')) return <RaceControl source={source} />;
+  if (path.startsWith('/dashboard')) return <StaffOnly><RaceControl source={source} /></StaffOnly>;
   if (path.startsWith('/events/')) return <PublicTrackingPage eventSlug={path.split('/')[2] ?? ''} />;
   return (
     <div className="shell">
@@ -52,4 +56,15 @@ function Surface({ path }: { path: string }) {
   if (path.startsWith('/participant')) return <ParticipantFrame />;
   if (!path.startsWith('/dashboard')) return <LandingPage />;
   return <LandingPage />;
+}
+
+function StaffOnly({ children }: { children: React.ReactNode }) {
+  const { session, loading } = useAuth();
+
+  useEffect(() => {
+    if (!loading && !session) navigate('/login');
+  }, [loading, session]);
+
+  if (loading || !session) return <StatePanel state="loading" message="Checking your session…" />;
+  return <>{children}</>;
 }
