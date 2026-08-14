@@ -2,7 +2,7 @@
 title: INDEX — Peta Pengetahuan GPS Tracker
 type: moc
 tags: [moc, index, hub]
-updated: 2026-08-13 (Codex sync)
+updated: 2026-08-14 (real Supabase auth)
 ---
 
 # 🗺️ 00-INDEX — Peta Pengetahuan
@@ -56,6 +56,8 @@ PRD + kode. Output di `graphify-out/`:
 - `../obsidian-vault/Sessions/2026-08-12-app-review.md` — review Phase 17 lanjutan + rebaseline navigasi publik & Organizer Workspace (RACEMAP-inspired) + 3× graphify re-sync
 - `../2026-08-13-gps-tracking-event-prd-v3.md` — **PRD v3 (baseline aktif)**, disetujui via `../obsidian-vault/Changes/CR-006-prd-v3-implementation-sync.md`; PRD v2 jadi historical reference
 - `../obsidian-vault/Sessions/2026-08-13-prd-v3-implementation-sync.md` — sinkronisasi dokumentasi PRD v3 oleh Codex (Create Map, Trackers admin, public Live Events tabs) + graphify re-sync ke 2.407 node/3.903 edge/207 komunitas
+- `../obsidian-vault/Sessions/2026-08-14-graphify-resync-post-prd-v3.md` — lanjutan graphify update yang terputus rate-limit; dedup investigation + force-write terotorisasi → 2.207 node/3.155 edge/183 komunitas
+- `../obsidian-vault/Sessions/2026-08-14-real-supabase-auth.md` — auth web nyata: dua fasad diganti satu `AuthProvider` Supabase Auth (email+password), race condition ditemukan & diperbaiki, guard `/dashboard`/`/workspace`/`/organizer`
 
 
 ---

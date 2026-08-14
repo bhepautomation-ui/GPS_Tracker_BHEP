@@ -597,3 +597,20 @@ tags: [decisions, product-builder]
   Trackers admin, Public Live Events, route compatibility, brand rules, acceptance criteria, risiko,
   dan batas demo-vs-production.
 - Phase aktif tetap Phase 17 Development; PRD v3 menjadi baseline requirement untuk pekerjaan berikutnya.
+
+## 2026-08-14 — Dua fasad auth diganti satu sesi Supabase Auth nyata
+
+- `AccessPage.tsx` (`setTimeout` fasad) dan gerbang terpisah `OrganizerWorkspace.tsx`
+  (`sessionStorage['org-staff']`) digantikan satu `AuthProvider`/`useAuth()` yang memakai
+  `supabase.auth.signInWithPassword`/`signUp`/`onAuthStateChange` sungguhan.
+- `/workspace`, `/organizer`, dan `/dashboard` (terakhir ini sebelumnya *tanpa guard sama
+  sekali* meski berkomentar "Staff-only") kini memakai guard yang sama, bukan tiga jalur
+  berbeda.
+- Trigger `SECURITY DEFINER` baru di `auth.users` auto-provision baris `app_user` saat signup
+  karena tidak ada policy INSERT untuk self-insert dari client — pola standar Supabase.
+- Ditemukan dan diperbaiki race condition nyata: menandai session sebagai authenticated harus
+  terjadi segera saat auth event diterima, bukan menunggu fetch profil `app_user` selesai,
+  karena Supabase memicu listener sebelum promise `signUp()`/`signInWithPassword()` resolve.
+- Migration belum ter-apply ke `dxjwwyklsektdmhgfvxx` — MCP connector `supabase-gps` masih
+  unauthorized; advisor check dan smoke test DB nyata menyusul setelah reconnect. Detail di
+  [[2026-08-14-real-supabase-auth]].

@@ -2,13 +2,55 @@
 title: Current State — Snapshot Kondisi Terkini
 type: context
 tags: [context, snapshot, source-of-truth]
-updated: 2026-08-13
+updated: 2026-08-14
 ---
 
 # 📍 Current State
 
 > [!important] Sumber kebenaran kondisi project.
 > Baca ini **tiap mulai sesi**. Update ini **tiap akhir sesi**.
+
+## Sesi 2026-08-14 (Real Supabase Auth — dua fasad diganti satu sesi nyata)
+
+Session log lengkap: `../../obsidian-vault/Sessions/2026-08-14-real-supabase-auth.md`.
+Menutup item Critical prioritas teratas di bawah: **auth web nyata**. `AccessPage.tsx`
+(fasad `setTimeout`) dan gerbang terpisah `OrganizerWorkspace.tsx`
+(`sessionStorage['org-staff']`) diganti satu `AuthProvider`/`useAuth()` (`lib/auth.tsx`, baru)
+yang memakai `supabase.auth.signInWithPassword`/`signUp`/`onAuthStateChange` sungguhan.
+`/workspace`, `/organizer`, dan `/dashboard` (sebelumnya **tanpa guard sama sekali** meski
+berkomentar "Staff-only") kini memakai guard yang sama. Migration baru
+(`20260814090000_add_app_user_signup_trigger.sql`) menambah trigger `SECURITY DEFINER` di
+`auth.users` untuk auto-provision baris `app_user` saat signup. **Bug nyata ditemukan &
+diperbaiki**: race condition di mana session ditandai authenticated baru setelah fetch profil
+`app_user` selesai — Supabase asli memicu `onAuthStateChange` sebelum promise `signUp()`/
+`signInWithPassword()` resolve, jadi route guard bisa sempat lihat `session: null` dan
+memantulkan user balik ke `/login` tepat setelah sign-in sukses. Diperbaiki: tandai `session`
+segera saat auth event diterima, `appUser` menyusul async. **Verifikasi**: `npm run check`
+73/73 test PASS, `npm run build` PASS. **Belum bisa diverifikasi**: apply migration ke
+`dxjwwyklsektdmhgfvxx` — MCP connector `supabase-gps` masih *Unauthorized*; advisor security
+check dan smoke test signup/login nyata terhadap DB menyusul setelah reconnect. Commit
+`2e19d9b`. Scope sengaja tidak menyentuh RLS anon-read `/public`/`/events` maupun
+`event_staff_assignment`/`can_access_event()` role-aware RLS — keduanya backlog terpisah.
+
+## Sesi 2026-08-14 (Graphify re-sync — lanjutan yang terputus rate-limit)
+
+Session log lengkap: `../../obsidian-vault/Sessions/2026-08-14-graphify-resync-post-prd-v3.md`.
+Melanjutkan `/graphify . --update` yang terputus 429 di sesi sebelumnya, mencakup delta sejak
+sync 2026-08-13 (dokumentasi PRD v3 dari Codex + komponen dashboard baru `RaceControl.tsx`/
+`SiteNav.tsx`/`TrackersPage.tsx` yang sudah dikomit `be655cc`). **Sempat terblokir dua lapis
+safety**: (1) `graphify.export.to_json()` menolak node count turun 2.407→2.207 (potensi data
+loss), (2) harness Claude Code memblokir `force=True` tanpa otorisasi eksplisit. Investigasi
+manual node-diff membuktikan 233/235 node "hilang" adalah dedup sah (replacement dengan
+`source_file` sama sudah ada di graph lama juga); 2 sisanya (stale path
+`Release-Readiness-Checklist.md`) tetap terwakili 14 node lain. User meng-otorisasi
+force-write via AskUserQuestion → merge selesai. **Hasil akhir: 2.207 node / 3.155 edge /
+183 komunitas** (naik dari 182 antar dua run `cluster()` — non-determinism ringan, tapi
+diverifikasi tidak ada label fallback generik "Community N" di output akhir; 183 komunitas
+semua dapat label plain-language manual, tanpa subagent tambahan sesuai preferensi hemat
+kuota). `manifest.json` di-refresh penuh (242 file, drop entri `.agents/skills` basi),
+`graph.html`/`GRAPH_REPORT.md` ter-regenerasi, temp file `.graphify_*` dibersihkan. Tidak ada
+perubahan kode — murni maintenance graph. **File berubah belum dikomit**: `graphify-out/
+{graph.json, GRAPH_REPORT.md, graph.html, manifest.json, cost.json}` — menunggu izin user.
 
 ## Sesi 2026-08-13 (Codex sebagai eksekutor — PRD v3 + Create Map/Trackers/Live Events)
 
@@ -197,13 +239,15 @@ unassign) + governance (CR-005, session note, SRC-059). Dashboard check PASS (**
   (`graph.html`, `graph.json`, `GRAPH_REPORT.md`). God node: Decision Log, PRD v2, Phase 17 Result
   Publication Security, `SupabaseDataSource`, `SimulationEngine`. Node baru `routesToGpx`/GPX export ter-index.
 
-## ⏭️ Next Step (untuk sesi berikutnya) — refresh 2026-08-13 (setelah sync Codex)
--1. **Verifikasi dulu:** jalankan `npm run check` + `npm run build` di `apps/dashboard` (dan
-    typecheck mobile/ingestion) untuk konfirmasi klaim Codex "documentation sync only" — banyak file
-    `apps/dashboard/src/**` masih berstatus modified/untracked dan belum tervalidasi sesi ini.
-0. **Prioritas Critical (belum mulai):** role-aware RLS (`can_access_event()` harus cek
-   `assignment_role`, bukan sekadar event-assigned) + auth web nyata (`/login`/`/signup` buat
-   session Supabase asli, route guard di `/dashboard` & `/workspace`).
+## ⏭️ Next Step (untuk sesi berikutnya) — refresh 2026-08-14 (setelah auth web nyata)
+-1. ✅ **SELESAI (2026-08-14)** — verifikasi Codex "documentation sync only" sudah dilakukan
+    sesi 2026-08-13 (`npm run check`/`build` PASS); tidak perlu diulang.
+0. ✅ **SELESAI (2026-08-14)** — auth web nyata: `/login`/`/signup` bikin session Supabase asli
+   (email+password), route guard di `/dashboard`, `/workspace`, `/organizer`. Lihat sesi
+   "Real Supabase Auth" di atas. **Migration belum di-apply ke remote** (MCP connector
+   unauthorized) — apply + advisor check + smoke test DB nyata masih pending.
+   **Prioritas Critical sisa:** role-aware RLS (`can_access_event()` harus cek
+   `assignment_role`, bukan sekadar event-assigned).
 1. **Prioritas High:** hapus fallback identitas mobile hardcode saat snapshot kosong/beda;
    lepas ketergantungan `/public` live-mode dari source mode Race Control (harus independen per
    event, bukan lewat `VITE_RACE_CONTROL_EVENT_ID` bersama).
