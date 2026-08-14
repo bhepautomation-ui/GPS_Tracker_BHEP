@@ -62,8 +62,21 @@
       "output_tokens": 0,
       "files": 16,
       "note": "review follow-up P0-04/P0-03"
+    },
+    {
+      "date": "2026-08-14T01:24:25.000000+00:00",
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "files": 242,
+      "note": "incremental re-sync (PRD v3 sync + workspace nav rebaseline), resumed after 429 mid-run; per-chunk token counts not captured across the interruption"
+    },
+    {
+      "date": "2026-08-14T22:09:47.925996+00:00",
+      "input_tokens": 0,
+      "output_tokens": 157126,
+      "files": 12
     }
   ],
   "total_input_tokens": 1102944,
-  "total_output_tokens": 0
+  "total_output_tokens": 157126
 }
